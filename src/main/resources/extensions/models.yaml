@@ -1,0 +1,119 @@
+apiVersion: subscription.plugin.firefly.i/v1alpha1
+kind: Model
+metadata:
+  name: recurring-subscription
+  labels:
+    halo.run/do-not-overwrite: "true"
+spec:
+  id: recurring_subscription
+  displayName: 周期性订阅
+  description: 按固定周期持续收费
+  hidden: false
+---
+apiVersion: subscription.plugin.firefly.i/v1alpha1
+kind: Model
+metadata:
+  name: tiered-membership
+  labels:
+    halo.run/do-not-overwrite: "true"
+spec:
+  id: tiered_membership
+  displayName: 分层会员
+  description: 不同价格对应不同会员等级
+  hidden: false
+---
+apiVersion: subscription.plugin.firefly.i/v1alpha1
+kind: Model
+metadata:
+  name: paid-content
+  labels:
+    halo.run/do-not-overwrite: "true"
+spec:
+  id: paid_content
+  displayName: 内容付费
+  description: 付费解锁特定内容
+  hidden: false
+---
+apiVersion: subscription.plugin.firefly.i/v1alpha1
+kind: Model
+metadata:
+  name: membership-benefits
+  labels:
+    halo.run/do-not-overwrite: "true"
+spec:
+  id: membership_benefits
+  displayName: 会员权益
+  description: 付费获得会员身份及附加权益
+  hidden: false
+---
+apiVersion: subscription.plugin.firefly.i/v1alpha1
+kind: Model
+metadata:
+  name: recurring-patronage
+  labels:
+    halo.run/do-not-overwrite: "true"
+spec:
+  id: recurring_patronage
+  displayName: 持续赞助
+  description: 定期支持个人或组织
+  hidden: false
+---
+apiVersion: subscription.plugin.firefly.i/v1alpha1
+kind: Model
+metadata:
+  name: usage-based
+  labels:
+    halo.run/do-not-overwrite: "true"
+spec:
+  id: usage_based
+  displayName: 按量计费
+  description: 根据实际使用量收费
+  hidden: false
+---
+apiVersion: subscription.plugin.firefly.i/v1alpha1
+kind: Model
+metadata:
+  name: prepaid-package
+  labels:
+    halo.run/do-not-overwrite: "true"
+spec:
+  id: prepaid_package
+  displayName: 预付套餐
+  description: 预先购买一定数量的使用额度或服务
+  hidden: false
+---
+apiVersion: subscription.plugin.firefly.i/v1alpha1
+kind: Model
+metadata:
+  name: freemium
+  labels:
+    halo.run/do-not-overwrite: "true"
+spec:
+  id: freemium
+  displayName: 免费增值
+  description: 基础功能免费，高级功能付费
+  hidden: false
+---
+apiVersion: subscription.plugin.firefly.i/v1alpha1
+kind: Model
+metadata:
+  name: installment
+  labels:
+    halo.run/do-not-overwrite: "true"
+spec:
+  id: installment
+  displayName: 分期付款
+  description: 将购买费用分期支付
+  hidden: false
+---
+apiVersion: subscription.plugin.firefly.i/v1alpha1
+kind: Model
+metadata:
+  name: other
+  labels:
+    halo.run/do-not-overwrite: "true"
+spec:
+  id: other
+  displayName: 其他
+  description: 自定义或暂未确定的商业模式
+  hidden: false

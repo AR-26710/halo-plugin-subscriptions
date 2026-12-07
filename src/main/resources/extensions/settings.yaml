@@ -1,0 +1,61 @@
+apiVersion: v1alpha1
+kind: Setting
+metadata:
+  name: plugin-subscriptions-settings
+spec:
+  forms:
+    - group: notification
+      label: 到期与续费提醒
+      formSchema:
+        - $formkit: switch
+          name: enabled
+          id: subscription_reminder_enabled
+          label: 启用提醒
+          value: true
+          help: 提醒通过 Halo 通知系统发送给下方选择的管理员。
+        - $formkit: userSelect
+          if: "$get(subscription_reminder_enabled).value === true"
+          name: recipients
+          label: 接收提醒的管理员
+          value: []
+          multiple: true
+          validation: required
+          help: 插件会按此列表维护到期与续费通知订阅；用户仍可在个人通知偏好中调整接收渠道。
+        - $formkit: number
+          name: expiryAdvanceDays
+          label: 到期前提醒天数
+          value: 7
+          validation: required|min:0|max:365
+          help: 权益到期前多少天发送提醒，0 表示到期当天提醒。
+        - $formkit: number
+          name: renewalAdvanceDays
+          label: 续费前提醒天数
+          value: 3
+          validation: required|min:0|max:365
+          help: 预计下次扣费日前多少天发送提醒，0 表示扣费当天提醒。
+    - group: comment-notification
+      label: 评论通知
+      formSchema:
+        - $formkit: switch
+          name: enabled
+          id: subscription_comment_notification_enabled
+          label: 启用评论通知
+          value: false
+          help: 订阅详情页收到新评论时，通过 Halo 通知机制提醒下方选择的管理员。
+        - $formkit: userSelect
+          if: "$get(subscription_comment_notification_enabled).value === true"
+          name: recipients
+          label: 接收通知的管理员
+          value: []
+          multiple: true
+          validation: required
+          help: 插件会按此列表维护评论通知订阅；用户仍可在个人通知偏好中调整接收渠道。
+    - group: theme
+      label: 主题页面
+      formSchema:
+        - $formkit: number
+          name: pageSize
+          label: 订阅列表单页条数
+          value: 10
+          validation: required|min:1|max:200
+          help: 设置主题端订阅列表每页显示的记录数，默认为 10 条。

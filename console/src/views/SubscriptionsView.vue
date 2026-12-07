@@ -1,0 +1,325 @@
+<script setup lang="ts">
+import { listSubscriptions } from '@/api/console'
+import type { Subscription } from '@/api/generated'
+import SubscriptionItem from '@/components/subscription/SubscriptionItem.vue'
+import SubscriptionSortModal from '@/components/subscription/SubscriptionSortModal.vue'
+import { useSubscriptionReferences } from '@/composables/use-subscription-references'
+import {
+  IconRefreshLine,
+  VAlert,
+  VButton,
+  VCard,
+  VEmpty,
+  VEntityContainer,
+  VLoading,
+  VPagination,
+  VSpace,
+} from '@halo-dev/components'
+import { computed, onMounted, ref, watch } from 'vue'
+import { useRouter } from 'vue-router'
+
+const subscriptions = ref<Subscription[]>([])
+const total = ref(0)
+const page = ref(1)
+const size = ref(10)
+const loading = ref(false)
+const loadError = ref('')
+const keyword = ref('')
+const sortModalVisible = ref(false)
+let latestRequest = 0
+let keywordTimer: number | undefined
+
+const router = useRouter()
+const {
+  names,
+  loading: referencesLoading,
+  error: referencesError,
+  loadReferences,
+} = useSubscriptionReferences()
+
+const hasActiveFilters = computed(() => Boolean(keyword.value.trim()))
+
+const resultText = computed(() =>
+  hasActiveFilters.value ? `找到 ${total.value} 条订阅` : `共 ${total.value} 条订阅`,
+)
+
+async function fetchSubscriptions() {
+  const request = ++latestRequest
+  loading.value = true
+  loadError.value = ''
+  try {
+    const result = await listSubscriptions({
+      page: page.value,
+      size: size.value,
+      keyword: keyword.value.trim() || undefined,
+    })
+    if (request !== latestRequest) return
+    subscriptions.value = result.items
+    total.value = result.total
+    if (result.totalPages > 0 && page.value > result.totalPages) {
+      page.value = result.totalPages
+      void fetchSubscriptions()
+    }
+  } catch {
+    if (request === latestRequest) {
+      subscriptions.value = []
+      total.value = 0
+      loadError.value = '订阅记录加载失败，请重试。'
+    }
+  } finally {
+    if (request === latestRequest) loading.value = false
+  }
+}
+
+function resetFilters() {
+  page.value = 1
+  keyword.value = ''
+}
+
+function handlePageChange(value: number) {
+  page.value = value
+  void fetchSubscriptions()
+}
+
+function handleSizeChange(value: number) {
+  size.value = value
+  page.value = 1
+  void fetchSubscriptions()
+}
+
+function openSources() {
+  void router.push({ name: 'SubscriptionSources' })
+}
+
+function handleSortSaved() {
+  page.value = 1
+  void fetchSubscriptions()
+}
+
+watch(keyword, () => {
+  page.value = 1
+  if (keywordTimer) window.clearTimeout(keywordTimer)
+  keywordTimer = window.setTimeout(() => {
+    void fetchSubscriptions()
+  }, 300)
+})
+
+onMounted(() => {
+  void Promise.all([fetchSubscriptions(), loadReferences()])
+})
+</script>
+
+<template>
+  <div class="subscription-page">
+    <VCard :body-class="['list-card-body']">
+      <template #header>
+        <div class="list-header">
+          <div class="list-heading">
+            <span class="list-title">订阅列表</span>
+            <span class="result-count">{{ resultText }}</span>
+          </div>
+          <div class="toolbar">
+            <div class="search-field">
+              <SearchInput v-model="keyword" placeholder="搜索名称、提供商或账户" />
+            </div>
+            <VSpace class="filter-actions">
+              <VButton size="sm" @click="sortModalVisible = true">调整排序</VButton>
+              <FilterCleanButton v-if="hasActiveFilters" @click="resetFilters" />
+              <button
+                type="button"
+                class="refresh-button"
+                aria-label="刷新订阅列表"
+                title="刷新"
+                @click="fetchSubscriptions"
+              >
+                <IconRefreshLine :class="{ 'is-refreshing': loading }" />
+              </button>
+            </VSpace>
+          </div>
+        </div>
+      </template>
+
+      <div v-if="referencesLoading || referencesError" class="reference-alert">
+        <VAlert v-if="referencesLoading" type="info" title="正在加载订阅配置" :closable="false" />
+        <VAlert
+          v-else
+          type="error"
+          title="订阅配置加载失败"
+          :description="referencesError"
+          :closable="false"
+        >
+          <template #actions>
+            <VButton size="sm" @click="loadReferences">重试</VButton>
+          </template>
+        </VAlert>
+      </div>
+
+      <VLoading v-if="loading" />
+
+      <VEmpty v-else-if="loadError" title="订阅加载失败" :message="loadError">
+        <template #actions>
+          <VButton @click="fetchSubscriptions">重试</VButton>
+        </template>
+      </VEmpty>
+
+      <VEmpty
+        v-else-if="subscriptions.length === 0"
+        :title="hasActiveFilters ? '没有符合条件的订阅' : '暂无订阅记录'"
+        :message="
+          hasActiveFilters
+            ? '请调整搜索关键字。'
+            : '请前往来源配置，先选择供应商，再进入平台账户新增订阅。'
+        "
+      >
+        <template #actions>
+          <VButton v-if="hasActiveFilters" @click="resetFilters">清除筛选</VButton>
+          <VButton v-else type="secondary" @click="openSources">前往来源配置</VButton>
+        </template>
+      </VEmpty>
+
+      <VEntityContainer v-else>
+        <SubscriptionItem
+          v-for="subscription in subscriptions"
+          :key="subscription.metadata.name"
+          :subscription="subscription"
+          :names="names"
+          readonly
+          @view-detail="
+            (sub) =>
+              router.push({ name: 'SubscriptionDetail', params: { name: sub.metadata.name } })
+          "
+        />
+      </VEntityContainer>
+
+      <template #footer>
+        <div class="list-footer">
+          <span>{{ resultText }}</span>
+          <VPagination
+            :page="page"
+            :size="size"
+            :total="total"
+            :size-options="[10, 20, 50]"
+            :show-total="false"
+            size-label="条 / 页"
+            @update:page="handlePageChange"
+            @update:size="handleSizeChange"
+          />
+        </div>
+      </template>
+    </VCard>
+
+    <SubscriptionSortModal
+      v-if="sortModalVisible"
+      :names="names"
+      @saved="handleSortSaved"
+      @close="sortModalVisible = false"
+    />
+  </div>
+</template>
+
+<style scoped>
+.subscription-page {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.5rem;
+}
+
+:deep(.list-card-body) {
+  padding: 0;
+}
+
+.list-header {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background-color: #fff;
+}
+
+.list-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+  margin-bottom: 0.75rem;
+}
+
+.list-title {
+  color: #111827;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.result-count,
+.list-footer {
+  color: #6b7280;
+  font-size: 0.75rem;
+}
+
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75rem;
+}
+
+.search-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.filter-actions {
+  flex-wrap: wrap;
+}
+
+.refresh-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: #4b5563;
+  cursor: pointer;
+}
+
+.refresh-button:hover {
+  background-color: #e5e7eb;
+  color: #111827;
+}
+
+.refresh-button svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.is-refreshing {
+  animation: subscription-spin 1s linear infinite;
+}
+
+.reference-alert {
+  padding: 0.75rem 1rem 0;
+}
+
+.list-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 2.25rem;
+  font-size: 0.875rem;
+}
+
+@keyframes subscription-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (min-width: 64rem) {
+  .toolbar {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+</style>

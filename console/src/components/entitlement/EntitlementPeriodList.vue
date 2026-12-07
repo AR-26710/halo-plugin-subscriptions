@@ -1,0 +1,248 @@
+<script setup lang="ts">
+import ListCardShell from '@/components/shared/ListCardShell.vue'
+import {
+  periodTypeLabel,
+  periodSourceLabel,
+  entitlementStatusLabel,
+  effectiveEntitlementStatus,
+} from '@/domain/transaction'
+import { planLabel } from '@/domain/references'
+import type { ReferenceNameMaps } from '@/domain/references'
+import { VEntity, VEntityContainer, VEntityField, VDropdownItem } from '@halo-dev/components'
+import type { EntitlementPeriod } from '@/api/generated'
+import { formatDate } from '@/utils/date'
+import { computed } from 'vue'
+
+const props = withDefaults(
+  defineProps<{
+    /** 当前页权益周期，排序与分页由后端完成。 */
+    periods: EntitlementPeriod[]
+    total: number
+    page: number
+    size: number
+    names?: ReferenceNameMaps
+    loading?: boolean
+    emptyMessage?: string
+  }>(),
+  { loading: false, emptyMessage: '暂无权益周期' },
+)
+
+const planNames = computed(() => props.names?.plans ?? new Map<string, string>())
+
+const emit = defineEmits<{
+  (event: 'edit', period: EntitlementPeriod): void
+  (event: 'delete', period: EntitlementPeriod): void
+  (event: 'update:page', value: number): void
+  (event: 'update:size', value: number): void
+}>()
+
+/** 起止同年时省略结束日期的年份，缩短有效期列的展示宽度。 */
+function formatDateRange(start?: string, end?: string): string {
+  const s = formatDate(start)
+  const e = formatDate(end)
+  if (s === '—') return e
+  if (e === '—') return s
+  const sameYear = Boolean(
+    start && end && new Date(start).getFullYear() === new Date(end).getFullYear(),
+  )
+  return sameYear ? `${s} – ${e.replace(/^\d{4}-/, '')}` : `${s} – ${e}`
+}
+
+function calcDays(start?: string, end?: string): number | null {
+  if (!start || !end) return null
+  try {
+    const ms = new Date(end).getTime() - new Date(start).getTime()
+    return Math.round(ms / (1000 * 60 * 60 * 24))
+  } catch {
+    return null
+  }
+}
+
+function planTitle(period: EntitlementPeriod): string {
+  return period.spec.planId ? planLabel(planNames.value, period.spec.planId, '—') : '—'
+}
+
+/** 会员等级并入套餐列描述，减少行内字段数量。 */
+function planDescription(period: EntitlementPeriod): string {
+  const tier = period.spec.membershipTier
+  return tier ? `套餐 · ${tier}` : '套餐'
+}
+
+/** 时长并入有效期列描述。 */
+function rangeDescription(period: EntitlementPeriod): string {
+  const days = calcDays(period.spec.startDate, period.spec.endDate)
+  return days !== null ? `有效期 · ${days} 天` : '有效期'
+}
+
+/**
+ * 展示用状态：时间不在有效期内时按已过期处理，不依赖后端状态落库时机。
+ */
+function displayStatus(period: EntitlementPeriod): string | undefined {
+  return effectiveEntitlementStatus(period.spec)
+}
+
+function statusClass(status?: string): string {
+  switch (status) {
+    case 'active':
+      return 'status-active'
+    case 'expired':
+      return 'status-expired'
+    case 'pending':
+      return 'status-pending'
+    case 'revoked':
+    case 'paused':
+      return 'status-inactive'
+    default:
+      return ''
+  }
+}
+</script>
+
+<template>
+  <ListCardShell
+    title="权益周期"
+    :items="periods"
+    :total="total"
+    :page="page"
+    :size="size"
+    :loading="loading"
+    :empty-message="emptyMessage"
+    unit="个"
+    @update:page="emit('update:page', $event)"
+    @update:size="emit('update:size', $event)"
+  >
+    <template #actions>
+      <slot name="actions" />
+    </template>
+
+    <template #default="{ items }">
+      <VEntityContainer class="detail-list">
+        <VEntity v-for="ep in items" :key="ep.metadata.name">
+          <template #start>
+            <div class="lead">
+              <span class="type-badge">{{ periodTypeLabel(ep.spec.periodType) }}</span>
+              <VEntityField
+                :title="ep.spec.name"
+                :description="periodSourceLabel(ep.spec.source)"
+                max-width="20rem"
+              />
+              <span v-if="ep.spec.parentPeriodId" class="mini-badge">随附</span>
+              <span v-if="ep.spec.autoRenew" class="mini-badge mini-badge--info">自动续费</span>
+            </div>
+          </template>
+          <template #end>
+            <div class="row-fields row-fields--periods">
+              <VEntityField :title="planTitle(ep)" :description="planDescription(ep)" />
+              <VEntityField
+                :title="formatDateRange(ep.spec.startDate, ep.spec.endDate)"
+                :description="rangeDescription(ep)"
+              />
+              <VEntityField
+                :title="entitlementStatusLabel(displayStatus(ep))"
+                description="状态"
+                :class="statusClass(displayStatus(ep))"
+              />
+            </div>
+          </template>
+
+          <template #dropdownItems>
+            <VDropdownItem @click="emit('edit', ep)">编辑</VDropdownItem>
+            <VDropdownItem
+              v-if="!ep.spec.parentPeriodId"
+              type="danger"
+              @click="emit('delete', ep)"
+            >
+              删除
+            </VDropdownItem>
+          </template>
+        </VEntity>
+      </VEntityContainer>
+    </template>
+  </ListCardShell>
+</template>
+
+<style scoped>
+/* VEntityContainer 让行按真实表格布局铺满卡片宽度，行间由 divide-y 分隔。 */
+.detail-list {
+  padding: 0 0 0.25rem;
+}
+
+/* VEntity 的两个 td 默认按内容收缩，导致字段挤在行左侧、右侧大片留白；
+   固定左右分区宽度后，右列字段铺满剩余空间。 */
+.detail-list :deep(.entity-start-wrapper) {
+  width: 40%;
+}
+
+.detail-list :deep(.entity-end-wrapper) {
+  width: 60%;
+}
+
+/* 主信息区：类型徽章 + 名称/来源 + 状态小徽章。 */
+.lead {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.type-badge {
+  flex-shrink: 0;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+  background-color: #f3f4f6;
+  color: #374151;
+  font-size: 0.7rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.mini-badge {
+  flex-shrink: 0;
+  padding: 0.0625rem 0.375rem;
+  border-radius: 9999px;
+  background-color: #eef2ff;
+  color: #4338ca;
+  font-size: 0.625rem;
+  font-weight: 500;
+}
+
+.mini-badge--info {
+  background-color: #e0f2fe;
+  color: #0369a1;
+}
+
+/* 右侧字段列：固定列宽的表格化布局，列间对齐，铺满行宽不留白。 */
+.row-fields {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 0.25rem 1rem;
+  align-items: start;
+}
+
+.row-fields--periods {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 0.9fr);
+}
+
+@media (max-width: 48rem) {
+  .row-fields--periods {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.status-active :deep(.entity-field-title) {
+  color: #15803d;
+}
+
+.status-expired :deep(.entity-field-title) {
+  color: #b91c1c;
+}
+
+.status-pending :deep(.entity-field-title) {
+  color: #a16207;
+}
+
+.status-inactive :deep(.entity-field-title) {
+  color: #6b7280;
+}
+</style>

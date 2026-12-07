@@ -1,0 +1,177 @@
+<script setup lang="ts">
+import type { SpendRankEntry } from '@/domain/statistics'
+import { computed } from 'vue'
+import { formatAmount } from '@/utils/amount'
+import type { StatMetric } from './types'
+import { statCategoryColor } from './types'
+
+const props = withDefaults(
+  defineProps<{
+    entries: readonly SpendRankEntry[]
+    categories: readonly string[]
+    metric: StatMetric
+    currency?: string
+    highlightKey?: string | null
+  }>(),
+  { currency: 'CNY', highlightKey: null },
+)
+
+const emit = defineEmits<{
+  select: [key: string]
+  highlight: [key: string | null]
+}>()
+
+function entryValue(entry: SpendRankEntry): number {
+  return props.metric === 'amount' ? entry.amount : entry.transactionCount
+}
+
+const maxValue = computed(() => Math.max(1, ...props.entries.map((entry) => entryValue(entry))))
+
+function colorOf(key: string): string {
+  return statCategoryColor(key, props.categories)
+}
+
+function valueOf(entry: SpendRankEntry): string {
+  return props.metric === 'amount'
+    ? formatAmount(entry.amount, props.currency)
+    : `${entry.transactionCount.toLocaleString()} 笔`
+}
+
+function barWidth(entry: SpendRankEntry): string {
+  return `${Math.max(1.5, (Math.max(0, entryValue(entry)) / maxValue.value) * 100)}%`
+}
+
+function interactive(entry: SpendRankEntry): boolean {
+  return !entry.other && Boolean(entry.key)
+}
+
+function onHighlight(entry: SpendRankEntry, key: string | null) {
+  if (interactive(entry)) emit('highlight', key)
+}
+</script>
+
+<template>
+  <div class="stat-rank" role="list" aria-label="维度排行">
+    <button
+      v-for="entry in props.entries"
+      :key="entry.key || '__unknown__'"
+      type="button"
+      role="listitem"
+      class="stat-rank-item"
+      :class="{
+        'is-dimmed': props.highlightKey != null && props.highlightKey !== entry.key,
+        'is-static': !interactive(entry),
+      }"
+      :disabled="!interactive(entry)"
+      @click="emit('select', entry.key)"
+      @mouseenter="onHighlight(entry, entry.key)"
+      @mouseleave="onHighlight(entry, null)"
+      @focus="onHighlight(entry, entry.key)"
+      @blur="onHighlight(entry, null)"
+    >
+      <span class="stat-rank-head">
+        <i class="stat-rank-swatch" :style="{ background: colorOf(entry.key) }"></i>
+        <span class="stat-rank-name" :title="entry.label">{{ entry.label }}</span>
+        <span class="stat-rank-value">{{ valueOf(entry) }}</span>
+      </span>
+      <span class="stat-rank-bar" aria-hidden="true">
+        <i :style="{ width: barWidth(entry), background: colorOf(entry.key) }"></i>
+      </span>
+      <span class="stat-rank-sub">
+        {{ entry.transactionCount.toLocaleString() }} 笔交易 · 占比
+        {{ Math.round(entry.share * 100) }}%
+      </span>
+    </button>
+    <p v-if="!props.entries.length" class="stat-rank-empty">当前筛选条件下暂无数据</p>
+  </div>
+</template>
+
+<style scoped>
+.stat-rank {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+.stat-rank-item {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    opacity 0.12s;
+}
+.stat-rank-item:hover:not(.is-static),
+.stat-rank-item:focus-visible {
+  background: #f3f4f6;
+  outline: none;
+}
+.stat-rank-item.is-dimmed {
+  opacity: 0.35;
+}
+.stat-rank-item.is-static {
+  cursor: default;
+}
+.stat-rank-head {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+}
+.stat-rank-swatch {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+.stat-rank-name {
+  min-width: 0;
+  overflow: hidden;
+  color: #111827;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.stat-rank-value {
+  flex: none;
+  margin-left: auto;
+  color: #111827;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.stat-rank-bar {
+  display: block;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #f3f4f6;
+}
+.stat-rank-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+}
+.stat-rank-sub {
+  overflow: hidden;
+  color: #6b7280;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.stat-rank-empty {
+  padding: 24px 0;
+  color: #9ca3af;
+  font-size: 12px;
+  text-align: center;
+}
+</style>

@@ -1,0 +1,3919 @@
+{
+  "openapi" : "3.0.1",
+  "info" : {
+    "title" : "Halo",
+    "version" : "2.27.4"
+  },
+  "servers" : [ {
+    "url" : "http://localhost:52516",
+    "description" : "Generated server url"
+  } ],
+  "security" : [ {
+    "basicAuth" : [ ],
+    "bearerAuth" : [ ]
+  } ],
+  "paths" : {
+    "/apis/subscription.plugin.firefly.i/v1alpha1/accounts" : {
+      "get" : {
+        "description" : "List Account",
+        "operationId" : "listAccount",
+        "parameters" : [ {
+          "description" : "Page number. Default is 0.",
+          "in" : "query",
+          "name" : "page",
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "description" : "Size number. Default is 0.",
+          "in" : "query",
+          "name" : "size",
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "description" : "Label selector. e.g.: hidden!=true",
+          "in" : "query",
+          "name" : "labelSelector",
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }, {
+          "description" : "Field selector. e.g.: metadata.name==halo",
+          "in" : "query",
+          "name" : "fieldSelector",
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }, {
+          "description" : "Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported.",
+          "in" : "query",
+          "name" : "sort",
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AccountList"
+                }
+              }
+            },
+            "description" : "Response accounts"
+          }
+        },
+        "tags" : [ "AccountV1alpha1" ]
+      },
+      "post" : {
+        "description" : "Create Account",
+        "operationId" : "createAccount",
+        "requestBody" : {
+          "content" : {
+            "*/*" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Account"
+              }
+            }
+          },
+          "description" : "Fresh account"
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Account"
+                }
+              }
+            },
+            "description" : "Response accounts created just now"
+          }
+        },
+        "tags" : [ "AccountV1alpha1" ]
+      }
+    },
+    "/apis/subscription.plugin.firefly.i/v1alpha1/accounts/{name}" : {
+      "delete" : {
+        "description" : "Delete Account",
+        "operationId" : "deleteAccount",
+        "parameters" : [ {
+          "description" : "Name of account",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Response account deleted just now"
+          }
+        },
+        "tags" : [ "AccountV1alpha1" ]
+      },
+      "get" : {
+        "description" : "Get Account",
+        "operationId" : "getAccount",
+        "parameters" : [ {
+          "description" : "Name of account",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Account"
+                }
+              }
+            },
+            "description" : "Response single account"
+          }
+        },
+        "tags" : [ "AccountV1alpha1" ]
+      },
+      "patch" : {
+        "description" : "Patch Account",
+        "operationId" : "patchAccount",
+        "parameters" : [ {
+          "description" : "Name of account",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json-patch+json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/JsonPatch"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Account"
+                }
+              }
+            },
+            "description" : "Response account patched just now"
+          }
+        },
+        "tags" : [ "AccountV1alpha1" ]
+      },
+      "put" : {
+        "description" : "Update Account",
+        "operationId" : "updateAccount",
+        "parameters" : [ {
+          "description" : "Name of account",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "*/*" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Account"
+              }
+            }
+          },
+          "description" : "Updated account"
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Account"
+                }
+              }
+            },
+            "description" : "Response accounts updated just now"
+          }
+        },
+        "tags" : [ "AccountV1alpha1" ]
+      }
+    },
+    "/apis/subscription.plugin.firefly.i/v1alpha1/benefittypes" : {
+      "get" : {
+        "description" : "List BenefitType",
+        "operationId" : "listBenefitType",
+        "parameters" : [ {
+          "description" : "Page number. Default is 0.",
+          "in" : "query",
+          "name" : "page",
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "description" : "Size number. Default is 0.",
+          "in" : "query",
+          "name" : "size",
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "description" : "Label selector. e.g.: hidden!=true",
+          "in" : "query",
+          "name" : "labelSelector",
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }, {
+          "description" : "Field selector. e.g.: metadata.name==halo",
+          "in" : "query",
+          "name" : "fieldSelector",
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }, {
+          "description" : "Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported.",
+          "in" : "query",
+          "name" : "sort",
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/BenefitTypeList"
+                }
+              }
+            },
+            "description" : "Response benefittypes"
+          }
+        },
+        "tags" : [ "BenefitTypeV1alpha1" ]
+      },
+      "post" : {
+        "description" : "Create BenefitType",
+        "operationId" : "createBenefitType",
+        "requestBody" : {
+          "content" : {
+            "*/*" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/BenefitType"
+              }
+            }
+          },
+          "description" : "Fresh benefittype"
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/BenefitType"
+                }
+              }
+            },
+            "description" : "Response benefittypes created just now"
+          }
+        },
+        "tags" : [ "BenefitTypeV1alpha1" ]
+      }
+    },
+    "/apis/subscription.plugin.firefly.i/v1alpha1/benefittypes/{name}" : {
+      "delete" : {
+        "description" : "Delete BenefitType",
+        "operationId" : "deleteBenefitType",
+        "parameters" : [ {
+          "description" : "Name of benefittype",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Response benefittype deleted just now"
+          }
+        },
+        "tags" : [ "BenefitTypeV1alpha1" ]
+      },
+      "get" : {
+        "description" : "Get BenefitType",
+        "operationId" : "getBenefitType",
+        "parameters" : [ {
+          "description" : "Name of benefittype",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/BenefitType"
+                }
+              }
+            },
+            "description" : "Response single benefittype"
+          }
+        },
+        "tags" : [ "BenefitTypeV1alpha1" ]
+      },
+      "patch" : {
+        "description" : "Patch BenefitType",
+        "operationId" : "patchBenefitType",
+        "parameters" : [ {
+          "description" : "Name of benefittype",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json-patch+json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/JsonPatch"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/BenefitType"
+                }
+              }
+            },
+            "description" : "Response benefittype patched just now"
+          }
+        },
+        "tags" : [ "BenefitTypeV1alpha1" ]
+      },
+      "put" : {
+        "description" : "Update BenefitType",
+        "operationId" : "updateBenefitType",
+        "parameters" : [ {
+          "description" : "Name of benefittype",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "*/*" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/BenefitType"
+              }
+            }
+          },
+          "description" : "Updated benefittype"
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/BenefitType"
+                }
+              }
+            },
+            "description" : "Response benefittypes updated just now"
+          }
+        },
+        "tags" : [ "BenefitTypeV1alpha1" ]
+      }
+    },
+    "/apis/subscription.plugin.firefly.i/v1alpha1/categories" : {
+      "get" : {
+        "description" : "List Category",
+        "operationId" : "listCategory",
+        "parameters" : [ {
+          "description" : "Page number. Default is 0.",
+          "in" : "query",
+          "name" : "page",
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "description" : "Size number. Default is 0.",
+          "in" : "query",
+          "name" : "size",
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "description" : "Label selector. e.g.: hidden!=true",
+          "in" : "query",
+          "name" : "labelSelector",
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }, {
+          "description" : "Field selector. e.g.: metadata.name==halo",
+          "in" : "query",
+          "name" : "fieldSelector",
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }, {
+          "description" : "Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported.",
+          "in" : "query",
+          "name" : "sort",
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CategoryList"
+                }
+              }
+            },
+            "description" : "Response categories"
+          }
+        },
+        "tags" : [ "CategoryV1alpha1" ]
+      },
+      "post" : {
+        "description" : "Create Category",
+        "operationId" : "createCategory",
+        "requestBody" : {
+          "content" : {
+            "*/*" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Category"
+              }
+            }
+          },
+          "description" : "Fresh category"
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Category"
+                }
+              }
+            },
+            "description" : "Response categories created just now"
+          }
+        },
+        "tags" : [ "CategoryV1alpha1" ]
+      }
+    },
+    "/apis/subscription.plugin.firefly.i/v1alpha1/categories/{name}" : {
+      "delete" : {
+        "description" : "Delete Category",
+        "operationId" : "deleteCategory",
+        "parameters" : [ {
+          "description" : "Name of category",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Response category deleted just now"
+          }
+        },
+        "tags" : [ "CategoryV1alpha1" ]
+      },
+      "get" : {
+        "description" : "Get Category",
+        "operationId" : "getCategory",
+        "parameters" : [ {
+          "description" : "Name of category",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Category"
+                }
+              }
+            },
+            "description" : "Response single category"
+          }
+        },
+        "tags" : [ "CategoryV1alpha1" ]
+      },
+      "patch" : {
+        "description" : "Patch Category",
+        "operationId" : "patchCategory",
+        "parameters" : [ {
+          "description" : "Name of category",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json-patch+json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/JsonPatch"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Category"
+                }
+              }
+            },
+            "description" : "Response category patched just now"
+          }
+        },
+        "tags" : [ "CategoryV1alpha1" ]
+      },
+      "put" : {
+        "description" : "Update Category",
+        "operationId" : "updateCategory",
+        "parameters" : [ {
+          "description" : "Name of category",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "*/*" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Category"
+              }
+            }
+          },
+          "description" : "Updated category"
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Category"
+                }
+              }
+            },
+            "description" : "Response categories updated just now"
+          }
+        },
+        "tags" : [ "CategoryV1alpha1" ]
+      }
+    },
+    "/apis/subscription.plugin.firefly.i/v1alpha1/entitlement_periods" : {
+      "get" : {
+        "description" : "List EntitlementPeriod",
+        "operationId" : "listEntitlementPeriod",
+        "parameters" : [ {
+          "description" : "Page number. Default is 0.",
+          "in" : "query",
+          "name" : "page",
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "description" : "Size number. Default is 0.",
+          "in" : "query",
+          "name" : "size",
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "description" : "Label selector. e.g.: hidden!=true",
+          "in" : "query",
+          "name" : "labelSelector",
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }, {
+          "description" : "Field selector. e.g.: metadata.name==halo",
+          "in" : "query",
+          "name" : "fieldSelector",
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }, {
+          "description" : "Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported.",
+          "in" : "query",
+          "name" : "sort",
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/EntitlementPeriodList"
+                }
+              }
+            },
+            "description" : "Response entitlement_periods"
+          }
+        },
+        "tags" : [ "EntitlementPeriodV1alpha1" ]
+      },
+      "post" : {
+        "description" : "Create EntitlementPeriod",
+        "operationId" : "createEntitlementPeriod",
+        "requestBody" : {
+          "content" : {
+            "*/*" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/EntitlementPeriod"
+              }
+            }
+          },
+          "description" : "Fresh entitlement_period"
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/EntitlementPeriod"
+                }
+              }
+            },
+            "description" : "Response entitlement_periods created just now"
+          }
+        },
+        "tags" : [ "EntitlementPeriodV1alpha1" ]
+      }
+    },
+    "/apis/subscription.plugin.firefly.i/v1alpha1/entitlement_periods/{name}" : {
+      "delete" : {
+        "description" : "Delete EntitlementPeriod",
+        "operationId" : "deleteEntitlementPeriod",
+        "parameters" : [ {
+          "description" : "Name of entitlement_period",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Response entitlement_period deleted just now"
+          }
+        },
+        "tags" : [ "EntitlementPeriodV1alpha1" ]
+      },
+      "get" : {
+        "description" : "Get EntitlementPeriod",
+        "operationId" : "getEntitlementPeriod",
+        "parameters" : [ {
+          "description" : "Name of entitlement_period",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/EntitlementPeriod"
+                }
+              }
+            },
+            "description" : "Response single entitlement_period"
+          }
+        },
+        "tags" : [ "EntitlementPeriodV1alpha1" ]
+      },
+      "patch" : {
+        "description" : "Patch EntitlementPeriod",
+        "operationId" : "patchEntitlementPeriod",
+        "parameters" : [ {
+          "description" : "Name of entitlement_period",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json-patch+json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/JsonPatch"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/EntitlementPeriod"
+                }
+              }
+            },
+            "description" : "Response entitlement_period patched just now"
+          }
+        },
+        "tags" : [ "EntitlementPeriodV1alpha1" ]
+      },
+      "put" : {
+        "description" : "Update EntitlementPeriod",
+        "operationId" : "updateEntitlementPeriod",
+        "parameters" : [ {
+          "description" : "Name of entitlement_period",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "*/*" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/EntitlementPeriod"
+              }
+            }
+          },
+          "description" : "Updated entitlement_period"
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/EntitlementPeriod"
+                }
+              }
+            },
+            "description" : "Response entitlement_periods updated just now"
+          }
+        },
+        "tags" : [ "EntitlementPeriodV1alpha1" ]
+      }
+    },
+    "/apis/subscription.plugin.firefly.i/v1alpha1/models" : {
+      "get" : {
+        "description" : "List Model",
+        "operationId" : "listModel",
+        "parameters" : [ {
+          "description" : "Page number. Default is 0.",
+          "in" : "query",
+          "name" : "page",
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "description" : "Size number. Default is 0.",
+          "in" : "query",
+          "name" : "size",
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "description" : "Label selector. e.g.: hidden!=true",
+          "in" : "query",
+          "name" : "labelSelector",
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }, {
+          "description" : "Field selector. e.g.: metadata.name==halo",
+          "in" : "query",
+          "name" : "fieldSelector",
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }, {
+          "description" : "Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported.",
+          "in" : "query",
+          "name" : "sort",
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ModelList"
+                }
+              }
+            },
+            "description" : "Response models"
+          }
+        },
+        "tags" : [ "ModelV1alpha1" ]
+      },
+      "post" : {
+        "description" : "Create Model",
+        "operationId" : "createModel",
+        "requestBody" : {
+          "content" : {
+            "*/*" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Model"
+              }
+            }
+          },
+          "description" : "Fresh model"
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Model"
+                }
+              }
+            },
+            "description" : "Response models created just now"
+          }
+        },
+        "tags" : [ "ModelV1alpha1" ]
+      }
+    },
+    "/apis/subscription.plugin.firefly.i/v1alpha1/models/{name}" : {
+      "delete" : {
+        "description" : "Delete Model",
+        "operationId" : "deleteModel",
+        "parameters" : [ {
+          "description" : "Name of model",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Response model deleted just now"
+          }
+        },
+        "tags" : [ "ModelV1alpha1" ]
+      },
+      "get" : {
+        "description" : "Get Model",
+        "operationId" : "getModel",
+        "parameters" : [ {
+          "description" : "Name of model",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Model"
+                }
+              }
+            },
+            "description" : "Response single model"
+          }
+        },
+        "tags" : [ "ModelV1alpha1" ]
+      },
+      "patch" : {
+        "description" : "Patch Model",
+        "operationId" : "patchModel",
+        "parameters" : [ {
+          "description" : "Name of model",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json-patch+json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/JsonPatch"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Model"
+                }
+              }
+            },
+            "description" : "Response model patched just now"
+          }
+        },
+        "tags" : [ "ModelV1alpha1" ]
+      },
+      "put" : {
+        "description" : "Update Model",
+        "operationId" : "updateModel",
+        "parameters" : [ {
+          "description" : "Name of model",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "*/*" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Model"
+              }
+            }
+          },
+          "description" : "Updated model"
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Model"
+                }
+              }
+            },
+            "description" : "Response models updated just now"
+          }
+        },
+        "tags" : [ "ModelV1alpha1" ]
+      }
+    },
+    "/apis/subscription.plugin.firefly.i/v1alpha1/paymentmethods" : {
+      "get" : {
+        "description" : "List PaymentMethod",
+        "operationId" : "listPaymentMethod",
+        "parameters" : [ {
+          "description" : "Page number. Default is 0.",
+          "in" : "query",
+          "name" : "page",
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "description" : "Size number. Default is 0.",
+          "in" : "query",
+          "name" : "size",
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "description" : "Label selector. e.g.: hidden!=true",
+          "in" : "query",
+          "name" : "labelSelector",
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }, {
+          "description" : "Field selector. e.g.: metadata.name==halo",
+          "in" : "query",
+          "name" : "fieldSelector",
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }, {
+          "description" : "Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported.",
+          "in" : "query",
+          "name" : "sort",
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PaymentMethodList"
+                }
+              }
+            },
+            "description" : "Response paymentmethods"
+          }
+        },
+        "tags" : [ "PaymentMethodV1alpha1" ]
+      },
+      "post" : {
+        "description" : "Create PaymentMethod",
+        "operationId" : "createPaymentMethod",
+        "requestBody" : {
+          "content" : {
+            "*/*" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/PaymentMethod"
+              }
+            }
+          },
+          "description" : "Fresh paymentmethod"
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PaymentMethod"
+                }
+              }
+            },
+            "description" : "Response paymentmethods created just now"
+          }
+        },
+        "tags" : [ "PaymentMethodV1alpha1" ]
+      }
+    },
+    "/apis/subscription.plugin.firefly.i/v1alpha1/paymentmethods/{name}" : {
+      "delete" : {
+        "description" : "Delete PaymentMethod",
+        "operationId" : "deletePaymentMethod",
+        "parameters" : [ {
+          "description" : "Name of paymentmethod",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Response paymentmethod deleted just now"
+          }
+        },
+        "tags" : [ "PaymentMethodV1alpha1" ]
+      },
+      "get" : {
+        "description" : "Get PaymentMethod",
+        "operationId" : "getPaymentMethod",
+        "parameters" : [ {
+          "description" : "Name of paymentmethod",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PaymentMethod"
+                }
+              }
+            },
+            "description" : "Response single paymentmethod"
+          }
+        },
+        "tags" : [ "PaymentMethodV1alpha1" ]
+      },
+      "patch" : {
+        "description" : "Patch PaymentMethod",
+        "operationId" : "patchPaymentMethod",
+        "parameters" : [ {
+          "description" : "Name of paymentmethod",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json-patch+json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/JsonPatch"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PaymentMethod"
+                }
+              }
+            },
+            "description" : "Response paymentmethod patched just now"
+          }
+        },
+        "tags" : [ "PaymentMethodV1alpha1" ]
+      },
+      "put" : {
+        "description" : "Update PaymentMethod",
+        "operationId" : "updatePaymentMethod",
+        "parameters" : [ {
+          "description" : "Name of paymentmethod",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "*/*" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/PaymentMethod"
+              }
+            }
+          },
+          "description" : "Updated paymentmethod"
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PaymentMethod"
+                }
+              }
+            },
+            "description" : "Response paymentmethods updated just now"
+          }
+        },
+        "tags" : [ "PaymentMethodV1alpha1" ]
+      }
+    },
+    "/apis/subscription.plugin.firefly.i/v1alpha1/plans" : {
+      "get" : {
+        "description" : "List Plan",
+        "operationId" : "listPlan",
+        "parameters" : [ {
+          "description" : "Page number. Default is 0.",
+          "in" : "query",
+          "name" : "page",
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "description" : "Size number. Default is 0.",
+          "in" : "query",
+          "name" : "size",
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "description" : "Label selector. e.g.: hidden!=true",
+          "in" : "query",
+          "name" : "labelSelector",
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }, {
+          "description" : "Field selector. e.g.: metadata.name==halo",
+          "in" : "query",
+          "name" : "fieldSelector",
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }, {
+          "description" : "Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported.",
+          "in" : "query",
+          "name" : "sort",
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PlanList"
+                }
+              }
+            },
+            "description" : "Response plans"
+          }
+        },
+        "tags" : [ "PlanV1alpha1" ]
+      },
+      "post" : {
+        "description" : "Create Plan",
+        "operationId" : "createPlan",
+        "requestBody" : {
+          "content" : {
+            "*/*" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Plan"
+              }
+            }
+          },
+          "description" : "Fresh plan"
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Plan"
+                }
+              }
+            },
+            "description" : "Response plans created just now"
+          }
+        },
+        "tags" : [ "PlanV1alpha1" ]
+      }
+    },
+    "/apis/subscription.plugin.firefly.i/v1alpha1/plans/{name}" : {
+      "delete" : {
+        "description" : "Delete Plan",
+        "operationId" : "deletePlan",
+        "parameters" : [ {
+          "description" : "Name of plan",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Response plan deleted just now"
+          }
+        },
+        "tags" : [ "PlanV1alpha1" ]
+      },
+      "get" : {
+        "description" : "Get Plan",
+        "operationId" : "getPlan",
+        "parameters" : [ {
+          "description" : "Name of plan",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Plan"
+                }
+              }
+            },
+            "description" : "Response single plan"
+          }
+        },
+        "tags" : [ "PlanV1alpha1" ]
+      },
+      "patch" : {
+        "description" : "Patch Plan",
+        "operationId" : "patchPlan",
+        "parameters" : [ {
+          "description" : "Name of plan",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json-patch+json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/JsonPatch"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Plan"
+                }
+              }
+            },
+            "description" : "Response plan patched just now"
+          }
+        },
+        "tags" : [ "PlanV1alpha1" ]
+      },
+      "put" : {
+        "description" : "Update Plan",
+        "operationId" : "updatePlan",
+        "parameters" : [ {
+          "description" : "Name of plan",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "*/*" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Plan"
+              }
+            }
+          },
+          "description" : "Updated plan"
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Plan"
+                }
+              }
+            },
+            "description" : "Response plans updated just now"
+          }
+        },
+        "tags" : [ "PlanV1alpha1" ]
+      }
+    },
+    "/apis/subscription.plugin.firefly.i/v1alpha1/providers" : {
+      "get" : {
+        "description" : "List Provider",
+        "operationId" : "listProvider",
+        "parameters" : [ {
+          "description" : "Page number. Default is 0.",
+          "in" : "query",
+          "name" : "page",
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "description" : "Size number. Default is 0.",
+          "in" : "query",
+          "name" : "size",
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "description" : "Label selector. e.g.: hidden!=true",
+          "in" : "query",
+          "name" : "labelSelector",
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }, {
+          "description" : "Field selector. e.g.: metadata.name==halo",
+          "in" : "query",
+          "name" : "fieldSelector",
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }, {
+          "description" : "Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported.",
+          "in" : "query",
+          "name" : "sort",
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProviderList"
+                }
+              }
+            },
+            "description" : "Response providers"
+          }
+        },
+        "tags" : [ "ProviderV1alpha1" ]
+      },
+      "post" : {
+        "description" : "Create Provider",
+        "operationId" : "createProvider",
+        "requestBody" : {
+          "content" : {
+            "*/*" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Provider"
+              }
+            }
+          },
+          "description" : "Fresh provider"
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Provider"
+                }
+              }
+            },
+            "description" : "Response providers created just now"
+          }
+        },
+        "tags" : [ "ProviderV1alpha1" ]
+      }
+    },
+    "/apis/subscription.plugin.firefly.i/v1alpha1/providers/{name}" : {
+      "delete" : {
+        "description" : "Delete Provider",
+        "operationId" : "deleteProvider",
+        "parameters" : [ {
+          "description" : "Name of provider",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Response provider deleted just now"
+          }
+        },
+        "tags" : [ "ProviderV1alpha1" ]
+      },
+      "get" : {
+        "description" : "Get Provider",
+        "operationId" : "getProvider",
+        "parameters" : [ {
+          "description" : "Name of provider",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Provider"
+                }
+              }
+            },
+            "description" : "Response single provider"
+          }
+        },
+        "tags" : [ "ProviderV1alpha1" ]
+      },
+      "patch" : {
+        "description" : "Patch Provider",
+        "operationId" : "patchProvider",
+        "parameters" : [ {
+          "description" : "Name of provider",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json-patch+json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/JsonPatch"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Provider"
+                }
+              }
+            },
+            "description" : "Response provider patched just now"
+          }
+        },
+        "tags" : [ "ProviderV1alpha1" ]
+      },
+      "put" : {
+        "description" : "Update Provider",
+        "operationId" : "updateProvider",
+        "parameters" : [ {
+          "description" : "Name of provider",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "*/*" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Provider"
+              }
+            }
+          },
+          "description" : "Updated provider"
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Provider"
+                }
+              }
+            },
+            "description" : "Response providers updated just now"
+          }
+        },
+        "tags" : [ "ProviderV1alpha1" ]
+      }
+    },
+    "/apis/subscription.plugin.firefly.i/v1alpha1/subscriptions" : {
+      "get" : {
+        "description" : "List Subscription",
+        "operationId" : "listSubscription",
+        "parameters" : [ {
+          "description" : "Page number. Default is 0.",
+          "in" : "query",
+          "name" : "page",
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "description" : "Size number. Default is 0.",
+          "in" : "query",
+          "name" : "size",
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "description" : "Label selector. e.g.: hidden!=true",
+          "in" : "query",
+          "name" : "labelSelector",
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }, {
+          "description" : "Field selector. e.g.: metadata.name==halo",
+          "in" : "query",
+          "name" : "fieldSelector",
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }, {
+          "description" : "Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported.",
+          "in" : "query",
+          "name" : "sort",
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SubscriptionList"
+                }
+              }
+            },
+            "description" : "Response subscriptions"
+          }
+        },
+        "tags" : [ "SubscriptionV1alpha1" ]
+      },
+      "post" : {
+        "description" : "Create Subscription",
+        "operationId" : "createSubscription",
+        "requestBody" : {
+          "content" : {
+            "*/*" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Subscription"
+              }
+            }
+          },
+          "description" : "Fresh subscription"
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Subscription"
+                }
+              }
+            },
+            "description" : "Response subscriptions created just now"
+          }
+        },
+        "tags" : [ "SubscriptionV1alpha1" ]
+      }
+    },
+    "/apis/subscription.plugin.firefly.i/v1alpha1/subscriptions/{name}" : {
+      "delete" : {
+        "description" : "Delete Subscription",
+        "operationId" : "deleteSubscription",
+        "parameters" : [ {
+          "description" : "Name of subscription",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Response subscription deleted just now"
+          }
+        },
+        "tags" : [ "SubscriptionV1alpha1" ]
+      },
+      "get" : {
+        "description" : "Get Subscription",
+        "operationId" : "getSubscription",
+        "parameters" : [ {
+          "description" : "Name of subscription",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Subscription"
+                }
+              }
+            },
+            "description" : "Response single subscription"
+          }
+        },
+        "tags" : [ "SubscriptionV1alpha1" ]
+      },
+      "patch" : {
+        "description" : "Patch Subscription",
+        "operationId" : "patchSubscription",
+        "parameters" : [ {
+          "description" : "Name of subscription",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json-patch+json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/JsonPatch"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Subscription"
+                }
+              }
+            },
+            "description" : "Response subscription patched just now"
+          }
+        },
+        "tags" : [ "SubscriptionV1alpha1" ]
+      },
+      "put" : {
+        "description" : "Update Subscription",
+        "operationId" : "updateSubscription",
+        "parameters" : [ {
+          "description" : "Name of subscription",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "*/*" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Subscription"
+              }
+            }
+          },
+          "description" : "Updated subscription"
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Subscription"
+                }
+              }
+            },
+            "description" : "Response subscriptions updated just now"
+          }
+        },
+        "tags" : [ "SubscriptionV1alpha1" ]
+      }
+    },
+    "/apis/subscription.plugin.firefly.i/v1alpha1/tags" : {
+      "get" : {
+        "description" : "List Tag",
+        "operationId" : "listTag",
+        "parameters" : [ {
+          "description" : "Page number. Default is 0.",
+          "in" : "query",
+          "name" : "page",
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "description" : "Size number. Default is 0.",
+          "in" : "query",
+          "name" : "size",
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "description" : "Label selector. e.g.: hidden!=true",
+          "in" : "query",
+          "name" : "labelSelector",
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }, {
+          "description" : "Field selector. e.g.: metadata.name==halo",
+          "in" : "query",
+          "name" : "fieldSelector",
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }, {
+          "description" : "Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported.",
+          "in" : "query",
+          "name" : "sort",
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/TagList"
+                }
+              }
+            },
+            "description" : "Response tags"
+          }
+        },
+        "tags" : [ "TagV1alpha1" ]
+      },
+      "post" : {
+        "description" : "Create Tag",
+        "operationId" : "createTag",
+        "requestBody" : {
+          "content" : {
+            "*/*" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Tag"
+              }
+            }
+          },
+          "description" : "Fresh tag"
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Tag"
+                }
+              }
+            },
+            "description" : "Response tags created just now"
+          }
+        },
+        "tags" : [ "TagV1alpha1" ]
+      }
+    },
+    "/apis/subscription.plugin.firefly.i/v1alpha1/tags/{name}" : {
+      "delete" : {
+        "description" : "Delete Tag",
+        "operationId" : "deleteTag",
+        "parameters" : [ {
+          "description" : "Name of tag",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Response tag deleted just now"
+          }
+        },
+        "tags" : [ "TagV1alpha1" ]
+      },
+      "get" : {
+        "description" : "Get Tag",
+        "operationId" : "getTag",
+        "parameters" : [ {
+          "description" : "Name of tag",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Tag"
+                }
+              }
+            },
+            "description" : "Response single tag"
+          }
+        },
+        "tags" : [ "TagV1alpha1" ]
+      },
+      "patch" : {
+        "description" : "Patch Tag",
+        "operationId" : "patchTag",
+        "parameters" : [ {
+          "description" : "Name of tag",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json-patch+json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/JsonPatch"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Tag"
+                }
+              }
+            },
+            "description" : "Response tag patched just now"
+          }
+        },
+        "tags" : [ "TagV1alpha1" ]
+      },
+      "put" : {
+        "description" : "Update Tag",
+        "operationId" : "updateTag",
+        "parameters" : [ {
+          "description" : "Name of tag",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "*/*" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Tag"
+              }
+            }
+          },
+          "description" : "Updated tag"
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Tag"
+                }
+              }
+            },
+            "description" : "Response tags updated just now"
+          }
+        },
+        "tags" : [ "TagV1alpha1" ]
+      }
+    },
+    "/apis/subscription.plugin.firefly.i/v1alpha1/transactions" : {
+      "get" : {
+        "description" : "List Transaction",
+        "operationId" : "listTransaction",
+        "parameters" : [ {
+          "description" : "Page number. Default is 0.",
+          "in" : "query",
+          "name" : "page",
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "description" : "Size number. Default is 0.",
+          "in" : "query",
+          "name" : "size",
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "description" : "Label selector. e.g.: hidden!=true",
+          "in" : "query",
+          "name" : "labelSelector",
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }, {
+          "description" : "Field selector. e.g.: metadata.name==halo",
+          "in" : "query",
+          "name" : "fieldSelector",
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }, {
+          "description" : "Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported.",
+          "in" : "query",
+          "name" : "sort",
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/TransactionList"
+                }
+              }
+            },
+            "description" : "Response transactions"
+          }
+        },
+        "tags" : [ "TransactionV1alpha1" ]
+      },
+      "post" : {
+        "description" : "Create Transaction",
+        "operationId" : "createTransaction",
+        "requestBody" : {
+          "content" : {
+            "*/*" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Transaction"
+              }
+            }
+          },
+          "description" : "Fresh transaction"
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Transaction"
+                }
+              }
+            },
+            "description" : "Response transactions created just now"
+          }
+        },
+        "tags" : [ "TransactionV1alpha1" ]
+      }
+    },
+    "/apis/subscription.plugin.firefly.i/v1alpha1/transactions/{name}" : {
+      "delete" : {
+        "description" : "Delete Transaction",
+        "operationId" : "deleteTransaction",
+        "parameters" : [ {
+          "description" : "Name of transaction",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Response transaction deleted just now"
+          }
+        },
+        "tags" : [ "TransactionV1alpha1" ]
+      },
+      "get" : {
+        "description" : "Get Transaction",
+        "operationId" : "getTransaction",
+        "parameters" : [ {
+          "description" : "Name of transaction",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Transaction"
+                }
+              }
+            },
+            "description" : "Response single transaction"
+          }
+        },
+        "tags" : [ "TransactionV1alpha1" ]
+      },
+      "patch" : {
+        "description" : "Patch Transaction",
+        "operationId" : "patchTransaction",
+        "parameters" : [ {
+          "description" : "Name of transaction",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json-patch+json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/JsonPatch"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Transaction"
+                }
+              }
+            },
+            "description" : "Response transaction patched just now"
+          }
+        },
+        "tags" : [ "TransactionV1alpha1" ]
+      },
+      "put" : {
+        "description" : "Update Transaction",
+        "operationId" : "updateTransaction",
+        "parameters" : [ {
+          "description" : "Name of transaction",
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "*/*" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Transaction"
+              }
+            }
+          },
+          "description" : "Updated transaction"
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Transaction"
+                }
+              }
+            },
+            "description" : "Response transactions updated just now"
+          }
+        },
+        "tags" : [ "TransactionV1alpha1" ]
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "Account" : {
+        "required" : [ "apiVersion", "kind", "metadata", "spec" ],
+        "type" : "object",
+        "properties" : {
+          "apiVersion" : {
+            "type" : "string"
+          },
+          "kind" : {
+            "type" : "string"
+          },
+          "metadata" : {
+            "$ref" : "#/components/schemas/Metadata"
+          },
+          "spec" : {
+            "$ref" : "#/components/schemas/AccountSpec"
+          }
+        }
+      },
+      "AccountList" : {
+        "required" : [ "first", "hasNext", "hasPrevious", "items", "last", "page", "size", "total", "totalPages" ],
+        "type" : "object",
+        "properties" : {
+          "first" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page is the first page."
+          },
+          "hasNext" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page has next page."
+          },
+          "hasPrevious" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page has previous page."
+          },
+          "items" : {
+            "type" : "array",
+            "description" : "A chunk of items.",
+            "items" : {
+              "$ref" : "#/components/schemas/Account"
+            }
+          },
+          "last" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page is the last page."
+          },
+          "page" : {
+            "type" : "integer",
+            "description" : "Page number, starts from 1. If not set or equal to 0, it means no pagination.",
+            "format" : "int32"
+          },
+          "size" : {
+            "type" : "integer",
+            "description" : "Size of each page. If not set or equal to 0, it means no pagination.",
+            "format" : "int32"
+          },
+          "total" : {
+            "type" : "integer",
+            "description" : "Total elements.",
+            "format" : "int64"
+          },
+          "totalPages" : {
+            "type" : "integer",
+            "description" : "Indicates total pages.",
+            "format" : "int64"
+          }
+        }
+      },
+      "AccountSpec" : {
+        "required" : [ "name" ],
+        "type" : "object",
+        "properties" : {
+          "accountIdentifier" : {
+            "maxLength" : 200,
+            "type" : "string",
+            "description" : "平台账户标识，如邮箱、手机号、用户名或用户 ID"
+          },
+          "avatarImage" : {
+            "maxLength" : 500,
+            "type" : "string",
+            "description" : "账户头像图片地址"
+          },
+          "defaultCurrency" : {
+            "maxLength" : 64,
+            "type" : "string",
+            "description" : "默认币种",
+            "default" : "CNY"
+          },
+          "defaultPaymentAccount" : {
+            "maxLength" : 200,
+            "type" : "string",
+            "description" : "默认付款账户备注"
+          },
+          "defaultPaymentMethod" : {
+            "maxLength" : 64,
+            "type" : "string",
+            "description" : "默认付款方式，对应 PaymentMethod spec.id"
+          },
+          "description" : {
+            "maxLength" : 1000,
+            "type" : "string",
+            "description" : "账户描述或备注"
+          },
+          "name" : {
+            "maxLength" : 100,
+            "minLength" : 1,
+            "type" : "string",
+            "description" : "账户显示名称"
+          },
+          "notes" : {
+            "maxLength" : 2000,
+            "type" : "string",
+            "description" : "用户备注"
+          },
+          "profileUrl" : {
+            "maxLength" : 500,
+            "type" : "string",
+            "description" : "账户个人主页或用户页面链接"
+          },
+          "providerId" : {
+            "maxLength" : 100,
+            "type" : "string",
+            "description" : "供应商资源名称，对应 Provider metadata.name"
+          },
+          "tags" : {
+            "type" : "array",
+            "description" : "账户标签列表",
+            "items" : {
+              "type" : "string",
+              "description" : "账户标签列表"
+            }
+          }
+        }
+      },
+      "AddOperation" : {
+        "required" : [ "op", "path", "value" ],
+        "type" : "object",
+        "properties" : {
+          "op" : {
+            "type" : "string",
+            "enum" : [ "add" ]
+          },
+          "path" : {
+            "pattern" : "^(/[^/~]*(~[01][^/~]*)*)*$",
+            "type" : "string",
+            "description" : "A JSON Pointer path pointing to the location to move/copy from.",
+            "example" : "/a/b/c"
+          },
+          "value" : {
+            "description" : "Value can be any JSON value"
+          }
+        }
+      },
+      "BenefitType" : {
+        "required" : [ "apiVersion", "kind", "metadata", "spec" ],
+        "type" : "object",
+        "properties" : {
+          "apiVersion" : {
+            "type" : "string"
+          },
+          "kind" : {
+            "type" : "string"
+          },
+          "metadata" : {
+            "$ref" : "#/components/schemas/Metadata"
+          },
+          "spec" : {
+            "$ref" : "#/components/schemas/BenefitTypeSpec"
+          }
+        }
+      },
+      "BenefitTypeList" : {
+        "required" : [ "first", "hasNext", "hasPrevious", "items", "last", "page", "size", "total", "totalPages" ],
+        "type" : "object",
+        "properties" : {
+          "first" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page is the first page."
+          },
+          "hasNext" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page has next page."
+          },
+          "hasPrevious" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page has previous page."
+          },
+          "items" : {
+            "type" : "array",
+            "description" : "A chunk of items.",
+            "items" : {
+              "$ref" : "#/components/schemas/BenefitType"
+            }
+          },
+          "last" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page is the last page."
+          },
+          "page" : {
+            "type" : "integer",
+            "description" : "Page number, starts from 1. If not set or equal to 0, it means no pagination.",
+            "format" : "int32"
+          },
+          "size" : {
+            "type" : "integer",
+            "description" : "Size of each page. If not set or equal to 0, it means no pagination.",
+            "format" : "int32"
+          },
+          "total" : {
+            "type" : "integer",
+            "description" : "Total elements.",
+            "format" : "int64"
+          },
+          "totalPages" : {
+            "type" : "integer",
+            "description" : "Indicates total pages.",
+            "format" : "int64"
+          }
+        }
+      },
+      "BenefitTypeSpec" : {
+        "required" : [ "displayName", "id" ],
+        "type" : "object",
+        "properties" : {
+          "description" : {
+            "maxLength" : 500,
+            "type" : "string"
+          },
+          "displayName" : {
+            "maxLength" : 100,
+            "minLength" : 1,
+            "type" : "string",
+            "description" : "显示名称"
+          },
+          "hidden" : {
+            "type" : "boolean",
+            "description" : "是否在选择列表中隐藏",
+            "default" : false
+          },
+          "id" : {
+            "maxLength" : 64,
+            "minLength" : 1,
+            "pattern" : "^(?:(?!benefit_type_)[a-z][a-z0-9_]*|benefit_type_[0-9a-f]{8})$",
+            "type" : "string",
+            "description" : "稳定业务标识；系统生成的值为固定前缀加 8 位小写十六进制，创建后不应修改"
+          }
+        }
+      },
+      "Category" : {
+        "required" : [ "apiVersion", "kind", "metadata", "spec" ],
+        "type" : "object",
+        "properties" : {
+          "apiVersion" : {
+            "type" : "string"
+          },
+          "kind" : {
+            "type" : "string"
+          },
+          "metadata" : {
+            "$ref" : "#/components/schemas/Metadata"
+          },
+          "spec" : {
+            "$ref" : "#/components/schemas/CategorySpec"
+          }
+        }
+      },
+      "CategoryList" : {
+        "required" : [ "first", "hasNext", "hasPrevious", "items", "last", "page", "size", "total", "totalPages" ],
+        "type" : "object",
+        "properties" : {
+          "first" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page is the first page."
+          },
+          "hasNext" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page has next page."
+          },
+          "hasPrevious" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page has previous page."
+          },
+          "items" : {
+            "type" : "array",
+            "description" : "A chunk of items.",
+            "items" : {
+              "$ref" : "#/components/schemas/Category"
+            }
+          },
+          "last" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page is the last page."
+          },
+          "page" : {
+            "type" : "integer",
+            "description" : "Page number, starts from 1. If not set or equal to 0, it means no pagination.",
+            "format" : "int32"
+          },
+          "size" : {
+            "type" : "integer",
+            "description" : "Size of each page. If not set or equal to 0, it means no pagination.",
+            "format" : "int32"
+          },
+          "total" : {
+            "type" : "integer",
+            "description" : "Total elements.",
+            "format" : "int64"
+          },
+          "totalPages" : {
+            "type" : "integer",
+            "description" : "Indicates total pages.",
+            "format" : "int64"
+          }
+        }
+      },
+      "CategorySpec" : {
+        "required" : [ "displayName", "id" ],
+        "type" : "object",
+        "properties" : {
+          "description" : {
+            "maxLength" : 500,
+            "type" : "string"
+          },
+          "displayName" : {
+            "maxLength" : 100,
+            "minLength" : 1,
+            "type" : "string",
+            "description" : "显示名称"
+          },
+          "hidden" : {
+            "type" : "boolean",
+            "description" : "是否在选择列表中隐藏",
+            "default" : false
+          },
+          "iconImage" : {
+            "maxLength" : 500,
+            "type" : "string",
+            "description" : "分类图标图片地址"
+          },
+          "id" : {
+            "maxLength" : 64,
+            "minLength" : 1,
+            "pattern" : "^(?:(?!category_)[a-z][a-z0-9_]*|category_[0-9a-f]{8})$",
+            "type" : "string",
+            "description" : "稳定业务标识；系统生成的值为固定前缀加 8 位小写十六进制，创建后不应修改"
+          }
+        }
+      },
+      "CopyOperation" : {
+        "required" : [ "from", "op", "path" ],
+        "type" : "object",
+        "properties" : {
+          "from" : {
+            "pattern" : "^(/[^/~]*(~[01][^/~]*)*)*$",
+            "type" : "string",
+            "description" : "A JSON Pointer path pointing to the location to move/copy from.",
+            "example" : "/a/b/c"
+          },
+          "op" : {
+            "type" : "string",
+            "enum" : [ "copy" ]
+          },
+          "path" : {
+            "pattern" : "^(/[^/~]*(~[01][^/~]*)*)*$",
+            "type" : "string",
+            "description" : "A JSON Pointer path pointing to the location to move/copy from.",
+            "example" : "/a/b/c"
+          }
+        }
+      },
+      "EntitlementPeriod" : {
+        "required" : [ "apiVersion", "kind", "metadata", "spec" ],
+        "type" : "object",
+        "properties" : {
+          "apiVersion" : {
+            "type" : "string"
+          },
+          "kind" : {
+            "type" : "string"
+          },
+          "metadata" : {
+            "$ref" : "#/components/schemas/Metadata"
+          },
+          "spec" : {
+            "$ref" : "#/components/schemas/EntitlementPeriodSpec"
+          }
+        }
+      },
+      "EntitlementPeriodList" : {
+        "required" : [ "first", "hasNext", "hasPrevious", "items", "last", "page", "size", "total", "totalPages" ],
+        "type" : "object",
+        "properties" : {
+          "first" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page is the first page."
+          },
+          "hasNext" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page has next page."
+          },
+          "hasPrevious" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page has previous page."
+          },
+          "items" : {
+            "type" : "array",
+            "description" : "A chunk of items.",
+            "items" : {
+              "$ref" : "#/components/schemas/EntitlementPeriod"
+            }
+          },
+          "last" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page is the last page."
+          },
+          "page" : {
+            "type" : "integer",
+            "description" : "Page number, starts from 1. If not set or equal to 0, it means no pagination.",
+            "format" : "int32"
+          },
+          "size" : {
+            "type" : "integer",
+            "description" : "Size of each page. If not set or equal to 0, it means no pagination.",
+            "format" : "int32"
+          },
+          "total" : {
+            "type" : "integer",
+            "description" : "Total elements.",
+            "format" : "int64"
+          },
+          "totalPages" : {
+            "type" : "integer",
+            "description" : "Indicates total pages.",
+            "format" : "int64"
+          }
+        }
+      },
+      "EntitlementPeriodSpec" : {
+        "required" : [ "name" ],
+        "type" : "object",
+        "properties" : {
+          "accountId" : {
+            "maxLength" : 100,
+            "type" : "string",
+            "description" : "账户资源名称，对应 Account metadata.name"
+          },
+          "autoRenew" : {
+            "type" : "boolean",
+            "description" : "是否自动续费（权益到期后是否自动扣取下一期）"
+          },
+          "description" : {
+            "maxLength" : 1000,
+            "type" : "string",
+            "description" : "权益描述或备注"
+          },
+          "endDate" : {
+            "type" : "string",
+            "description" : "权益实际结束时间（UTC）",
+            "format" : "date-time"
+          },
+          "estimatedNextBillingAmount" : {
+            "type" : "number",
+            "description" : "预计下次扣费金额（仅为预测，实际以 Transaction 为准）",
+            "format" : "double"
+          },
+          "estimatedNextBillingCurrency" : {
+            "maxLength" : 3,
+            "type" : "string",
+            "description" : "预计下次扣费币种",
+            "enum" : [ "CNY", "USD", "EUR", "GBP", "JPY", "HKD", "KRW", "SGD", "AUD", "CAD", "TWD" ]
+          },
+          "membershipTier" : {
+            "maxLength" : 64,
+            "type" : "string",
+            "description" : "会员等级或套餐标识"
+          },
+          "name" : {
+            "maxLength" : 100,
+            "minLength" : 1,
+            "type" : "string",
+            "description" : "权益周期名称"
+          },
+          "nextBillingDate" : {
+            "type" : "string",
+            "description" : "预计下次扣费日期（仅为预测，实际以 Transaction 为准）",
+            "format" : "date-time"
+          },
+          "parentPeriodId" : {
+            "maxLength" : 100,
+            "type" : "string",
+            "description" : "上级权益周期资源名称，对应 EntitlementPeriod metadata.name；随附会员自动生成时填写"
+          },
+          "periodType" : {
+            "type" : "string",
+            "description" : "权益期限类型",
+            "default" : "regular",
+            "enum" : [ "trial", "promotional", "regular", "extension", "manual_adjustment", "gift", "compensation" ]
+          },
+          "planId" : {
+            "maxLength" : 100,
+            "type" : "string",
+            "description" : "套餐模板资源名称，对应 Plan metadata.name（可选）"
+          },
+          "providerId" : {
+            "maxLength" : 100,
+            "type" : "string",
+            "description" : "供应商资源名称，对应 Provider metadata.name"
+          },
+          "source" : {
+            "type" : "string",
+            "description" : "权益来源方式",
+            "default" : "purchase",
+            "enum" : [ "purchase", "trial_signup", "auto_renewal", "manual_renewal", "gift", "promotion", "manual_adjustment", "compensation", "refund" ]
+          },
+          "startDate" : {
+            "type" : "string",
+            "description" : "权益实际开始时间（UTC）",
+            "format" : "date-time"
+          },
+          "status" : {
+            "type" : "string",
+            "description" : "权益状态",
+            "default" : "active",
+            "enum" : [ "pending", "active", "expired", "revoked", "paused" ]
+          },
+          "subscriptionId" : {
+            "maxLength" : 100,
+            "type" : "string",
+            "description" : "订阅资源名称，对应 Subscription metadata.name"
+          },
+          "transactionId" : {
+            "maxLength" : 100,
+            "type" : "string",
+            "description" : "关联交易资源名称，对应 Transaction metadata.name"
+          }
+        }
+      },
+      "JsonPatch" : {
+        "minItems" : 1,
+        "uniqueItems" : true,
+        "type" : "array",
+        "description" : "JSON schema for JSONPatch operations",
+        "items" : {
+          "oneOf" : [ {
+            "$ref" : "#/components/schemas/AddOperation"
+          }, {
+            "$ref" : "#/components/schemas/ReplaceOperation"
+          }, {
+            "$ref" : "#/components/schemas/TestOperation"
+          }, {
+            "$ref" : "#/components/schemas/RemoveOperation"
+          }, {
+            "$ref" : "#/components/schemas/MoveOperation"
+          }, {
+            "$ref" : "#/components/schemas/CopyOperation"
+          } ]
+        }
+      },
+      "Metadata" : {
+        "required" : [ "name" ],
+        "type" : "object",
+        "properties" : {
+          "annotations" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "string"
+            },
+            "description" : "Annotations are like key-value format."
+          },
+          "creationTimestamp" : {
+            "type" : "string",
+            "description" : "Creation timestamp of the Extension.",
+            "format" : "date-time",
+            "nullable" : true
+          },
+          "deletionTimestamp" : {
+            "type" : "string",
+            "description" : "Deletion timestamp of the Extension.",
+            "format" : "date-time",
+            "nullable" : true
+          },
+          "finalizers" : {
+            "uniqueItems" : true,
+            "type" : "array",
+            "nullable" : true,
+            "items" : {
+              "type" : "string",
+              "nullable" : true
+            }
+          },
+          "generateName" : {
+            "type" : "string",
+            "description" : "The name field will be generated automatically according to the given generateName field"
+          },
+          "labels" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "string"
+            },
+            "description" : "Labels are like key-value format."
+          },
+          "name" : {
+            "type" : "string",
+            "description" : "Metadata name"
+          },
+          "version" : {
+            "type" : "integer",
+            "description" : "Current version of the Extension. It will be bumped up every update.",
+            "format" : "int64",
+            "nullable" : true
+          }
+        },
+        "description" : "Metadata of Extension."
+      },
+      "Model" : {
+        "required" : [ "apiVersion", "kind", "metadata", "spec" ],
+        "type" : "object",
+        "properties" : {
+          "apiVersion" : {
+            "type" : "string"
+          },
+          "kind" : {
+            "type" : "string"
+          },
+          "metadata" : {
+            "$ref" : "#/components/schemas/Metadata"
+          },
+          "spec" : {
+            "$ref" : "#/components/schemas/ModelSpec"
+          }
+        }
+      },
+      "ModelList" : {
+        "required" : [ "first", "hasNext", "hasPrevious", "items", "last", "page", "size", "total", "totalPages" ],
+        "type" : "object",
+        "properties" : {
+          "first" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page is the first page."
+          },
+          "hasNext" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page has next page."
+          },
+          "hasPrevious" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page has previous page."
+          },
+          "items" : {
+            "type" : "array",
+            "description" : "A chunk of items.",
+            "items" : {
+              "$ref" : "#/components/schemas/Model"
+            }
+          },
+          "last" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page is the last page."
+          },
+          "page" : {
+            "type" : "integer",
+            "description" : "Page number, starts from 1. If not set or equal to 0, it means no pagination.",
+            "format" : "int32"
+          },
+          "size" : {
+            "type" : "integer",
+            "description" : "Size of each page. If not set or equal to 0, it means no pagination.",
+            "format" : "int32"
+          },
+          "total" : {
+            "type" : "integer",
+            "description" : "Total elements.",
+            "format" : "int64"
+          },
+          "totalPages" : {
+            "type" : "integer",
+            "description" : "Indicates total pages.",
+            "format" : "int64"
+          }
+        }
+      },
+      "ModelSpec" : {
+        "required" : [ "displayName", "id" ],
+        "type" : "object",
+        "properties" : {
+          "description" : {
+            "maxLength" : 500,
+            "type" : "string"
+          },
+          "displayName" : {
+            "maxLength" : 100,
+            "minLength" : 1,
+            "type" : "string",
+            "description" : "显示名称"
+          },
+          "hidden" : {
+            "type" : "boolean",
+            "description" : "是否在选择列表中隐藏",
+            "default" : false
+          },
+          "iconImage" : {
+            "maxLength" : 500,
+            "type" : "string",
+            "description" : "模式图标图片地址"
+          },
+          "id" : {
+            "maxLength" : 64,
+            "minLength" : 1,
+            "pattern" : "^(?:(?!model_)[a-z][a-z0-9_]*|model_[0-9a-f]{8})$",
+            "type" : "string",
+            "description" : "稳定业务标识；系统生成的值为固定前缀加 8 位小写十六进制，创建后不应修改"
+          }
+        }
+      },
+      "MoveOperation" : {
+        "required" : [ "from", "op", "path" ],
+        "type" : "object",
+        "properties" : {
+          "from" : {
+            "pattern" : "^(/[^/~]*(~[01][^/~]*)*)*$",
+            "type" : "string",
+            "description" : "A JSON Pointer path pointing to the location to move/copy from.",
+            "example" : "/a/b/c"
+          },
+          "op" : {
+            "type" : "string",
+            "enum" : [ "move" ]
+          },
+          "path" : {
+            "pattern" : "^(/[^/~]*(~[01][^/~]*)*)*$",
+            "type" : "string",
+            "description" : "A JSON Pointer path pointing to the location to move/copy from.",
+            "example" : "/a/b/c"
+          }
+        }
+      },
+      "PaymentMethod" : {
+        "required" : [ "apiVersion", "kind", "metadata", "spec" ],
+        "type" : "object",
+        "properties" : {
+          "apiVersion" : {
+            "type" : "string"
+          },
+          "kind" : {
+            "type" : "string"
+          },
+          "metadata" : {
+            "$ref" : "#/components/schemas/Metadata"
+          },
+          "spec" : {
+            "$ref" : "#/components/schemas/PaymentMethodSpec"
+          }
+        }
+      },
+      "PaymentMethodList" : {
+        "required" : [ "first", "hasNext", "hasPrevious", "items", "last", "page", "size", "total", "totalPages" ],
+        "type" : "object",
+        "properties" : {
+          "first" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page is the first page."
+          },
+          "hasNext" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page has next page."
+          },
+          "hasPrevious" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page has previous page."
+          },
+          "items" : {
+            "type" : "array",
+            "description" : "A chunk of items.",
+            "items" : {
+              "$ref" : "#/components/schemas/PaymentMethod"
+            }
+          },
+          "last" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page is the last page."
+          },
+          "page" : {
+            "type" : "integer",
+            "description" : "Page number, starts from 1. If not set or equal to 0, it means no pagination.",
+            "format" : "int32"
+          },
+          "size" : {
+            "type" : "integer",
+            "description" : "Size of each page. If not set or equal to 0, it means no pagination.",
+            "format" : "int32"
+          },
+          "total" : {
+            "type" : "integer",
+            "description" : "Total elements.",
+            "format" : "int64"
+          },
+          "totalPages" : {
+            "type" : "integer",
+            "description" : "Indicates total pages.",
+            "format" : "int64"
+          }
+        }
+      },
+      "PaymentMethodSpec" : {
+        "required" : [ "id", "name" ],
+        "type" : "object",
+        "properties" : {
+          "description" : {
+            "maxLength" : 500,
+            "type" : "string"
+          },
+          "iconImage" : {
+            "maxLength" : 500,
+            "type" : "string",
+            "description" : "付款方式图标图片地址"
+          },
+          "id" : {
+            "maxLength" : 64,
+            "minLength" : 1,
+            "pattern" : "^(?:(?!payment_method_)[a-z][a-z0-9_]*|payment_method_[0-9a-f]{8})$",
+            "type" : "string",
+            "description" : "稳定业务标识；系统生成的值为固定前缀加 8 位小写十六进制，创建后不应修改"
+          },
+          "name" : {
+            "maxLength" : 100,
+            "minLength" : 1,
+            "type" : "string",
+            "description" : "付款方式名称"
+          }
+        }
+      },
+      "Plan" : {
+        "required" : [ "apiVersion", "kind", "metadata", "spec" ],
+        "type" : "object",
+        "properties" : {
+          "apiVersion" : {
+            "type" : "string"
+          },
+          "kind" : {
+            "type" : "string"
+          },
+          "metadata" : {
+            "$ref" : "#/components/schemas/Metadata"
+          },
+          "spec" : {
+            "$ref" : "#/components/schemas/PlanSpec"
+          }
+        }
+      },
+      "PlanList" : {
+        "required" : [ "first", "hasNext", "hasPrevious", "items", "last", "page", "size", "total", "totalPages" ],
+        "type" : "object",
+        "properties" : {
+          "first" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page is the first page."
+          },
+          "hasNext" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page has next page."
+          },
+          "hasPrevious" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page has previous page."
+          },
+          "items" : {
+            "type" : "array",
+            "description" : "A chunk of items.",
+            "items" : {
+              "$ref" : "#/components/schemas/Plan"
+            }
+          },
+          "last" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page is the last page."
+          },
+          "page" : {
+            "type" : "integer",
+            "description" : "Page number, starts from 1. If not set or equal to 0, it means no pagination.",
+            "format" : "int32"
+          },
+          "size" : {
+            "type" : "integer",
+            "description" : "Size of each page. If not set or equal to 0, it means no pagination.",
+            "format" : "int32"
+          },
+          "total" : {
+            "type" : "integer",
+            "description" : "Total elements.",
+            "format" : "int64"
+          },
+          "totalPages" : {
+            "type" : "integer",
+            "description" : "Indicates total pages.",
+            "format" : "int64"
+          }
+        }
+      },
+      "PlanPrice" : {
+        "type" : "object",
+        "properties" : {
+          "billingCycle" : {
+            "type" : "string",
+            "description" : "计费周期（参考值）",
+            "default" : "monthly",
+            "enum" : [ "weekly", "monthly", "quarterly", "semi_annual", "yearly", "daily", "custom", "one_time", "usage_based", "irregular" ]
+          },
+          "customInterval" : {
+            "minimum" : 1,
+            "type" : "integer",
+            "description" : "自定义周期数值，billingCycle 为 custom 时生效",
+            "format" : "int32"
+          },
+          "customIntervalUnit" : {
+            "type" : "string",
+            "description" : "自定义周期单位，billingCycle 为 custom 时生效",
+            "enum" : [ "day", "week", "month", "year" ]
+          },
+          "standardPrice" : {
+            "minimum" : 0,
+            "type" : "number",
+            "description" : "该计费周期的标准价格（参考值），实际扣费以 Transaction 为准",
+            "format" : "double"
+          }
+        },
+        "description" : "各计费周期的标准价格（参考值），同一套餐可配置多个计费周期；实际扣费以 Transaction 为准"
+      },
+      "PlanSpec" : {
+        "required" : [ "name" ],
+        "type" : "object",
+        "properties" : {
+          "benefitTypes" : {
+            "type" : "array",
+            "description" : "权益类型列表，对应 BenefitType spec.id",
+            "items" : {
+              "type" : "string",
+              "description" : "权益类型列表，对应 BenefitType spec.id"
+            }
+          },
+          "categoryId" : {
+            "maxLength" : 64,
+            "type" : "string",
+            "description" : "业务分类，对应 Category spec.id"
+          },
+          "currency" : {
+            "maxLength" : 3,
+            "type" : "string",
+            "description" : "币种（参考值），实际币种以 Transaction 为准",
+            "default" : "CNY",
+            "enum" : [ "CNY", "USD", "EUR", "GBP", "JPY", "HKD", "KRW", "SGD", "AUD", "CAD", "TWD" ]
+          },
+          "description" : {
+            "maxLength" : 1000,
+            "type" : "string",
+            "description" : "套餐描述"
+          },
+          "effectiveEndDate" : {
+            "maxLength" : 10,
+            "type" : "string",
+            "description" : "套餐生效结束日期，格式 yyyy-MM-dd"
+          },
+          "effectiveStartDate" : {
+            "maxLength" : 10,
+            "type" : "string",
+            "description" : "套餐生效开始日期，格式 yyyy-MM-dd"
+          },
+          "includedPlanIds" : {
+            "type" : "array",
+            "description" : "随附会员的套餐模板资源名称列表，对应 Plan metadata.name；开通该套餐时会自动生成对应权益周期",
+            "items" : {
+              "type" : "string",
+              "description" : "随附会员的套餐模板资源名称列表，对应 Plan metadata.name；开通该套餐时会自动生成对应权益周期"
+            }
+          },
+          "isActive" : {
+            "type" : "boolean",
+            "description" : "是否当前有效"
+          },
+          "isMembershipTier" : {
+            "type" : "boolean",
+            "description" : "是否为会员等级，true 表示 Plan 代表某个会员等级"
+          },
+          "modelId" : {
+            "maxLength" : 64,
+            "type" : "string",
+            "description" : "商业模式，对应 Model spec.id"
+          },
+          "name" : {
+            "maxLength" : 100,
+            "minLength" : 1,
+            "type" : "string",
+            "description" : "套餐名称"
+          },
+          "paymentType" : {
+            "maxLength" : 64,
+            "type" : "string",
+            "description" : "付款机制（参考值），对应 PaymentType"
+          },
+          "prices" : {
+            "type" : "array",
+            "description" : "各计费周期的标准价格（参考值），同一套餐可配置多个计费周期；实际扣费以 Transaction 为准",
+            "items" : {
+              "$ref" : "#/components/schemas/PlanPrice"
+            }
+          },
+          "providerId" : {
+            "maxLength" : 100,
+            "type" : "string",
+            "description" : "供应商资源名称，对应 Provider metadata.name"
+          },
+          "renewalType" : {
+            "type" : "string",
+            "description" : "续费机制（参考值）",
+            "default" : "unknown",
+            "enum" : [ "auto_renew", "manual_renew", "non_renewing", "usage_billed", "unknown" ]
+          },
+          "tags" : {
+            "type" : "array",
+            "description" : "套餐标签列表",
+            "items" : {
+              "type" : "string",
+              "description" : "套餐标签列表"
+            }
+          },
+          "tierOrder" : {
+            "maxLength" : 50,
+            "type" : "string",
+            "description" : "会员等级顺序，用于排序显示"
+          }
+        }
+      },
+      "Provider" : {
+        "required" : [ "apiVersion", "kind", "metadata", "spec" ],
+        "type" : "object",
+        "properties" : {
+          "apiVersion" : {
+            "type" : "string"
+          },
+          "kind" : {
+            "type" : "string"
+          },
+          "metadata" : {
+            "$ref" : "#/components/schemas/Metadata"
+          },
+          "spec" : {
+            "$ref" : "#/components/schemas/ProviderSpec"
+          }
+        }
+      },
+      "ProviderList" : {
+        "required" : [ "first", "hasNext", "hasPrevious", "items", "last", "page", "size", "total", "totalPages" ],
+        "type" : "object",
+        "properties" : {
+          "first" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page is the first page."
+          },
+          "hasNext" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page has next page."
+          },
+          "hasPrevious" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page has previous page."
+          },
+          "items" : {
+            "type" : "array",
+            "description" : "A chunk of items.",
+            "items" : {
+              "$ref" : "#/components/schemas/Provider"
+            }
+          },
+          "last" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page is the last page."
+          },
+          "page" : {
+            "type" : "integer",
+            "description" : "Page number, starts from 1. If not set or equal to 0, it means no pagination.",
+            "format" : "int32"
+          },
+          "size" : {
+            "type" : "integer",
+            "description" : "Size of each page. If not set or equal to 0, it means no pagination.",
+            "format" : "int32"
+          },
+          "total" : {
+            "type" : "integer",
+            "description" : "Total elements.",
+            "format" : "int64"
+          },
+          "totalPages" : {
+            "type" : "integer",
+            "description" : "Indicates total pages.",
+            "format" : "int64"
+          }
+        }
+      },
+      "ProviderSpec" : {
+        "required" : [ "displayName" ],
+        "type" : "object",
+        "properties" : {
+          "description" : {
+            "maxLength" : 1000,
+            "type" : "string",
+            "description" : "供应商描述"
+          },
+          "displayName" : {
+            "maxLength" : 100,
+            "minLength" : 1,
+            "type" : "string",
+            "description" : "显示名称"
+          },
+          "iconImage" : {
+            "maxLength" : 500,
+            "type" : "string",
+            "description" : "供应商图标图片地址"
+          },
+          "website" : {
+            "maxLength" : 500,
+            "type" : "string",
+            "description" : "官方网站或供应商管理页面"
+          }
+        }
+      },
+      "RemoveOperation" : {
+        "required" : [ "op", "path" ],
+        "type" : "object",
+        "properties" : {
+          "op" : {
+            "type" : "string",
+            "enum" : [ "remove" ]
+          },
+          "path" : {
+            "pattern" : "^(/[^/~]*(~[01][^/~]*)*)*$",
+            "type" : "string",
+            "description" : "A JSON Pointer path pointing to the location to move/copy from.",
+            "example" : "/a/b/c"
+          }
+        }
+      },
+      "ReplaceOperation" : {
+        "required" : [ "op", "path", "value" ],
+        "type" : "object",
+        "properties" : {
+          "op" : {
+            "type" : "string",
+            "enum" : [ "replace" ]
+          },
+          "path" : {
+            "pattern" : "^(/[^/~]*(~[01][^/~]*)*)*$",
+            "type" : "string",
+            "description" : "A JSON Pointer path pointing to the location to move/copy from.",
+            "example" : "/a/b/c"
+          },
+          "value" : {
+            "description" : "Value can be any JSON value"
+          }
+        }
+      },
+      "Subscription" : {
+        "required" : [ "apiVersion", "kind", "metadata", "spec" ],
+        "type" : "object",
+        "properties" : {
+          "apiVersion" : {
+            "type" : "string"
+          },
+          "kind" : {
+            "type" : "string"
+          },
+          "metadata" : {
+            "$ref" : "#/components/schemas/Metadata"
+          },
+          "spec" : {
+            "$ref" : "#/components/schemas/SubscriptionSpec"
+          }
+        }
+      },
+      "SubscriptionList" : {
+        "required" : [ "first", "hasNext", "hasPrevious", "items", "last", "page", "size", "total", "totalPages" ],
+        "type" : "object",
+        "properties" : {
+          "first" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page is the first page."
+          },
+          "hasNext" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page has next page."
+          },
+          "hasPrevious" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page has previous page."
+          },
+          "items" : {
+            "type" : "array",
+            "description" : "A chunk of items.",
+            "items" : {
+              "$ref" : "#/components/schemas/Subscription"
+            }
+          },
+          "last" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page is the last page."
+          },
+          "page" : {
+            "type" : "integer",
+            "description" : "Page number, starts from 1. If not set or equal to 0, it means no pagination.",
+            "format" : "int32"
+          },
+          "size" : {
+            "type" : "integer",
+            "description" : "Size of each page. If not set or equal to 0, it means no pagination.",
+            "format" : "int32"
+          },
+          "total" : {
+            "type" : "integer",
+            "description" : "Total elements.",
+            "format" : "int64"
+          },
+          "totalPages" : {
+            "type" : "integer",
+            "description" : "Indicates total pages.",
+            "format" : "int64"
+          }
+        }
+      },
+      "SubscriptionSpec" : {
+        "type" : "object",
+        "properties" : {
+          "accountId" : {
+            "maxLength" : 100,
+            "type" : "string",
+            "description" : "账户资源名称，对应 Account metadata.name"
+          },
+          "autoCreated" : {
+            "type" : "boolean",
+            "description" : "是否为随附会员自动创建的订阅"
+          },
+          "iconImage" : {
+            "maxLength" : 500,
+            "type" : "string",
+            "description" : "订阅图标图片地址"
+          },
+          "planId" : {
+            "maxLength" : 100,
+            "type" : "string",
+            "description" : "套餐资源名称，对应 Plan metadata.name（可选）"
+          },
+          "priority" : {
+            "type" : "integer",
+            "description" : "排序优先级，值越小越靠前；未设置时排在有优先级的订阅之后",
+            "format" : "int32"
+          },
+          "provider" : {
+            "maxLength" : 100,
+            "type" : "string",
+            "description" : "平台或服务提供商旧文本，用于兼容历史数据"
+          },
+          "providerId" : {
+            "maxLength" : 100,
+            "type" : "string",
+            "description" : "供应商资源名称，对应 Provider metadata.name"
+          }
+        }
+      },
+      "Tag" : {
+        "required" : [ "apiVersion", "kind", "metadata", "spec" ],
+        "type" : "object",
+        "properties" : {
+          "apiVersion" : {
+            "type" : "string"
+          },
+          "kind" : {
+            "type" : "string"
+          },
+          "metadata" : {
+            "$ref" : "#/components/schemas/Metadata"
+          },
+          "spec" : {
+            "$ref" : "#/components/schemas/TagSpec"
+          }
+        }
+      },
+      "TagList" : {
+        "required" : [ "first", "hasNext", "hasPrevious", "items", "last", "page", "size", "total", "totalPages" ],
+        "type" : "object",
+        "properties" : {
+          "first" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page is the first page."
+          },
+          "hasNext" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page has next page."
+          },
+          "hasPrevious" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page has previous page."
+          },
+          "items" : {
+            "type" : "array",
+            "description" : "A chunk of items.",
+            "items" : {
+              "$ref" : "#/components/schemas/Tag"
+            }
+          },
+          "last" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page is the last page."
+          },
+          "page" : {
+            "type" : "integer",
+            "description" : "Page number, starts from 1. If not set or equal to 0, it means no pagination.",
+            "format" : "int32"
+          },
+          "size" : {
+            "type" : "integer",
+            "description" : "Size of each page. If not set or equal to 0, it means no pagination.",
+            "format" : "int32"
+          },
+          "total" : {
+            "type" : "integer",
+            "description" : "Total elements.",
+            "format" : "int64"
+          },
+          "totalPages" : {
+            "type" : "integer",
+            "description" : "Indicates total pages.",
+            "format" : "int64"
+          }
+        }
+      },
+      "TagSpec" : {
+        "required" : [ "id", "name" ],
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "maxLength" : 64,
+            "minLength" : 1,
+            "pattern" : "^(?:(?!tag_)[a-z][a-z0-9_]*|tag_[0-9a-f]{8})$",
+            "type" : "string",
+            "description" : "稳定业务标识；系统生成的值为固定前缀加 8 位小写十六进制，创建后不应修改"
+          },
+          "name" : {
+            "maxLength" : 50,
+            "minLength" : 1,
+            "type" : "string",
+            "description" : "标签名称"
+          }
+        }
+      },
+      "TestOperation" : {
+        "required" : [ "op", "path", "value" ],
+        "type" : "object",
+        "properties" : {
+          "op" : {
+            "type" : "string",
+            "enum" : [ "test" ]
+          },
+          "path" : {
+            "pattern" : "^(/[^/~]*(~[01][^/~]*)*)*$",
+            "type" : "string",
+            "description" : "A JSON Pointer path pointing to the location to move/copy from.",
+            "example" : "/a/b/c"
+          },
+          "value" : {
+            "description" : "Value can be any JSON value"
+          }
+        }
+      },
+      "Transaction" : {
+        "required" : [ "apiVersion", "kind", "metadata", "spec" ],
+        "type" : "object",
+        "properties" : {
+          "apiVersion" : {
+            "type" : "string"
+          },
+          "kind" : {
+            "type" : "string"
+          },
+          "metadata" : {
+            "$ref" : "#/components/schemas/Metadata"
+          },
+          "spec" : {
+            "$ref" : "#/components/schemas/TransactionSpec"
+          }
+        }
+      },
+      "TransactionList" : {
+        "required" : [ "first", "hasNext", "hasPrevious", "items", "last", "page", "size", "total", "totalPages" ],
+        "type" : "object",
+        "properties" : {
+          "first" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page is the first page."
+          },
+          "hasNext" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page has next page."
+          },
+          "hasPrevious" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page has previous page."
+          },
+          "items" : {
+            "type" : "array",
+            "description" : "A chunk of items.",
+            "items" : {
+              "$ref" : "#/components/schemas/Transaction"
+            }
+          },
+          "last" : {
+            "type" : "boolean",
+            "description" : "Indicates whether current page is the last page."
+          },
+          "page" : {
+            "type" : "integer",
+            "description" : "Page number, starts from 1. If not set or equal to 0, it means no pagination.",
+            "format" : "int32"
+          },
+          "size" : {
+            "type" : "integer",
+            "description" : "Size of each page. If not set or equal to 0, it means no pagination.",
+            "format" : "int32"
+          },
+          "total" : {
+            "type" : "integer",
+            "description" : "Total elements.",
+            "format" : "int64"
+          },
+          "totalPages" : {
+            "type" : "integer",
+            "description" : "Indicates total pages.",
+            "format" : "int64"
+          }
+        }
+      },
+      "TransactionSpec" : {
+        "required" : [ "name" ],
+        "type" : "object",
+        "properties" : {
+          "accountId" : {
+            "maxLength" : 100,
+            "type" : "string",
+            "description" : "账户资源名称，对应 Account metadata.name"
+          },
+          "actualAmount" : {
+            "minimum" : 0,
+            "type" : "number",
+            "description" : "实际支付金额（优惠后），退款时为负数，免费权益时为 0",
+            "format" : "double"
+          },
+          "currency" : {
+            "maxLength" : 3,
+            "type" : "string",
+            "description" : "本次交易的币种",
+            "default" : "CNY",
+            "enum" : [ "CNY", "USD", "EUR", "GBP", "JPY", "HKD", "KRW", "SGD", "AUD", "CAD", "TWD" ]
+          },
+          "description" : {
+            "maxLength" : 1000,
+            "type" : "string",
+            "description" : "交易描述或备注"
+          },
+          "discountAmount" : {
+            "type" : "number",
+            "description" : "折扣金额（原价 - 实际支付金额）",
+            "format" : "double"
+          },
+          "discountDescription" : {
+            "maxLength" : 500,
+            "type" : "string",
+            "description" : "折扣/优惠说明，如 \"双十一5折\"、\"新用户首月\""
+          },
+          "durationType" : {
+            "type" : "string",
+            "description" : "权益期限计算方式",
+            "enum" : [ "billing_cycle", "fixed_days", "fixed_start_end", "custom", "unknown" ]
+          },
+          "entitlementEnd" : {
+            "type" : "string",
+            "description" : "对应权益结束时间（UTC）",
+            "format" : "date-time"
+          },
+          "entitlementPeriodId" : {
+            "type" : "string",
+            "description" : "关联的权益周期，对应 EntitlementPeriod metadata.name"
+          },
+          "entitlementStart" : {
+            "type" : "string",
+            "description" : "对应权益开始时间（UTC）",
+            "format" : "date-time"
+          },
+          "externalTransactionId" : {
+            "maxLength" : 200,
+            "type" : "string",
+            "description" : "外部交易 ID，如 PayPal 交易号、Stripe PaymentIntent ID"
+          },
+          "fixedDays" : {
+            "minimum" : 0,
+            "type" : "integer",
+            "description" : "固定权益天数，durationType 为 fixed_days 时使用",
+            "format" : "int32"
+          },
+          "name" : {
+            "maxLength" : 100,
+            "minLength" : 1,
+            "type" : "string",
+            "description" : "交易名称或描述"
+          },
+          "originalAmount" : {
+            "minimum" : 0,
+            "type" : "number",
+            "description" : "原价（优惠前）",
+            "format" : "double"
+          },
+          "paymentAccount" : {
+            "maxLength" : 200,
+            "type" : "string",
+            "description" : "付款账户备注"
+          },
+          "paymentMethod" : {
+            "maxLength" : 64,
+            "type" : "string",
+            "description" : "付款方式，对应 PaymentMethod spec.id"
+          },
+          "priceType" : {
+            "type" : "string",
+            "description" : "价格类型",
+            "default" : "standard",
+            "enum" : [ "standard", "promotional", "discounted", "trial", "free", "custom" ]
+          },
+          "providerId" : {
+            "maxLength" : 100,
+            "type" : "string",
+            "description" : "供应商资源名称，对应 Provider metadata.name"
+          },
+          "status" : {
+            "type" : "string",
+            "description" : "交易状态",
+            "default" : "completed",
+            "enum" : [ "pending", "completed", "failed", "cancelled", "refunded", "partially_refunded", "processing" ]
+          },
+          "subscriptionId" : {
+            "maxLength" : 100,
+            "type" : "string",
+            "description" : "订阅资源名称，对应 Subscription metadata.name"
+          },
+          "transactionReference" : {
+            "maxLength" : 200,
+            "type" : "string",
+            "description" : "交易参考编号，如支付单号、订单号"
+          },
+          "transactionTime" : {
+            "type" : "string",
+            "description" : "实际交易时间（UTC）",
+            "format" : "date-time"
+          },
+          "transactionType" : {
+            "type" : "string",
+            "description" : "交易类型",
+            "default" : "charge",
+            "enum" : [ "charge", "refund", "partial_refund", "gift", "manual_adjustment", "trial_conversion", "usage_credit" ]
+          }
+        }
+      }
+    },
+    "securitySchemes" : {
+      "basicAuth" : {
+        "scheme" : "basic",
+        "type" : "http"
+      },
+      "bearerAuth" : {
+        "bearerFormat" : "JWT",
+        "scheme" : "bearer",
+        "type" : "http"
+      }
+    }
+  }
+}

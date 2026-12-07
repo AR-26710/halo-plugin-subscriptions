@@ -1,0 +1,24 @@
+# Refer https://docs.halo.run/developer-guide/plugin/basics/manifest
+
+apiVersion: plugin.halo.run/v1alpha1
+kind: Plugin
+metadata:
+  # The name defines how the plugin is invoked, A unique name
+  name: plugin-subscriptions
+spec:
+  enabled: true
+  requires: ">=2.27.0"
+  author:
+    name: firefly
+    website: https://github.com/firefly
+  logo: logo.png
+  homepage: https://github.com/firefly/plugin-subscriptions#readme
+  repo: https://github.com/firefly/plugin-subscriptions
+  issues: https://github.com/firefly/plugin-subscriptions/issues
+  displayName: "订阅记录"
+  description: "记录和管理各类周期性付费服务，支持自定义业务分类、商业模式、权益、计费周期、续费机制、付款方式与标签。"
+  settingName: plugin-subscriptions-settings
+  configMapName: plugin-subscriptions-config
+  license:
+    - name: "GPL-3.0"
+      url: "https://github.com/firefly/plugin-subscriptions/blob/main/LICENSE"

@@ -1,0 +1,68 @@
+apiVersion: notification.halo.run/v1alpha1
+kind: NotificationTemplate
+metadata:
+  name: plugin-subscriptions-period-expiring-template
+spec:
+  reasonSelector:
+    reasonType: plugin-subscriptions-period-expiring
+    language: default
+  template:
+    title: "订阅「[(${periodName})]」将于 [(${endDate})] 到期"
+    rawBody: |
+      你的订阅「[(${periodName})]」将于 [(${endDate})] 到期，还剩 [(${daysLeft})] 天。
+      请及时处理续费，以免权益中断。
+    htmlBody: |
+      <p>你的订阅「<strong>[(${periodName})]</strong>」将于 <strong>[(${endDate})]</strong> 到期，还剩 <strong>[(${daysLeft})]</strong> 天。</p>
+      <p>请及时处理续费，以免权益中断。</p>
+---
+apiVersion: notification.halo.run/v1alpha1
+kind: NotificationTemplate
+metadata:
+  name: plugin-subscriptions-period-renewal-due-template
+spec:
+  reasonSelector:
+    reasonType: plugin-subscriptions-period-renewal-due
+    language: default
+  template:
+    title: "订阅「[(${periodName})]」将于 [(${nextBillingDate})] 续费"
+    rawBody: |
+      你的订阅「[(${periodName})]」预计将于 [(${nextBillingDate})] 续费，还剩 [(${daysLeft})] 天。
+      预计扣费金额：[(${currency})] [(${amount})]。
+    htmlBody: |
+      <p>你的订阅「<strong>[(${periodName})]</strong>」预计将于 <strong>[(${nextBillingDate})]</strong> 续费，还剩 <strong>[(${daysLeft})]</strong> 天。</p>
+      <p>预计扣费金额：<strong>[(${currency})] [(${amount})]</strong></p>
+---
+apiVersion: notification.halo.run/v1alpha1
+kind: NotificationTemplate
+metadata:
+  name: plugin-subscriptions-new-comment-template
+spec:
+  reasonSelector:
+    reasonType: plugin-subscriptions-new-comment
+    language: default
+  template:
+    title: "[(${commenter})] 评论了订阅《[(${subscriptionTitle})]》"
+    rawBody: |
+      [(${subscriber.displayName})] 你好：
+
+        [(${commenter})] 评论了订阅 《[(${subscriptionTitle})]》，以下是评论的具体内容：
+
+        [(${content})]
+
+        [(${commentUrl != null ? '查看评论：' + commentUrl : ''})]
+    htmlBody: |
+      <div class="notification-content">
+        <div class="head">
+          <p class="honorific" th:text="|${subscriber.displayName} 你好：|"></p>
+        </div>
+        <div class="body">
+          <p>
+            <span th:text="${commenter}"></span> 评论了订阅
+            <a th:href="${subscriptionUrl}" target="_blank" th:text="|《${subscriptionTitle}》|"></a>
+            <span>，以下是评论的具体内容：</span>
+          </p>
+          <div class="content" th:utext="${content}"></div>
+          <p th:if="${commentUrl}"><a th:href="${commentUrl}" target="_blank">查看评论</a></p>
+        </div>
+        <div></div>
+      </div>

@@ -1,0 +1,255 @@
+<script setup lang="ts">
+import { transactionStatusLabel } from '@/domain/transaction'
+import { VButton, VEmpty, VPagination } from '@halo-dev/components'
+import { formatAmount } from '@/utils/amount'
+import type { TransactionRow } from './types'
+
+withDefaults(
+  defineProps<{
+    /** 当前页明细数据，筛选、排序与分页均由后端完成。 */
+    rows: readonly TransactionRow[]
+    total: number
+    page: number
+    size: number
+    loading?: boolean
+    error?: boolean
+  }>(),
+  { loading: false, error: false },
+)
+
+const emit = defineEmits<{
+  (event: 'retry'): void
+  (event: 'update:page', value: number): void
+  (event: 'update:size', value: number): void
+}>()
+
+const sizeOptions = [10, 20, 50]
+
+function handlePageChange(value: number) {
+  emit('update:page', value)
+}
+
+function handleSizeChange(value: number) {
+  emit('update:size', value)
+}
+
+function statusClass(status?: string): string {
+  switch (status) {
+    case 'completed':
+      return 'is-success'
+    case 'refunded':
+    case 'partially_refunded':
+      return 'is-info'
+    case 'pending':
+    case 'processing':
+      return 'is-warning'
+    case 'failed':
+    case 'cancelled':
+      return 'is-danger'
+    default:
+      return 'is-neutral'
+  }
+}
+</script>
+
+<template>
+  <div class="stat-table-wrap">
+    <div v-if="error" class="stat-table-error">
+      <span>扣费明细加载失败</span>
+      <VButton size="sm" @click="emit('retry')">重试</VButton>
+    </div>
+    <VEmpty
+      v-else-if="!loading && !rows.length"
+      title="暂无扣费记录"
+      message="当前筛选条件下没有交易记录。"
+    />
+    <template v-else>
+      <div class="stat-table-scroll">
+        <table class="stat-table">
+          <thead>
+            <tr>
+              <th>时间</th>
+              <th>交易</th>
+              <th class="col-subscription">订阅</th>
+              <th class="col-provider">供应商</th>
+              <th class="col-type">类型</th>
+              <th class="numeric">金额</th>
+              <th>状态</th>
+            </tr>
+          </thead>
+          <tbody v-if="loading">
+            <tr v-for="index in 5" :key="index" aria-hidden="true">
+              <td colspan="7"><div class="stat-skel-bar"></div></td>
+            </tr>
+          </tbody>
+          <tbody v-else>
+            <tr v-for="row in rows" :key="row.id" class="stat-table-row">
+              <td class="stat-table-time">{{ row.time }}</td>
+              <td class="stat-ellipsis stat-strong" :title="row.name">{{ row.name }}</td>
+              <td class="col-subscription stat-ellipsis" :title="row.subscription">
+                {{ row.subscription }}
+              </td>
+              <td class="col-provider stat-ellipsis" :title="row.provider">{{ row.provider }}</td>
+              <td class="col-type">{{ row.type }}</td>
+              <td class="numeric" :class="{ 'is-refund': (row.amount ?? 0) < 0 }">
+                {{ formatAmount(row.amount, row.currency) }}
+              </td>
+              <td>
+                <span class="stat-status" :class="statusClass(row.status)">
+                  {{ transactionStatusLabel(row.status) }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div v-if="!loading" class="stat-table-footer">
+        <span>共 {{ total }} 条</span>
+        <VPagination
+          v-if="total > 0"
+          :page="page"
+          :size="size"
+          :total="total"
+          :size-options="sizeOptions"
+          :show-total="false"
+          size-label="条 / 页"
+          @update:page="handlePageChange"
+          @update:size="handleSizeChange"
+        />
+      </div>
+    </template>
+  </div>
+</template>
+
+<style scoped>
+.stat-table-wrap {
+  min-width: 0;
+}
+.stat-table-scroll {
+  overflow-x: auto;
+}
+.stat-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.stat-table th {
+  padding: 7px 9px 6px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #f9fafb;
+  color: #6b7280;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: left;
+  white-space: nowrap;
+}
+.stat-table td {
+  padding: 6px 9px;
+  border-top: 1px solid #f3f4f6;
+  color: #374151;
+  white-space: nowrap;
+}
+.stat-table tbody:first-of-type td {
+  border-top: 0;
+}
+.stat-table .numeric {
+  text-align: right;
+}
+.stat-table-row:hover {
+  background: #f9fafb;
+}
+.stat-table-time {
+  color: #6b7280;
+}
+.stat-ellipsis {
+  max-width: 220px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.stat-strong {
+  color: #111827;
+  font-weight: 500;
+}
+.stat-table .is-refund {
+  color: #059669;
+}
+.stat-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.stat-status.is-success {
+  background: #dcfce7;
+  color: #15803d;
+}
+.stat-status.is-info {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+.stat-status.is-warning {
+  background: #fef3c7;
+  color: #b45309;
+}
+.stat-status.is-danger {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+.stat-status.is-neutral {
+  background: #f3f4f6;
+  color: #4b5563;
+}
+.stat-skel-bar {
+  height: 14px;
+  border-radius: 4px;
+  background: #f3f4f6;
+  animation: stat-skel-pulse 1.2s ease-in-out infinite;
+}
+.stat-table-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 40px 0;
+  color: #6b7280;
+  font-size: 13px;
+}
+.stat-table-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  color: #9ca3af;
+  font-size: 11px;
+}
+@keyframes stat-skel-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+@media (max-width: 1279px) {
+  .col-provider {
+    display: none;
+  }
+}
+@media (max-width: 1023px) {
+  .col-type {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .col-subscription {
+    display: none;
+  }
+  .stat-ellipsis {
+    max-width: 140px;
+  }
+}
+</style>
