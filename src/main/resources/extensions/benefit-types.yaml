@@ -1,0 +1,131 @@
+apiVersion: subscription.plugin.firefly.i/v1alpha1
+kind: BenefitType
+metadata:
+  name: content-access
+  labels:
+    halo.run/do-not-overwrite: "true"
+spec:
+  id: content_access
+  displayName: 内容访问
+  hidden: false
+---
+apiVersion: subscription.plugin.firefly.i/v1alpha1
+kind: BenefitType
+metadata:
+  name: exclusive-content
+  labels:
+    halo.run/do-not-overwrite: "true"
+spec:
+  id: exclusive_content
+  displayName: 独家内容
+  hidden: false
+---
+apiVersion: subscription.plugin.firefly.i/v1alpha1
+kind: BenefitType
+metadata:
+  name: premium-features
+  labels:
+    halo.run/do-not-overwrite: "true"
+spec:
+  id: premium_features
+  displayName: 高级功能
+  hidden: false
+---
+apiVersion: subscription.plugin.firefly.i/v1alpha1
+kind: BenefitType
+metadata:
+  name: ad-free
+  labels:
+    halo.run/do-not-overwrite: "true"
+spec:
+  id: ad_free
+  displayName: 无广告
+  hidden: false
+---
+apiVersion: subscription.plugin.firefly.i/v1alpha1
+kind: BenefitType
+metadata:
+  name: discount
+  labels:
+    halo.run/do-not-overwrite: "true"
+spec:
+  id: discount
+  displayName: 折扣优惠
+  hidden: false
+---
+apiVersion: subscription.plugin.firefly.i/v1alpha1
+kind: BenefitType
+metadata:
+  name: priority-access
+  labels:
+    halo.run/do-not-overwrite: "true"
+spec:
+  id: priority_access
+  displayName: 优先访问
+  hidden: false
+---
+apiVersion: subscription.plugin.firefly.i/v1alpha1
+kind: BenefitType
+metadata:
+  name: physical-goods
+  labels:
+    halo.run/do-not-overwrite: "true"
+spec:
+  id: physical_goods
+  displayName: 实体商品
+  hidden: false
+---
+apiVersion: subscription.plugin.firefly.i/v1alpha1
+kind: BenefitType
+metadata:
+  name: community-access
+  labels:
+    halo.run/do-not-overwrite: "true"
+spec:
+  id: community_access
+  displayName: 社群访问
+  hidden: false
+---
+apiVersion: subscription.plugin.firefly.i/v1alpha1
+kind: BenefitType
+metadata:
+  name: personal-service
+  labels:
+    halo.run/do-not-overwrite: "true"
+spec:
+  id: personal_service
+  displayName: 专属服务
+  hidden: false
+---
+apiVersion: subscription.plugin.firefly.i/v1alpha1
+kind: BenefitType
+metadata:
+  name: cloud-storage
+  labels:
+    halo.run/do-not-overwrite: "true"
+spec:
+  id: cloud_storage
+  displayName: 云存储
+  hidden: false
+---
+apiVersion: subscription.plugin.firefly.i/v1alpha1
+kind: BenefitType
+metadata:
+  name: unlimited-usage
+  labels:
+    halo.run/do-not-overwrite: "true"
+spec:
+  id: unlimited_usage
+  displayName: 无限使用
+  hidden: false
+---
+apiVersion: subscription.plugin.firefly.i/v1alpha1
+kind: BenefitType
+metadata:
+  name: other
+  labels:
+    halo.run/do-not-overwrite: "true"
+spec:
+  id: other
+  displayName: 其他
+  hidden: false

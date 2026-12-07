@@ -1,0 +1,236 @@
+<script setup lang="ts">
+import { entitlementPeriodApiClient } from '@/api'
+import { syncPeriodChildren } from '@/api/console'
+import EditingModal from '@/components/shared/EditingModal.vue'
+import type { ReferenceNameMaps } from '@/domain/references'
+import {
+  ENTITLEMENT_STATUS_OPTIONS,
+  PERIOD_SOURCE_OPTIONS,
+  PERIOD_TYPE_OPTIONS,
+} from '@/domain/transaction'
+import type { EntitlementPeriod, EntitlementPeriodSpec } from '@/api/generated'
+import { Toast } from '@halo-dev/components'
+import { ref, useTemplateRef } from 'vue'
+
+const props = defineProps<{
+  period: EntitlementPeriod
+  names?: ReferenceNameMaps
+}>()
+
+const emit = defineEmits<{
+  (event: 'saved'): void
+  (event: 'close'): void
+}>()
+
+const modal = useTemplateRef<InstanceType<typeof EditingModal> | null>('modal')
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const form = useTemplateRef<any>('form')
+const saving = ref(false)
+
+function toLocalInput(iso?: string): string {
+  if (!iso) return ''
+  try {
+    const d = new Date(iso)
+    if (Number.isNaN(d.getTime())) return ''
+    const pad = (value: number) => String(value).padStart(2, '0')
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(
+      d.getHours(),
+    )}:${pad(d.getMinutes())}`
+  } catch {
+    return ''
+  }
+}
+
+function toIso(value?: string): string | undefined {
+  if (!value) return undefined
+  const date = new Date(value)
+  return Number.isNaN(date.getTime()) ? undefined : date.toISOString()
+}
+
+const spec = props.period.spec
+
+const data = ref({
+  name: spec.name ?? '',
+  periodType: spec.periodType ?? 'regular',
+  source: spec.source ?? 'purchase',
+  status: spec.status ?? 'active',
+  startDate: toLocalInput(spec.startDate),
+  endDate: toLocalInput(spec.endDate),
+  membershipTier: spec.membershipTier ?? '',
+  nextBillingDate: spec.nextBillingDate ? toLocalInput(spec.nextBillingDate).slice(0, 10) : '',
+  autoRenew: spec.autoRenew ?? false,
+  description: spec.description ?? '',
+})
+
+function submit() {
+  form.value?.node?.submit()
+}
+
+async function handleSubmit() {
+  if (saving.value) return
+
+  const name = data.value.name.trim()
+  if (!name) {
+    Toast.error('请填写权益周期名称')
+    return
+  }
+
+  const startDate = toIso(data.value.startDate)
+  if (!startDate) {
+    Toast.error('请填写有效的开始时间')
+    return
+  }
+
+  const endDate = toIso(data.value.endDate)
+  if (endDate && new Date(endDate) <= new Date(startDate)) {
+    Toast.error('结束时间必须晚于开始时间')
+    return
+  }
+
+  const updatedSpec: EntitlementPeriodSpec = {
+    ...props.period.spec,
+    name,
+    periodType: data.value.periodType as EntitlementPeriodSpec['periodType'],
+    source: data.value.source as EntitlementPeriodSpec['source'],
+    status: data.value.status as EntitlementPeriodSpec['status'],
+    startDate,
+    endDate: endDate,
+    membershipTier: data.value.membershipTier.trim() || undefined,
+    nextBillingDate: data.value.nextBillingDate ? toIso(data.value.nextBillingDate) : undefined,
+    autoRenew: data.value.autoRenew,
+    description: data.value.description.trim() || undefined,
+  }
+
+  saving.value = true
+  try {
+    await entitlementPeriodApiClient.updateEntitlementPeriod({
+      name: props.period.metadata.name,
+      entitlementPeriod: {
+        ...props.period,
+        spec: updatedSpec,
+      } as EntitlementPeriod,
+    })
+
+    // 主周期时间或状态变化时同步随附会员，保持组合权益一致。
+    if (!props.period.spec.parentPeriodId) {
+      try {
+        await syncPeriodChildren(props.period.metadata.name, {
+          startDate,
+          endDate,
+          status: updatedSpec.status,
+          source: updatedSpec.source,
+        })
+      } catch {
+        Toast.warning('主周期已更新，但随附会员同步失败，请稍后重试。')
+      }
+    }
+
+    Toast.success('权益周期已更新')
+    modal.value?.close()
+    emit('saved')
+    emit('close')
+  } catch {
+    Toast.error('权益周期更新失败，请重试。')
+  } finally {
+    saving.value = false
+  }
+}
+</script>
+
+<template>
+  <EditingModal
+    ref="modal"
+    title="编辑权益周期"
+    :width="800"
+    :is-editing="true"
+    :saving="saving"
+    @submit="submit"
+    @close="emit('close')"
+  >
+    <FormKit
+      id="entitlement-period-edit-form"
+      ref="form"
+      type="form"
+      :config="{ validationVisibility: 'submit' }"
+      @submit="handleSubmit"
+    >
+      <FormKit
+        v-model="data.name"
+        type="text"
+        name="name"
+        label="权益周期名称"
+        placeholder="例如：11 月权益期"
+        validation="required"
+        :validation-messages="{ required: '请填写权益周期名称' }"
+        maxlength="100"
+      />
+
+      <div class="form-grid form-grid--split">
+        <FormKit
+          v-model="data.periodType"
+          type="select"
+          name="periodType"
+          label="周期类型"
+          :options="PERIOD_TYPE_OPTIONS"
+        />
+        <FormKit
+          v-model="data.source"
+          type="select"
+          name="source"
+          label="权益来源"
+          :options="PERIOD_SOURCE_OPTIONS"
+        />
+      </div>
+
+      <div class="form-grid form-grid--split">
+        <FormKit
+          v-model="data.startDate"
+          type="datetime-local"
+          name="startDate"
+          label="开始时间"
+          validation="required"
+          :validation-messages="{ required: '请填写开始时间' }"
+        />
+        <FormKit v-model="data.endDate" type="datetime-local" name="endDate" label="结束时间" />
+      </div>
+
+      <div class="form-grid form-grid--split">
+        <FormKit
+          v-model="data.status"
+          type="select"
+          name="status"
+          label="权益状态"
+          :options="ENTITLEMENT_STATUS_OPTIONS"
+        />
+        <FormKit
+          v-model="data.membershipTier"
+          type="text"
+          name="membershipTier"
+          label="会员等级"
+          placeholder="例如：高级会员"
+          maxlength="50"
+        />
+      </div>
+
+      <div class="form-grid form-grid--split">
+        <FormKit
+          v-model="data.nextBillingDate"
+          type="date"
+          name="nextBillingDate"
+          label="预计下次扣费"
+          help="选填，仅作为预测参考"
+        />
+        <FormKit v-model="data.autoRenew" type="checkbox" name="autoRenew" label="到期后自动续费" />
+      </div>
+
+      <FormKit
+        v-model="data.description"
+        type="textarea"
+        name="description"
+        label="描述"
+        auto-height
+        maxlength="1000"
+      />
+    </FormKit>
+  </EditingModal>
+</template>

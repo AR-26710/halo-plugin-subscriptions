@@ -1,0 +1,196 @@
+<script setup lang="ts">
+import type { Account, Provider } from '@/api/generated'
+import ProviderAccountList from '@/components/account/ProviderAccountList.vue'
+import PlatformIcon from '@/components/shared/PlatformIcon.vue'
+import SegmentedTabs, { type Tab } from '@/components/shared/SegmentedTabs.vue'
+import { VButton, VCard } from '@halo-dev/components'
+import { ref } from 'vue'
+import ProviderPlanList from './ProviderPlanList.vue'
+
+withDefaults(
+  defineProps<{
+    provider: Provider
+    deleting: boolean
+    accounts: Account[]
+    loading?: boolean
+    error?: string
+  }>(),
+  { loading: false, error: '' },
+)
+
+const emit = defineEmits<{
+  (event: 'edit', provider: Provider): void
+  (event: 'delete', provider: Provider): void
+  (event: 'reload-references'): void
+  (event: 'retry-references'): void
+}>()
+
+const tabs: Tab[] = [
+  { label: '平台账户', value: 'accounts' },
+  { label: '套餐模板', value: 'plans' },
+]
+const activeTab = ref('accounts')
+</script>
+
+<template>
+  <VCard :body-class="['provider-detail-body']">
+    <template #header>
+      <div class="provider-detail__header">
+        <div>
+          <h2>供应商详情</h2>
+        </div>
+        <div class="provider-detail__actions">
+          <VButton size="sm" :disabled="deleting" @click="emit('edit', provider)">编辑</VButton>
+          <VButton
+            size="sm"
+            type="danger"
+            ghost
+            :loading="deleting"
+            :disabled="deleting"
+            @click="emit('delete', provider)"
+          >
+            删除
+          </VButton>
+        </div>
+      </div>
+    </template>
+
+    <div class="provider-summary">
+      <PlatformIcon :image="provider.spec.iconImage" :size="56" />
+      <div class="provider-summary__content">
+        <h3>{{ provider.spec.displayName }}</h3>
+        <dl class="provider-summary__fields">
+          <div>
+            <dt>官方网站</dt>
+            <dd>
+              <a
+                v-if="provider.spec.website"
+                :href="provider.spec.website"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {{ provider.spec.website }}
+              </a>
+              <span v-else>未设置</span>
+            </dd>
+          </div>
+          <div>
+            <dt>描述</dt>
+            <dd class="provider-summary__description">
+              {{ provider.spec.description || '未设置' }}
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </VCard>
+
+  <div class="provider-detail__tabs">
+    <SegmentedTabs v-model="activeTab" :tabs="tabs" aria-label="供应商内容切换" />
+  </div>
+
+  <ProviderAccountList
+    v-if="activeTab === 'accounts'"
+    :provider="provider"
+    :accounts="accounts"
+    :loading="loading"
+    :error="error"
+    @reload-references="emit('reload-references')"
+    @retry-references="emit('retry-references')"
+  />
+
+  <ProviderPlanList v-else :provider="provider" @reload-references="emit('reload-references')" />
+</template>
+
+<style scoped>
+:deep(.provider-detail-body) {
+  padding: 0;
+}
+
+.provider-detail__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.75rem 1rem;
+}
+
+.provider-detail__header h2 {
+  margin: 0;
+  color: #111827;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.provider-detail__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.provider-detail__tabs {
+  display: flex;
+  min-width: 0;
+}
+
+.provider-summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.provider-summary__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.provider-summary__content h3 {
+  margin: 0 0 0.75rem;
+  color: #111827;
+  font-size: 1rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.provider-summary__fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.provider-summary__fields dt {
+  margin-bottom: 0.25rem;
+  color: #6b7280;
+  font-size: 0.75rem;
+}
+
+.provider-summary__fields dd {
+  margin: 0;
+  color: #374151;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.provider-summary__fields a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.provider-summary__fields a:hover {
+  text-decoration: underline;
+}
+
+.provider-summary__description {
+  white-space: pre-wrap;
+}
+
+@media (min-width: 48rem) {
+  .provider-summary__fields {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+</style>

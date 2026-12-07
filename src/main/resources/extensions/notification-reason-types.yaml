@@ -1,0 +1,71 @@
+apiVersion: notification.halo.run/v1alpha1
+kind: ReasonType
+metadata:
+  name: plugin-subscriptions-period-expiring
+spec:
+  displayName: 订阅即将到期
+  description: 订阅权益即将到期时提醒。
+  properties:
+    - name: periodName
+      type: string
+      description: 权益周期名称。
+    - name: endDate
+      type: string
+      description: 权益到期时间，已格式化为本地时间。
+    - name: daysLeft
+      type: string
+      description: 距离到期还剩的天数。
+---
+apiVersion: notification.halo.run/v1alpha1
+kind: ReasonType
+metadata:
+  name: plugin-subscriptions-period-renewal-due
+spec:
+  displayName: 订阅即将续费
+  description: 订阅预计下次扣费日期临近时提醒。
+  properties:
+    - name: periodName
+      type: string
+      description: 权益周期名称。
+    - name: nextBillingDate
+      type: string
+      description: 预计下次扣费时间，已格式化为本地时间。
+    - name: daysLeft
+      type: string
+      description: 距离下次扣费还剩的天数。
+    - name: amount
+      type: string
+      description: 预计下次扣费金额。
+    - name: currency
+      type: string
+      description: 预计下次扣费币种。
+---
+apiVersion: notification.halo.run/v1alpha1
+kind: ReasonType
+metadata:
+  name: plugin-subscriptions-new-comment
+spec:
+  displayName: 订阅收到新评论
+  description: 订阅详情页收到新评论时提醒。
+  properties:
+    - name: subscriptionName
+      type: string
+      description: 订阅资源名称，对应 Subscription metadata.name。
+    - name: subscriptionTitle
+      type: string
+      description: 订阅显示名称。
+    - name: subscriptionUrl
+      type: string
+      description: 订阅详情页地址。
+    - name: commenter
+      type: string
+      description: 评论者显示名称。
+    - name: commentName
+      type: string
+      description: 评论资源名称。
+    - name: commentUrl
+      type: string
+      description: 评论定位地址，含评论锚点。
+    - name: content
+      type: string
+      description: 评论正文 HTML。

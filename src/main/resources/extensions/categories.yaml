@@ -1,0 +1,119 @@
+apiVersion: subscription.plugin.firefly.i/v1alpha1
+kind: Category
+metadata:
+  name: service
+  labels:
+    halo.run/do-not-overwrite: "true"
+spec:
+  id: service
+  displayName: 服务订阅
+  description: 持续使用某项服务
+  hidden: false
+---
+apiVersion: subscription.plugin.firefly.i/v1alpha1
+kind: Category
+metadata:
+  name: creator
+  labels:
+    halo.run/do-not-overwrite: "true"
+spec:
+  id: creator
+  displayName: 创作者内容
+  description: 订阅创作者的付费内容
+  hidden: false
+---
+apiVersion: subscription.plugin.firefly.i/v1alpha1
+kind: Category
+metadata:
+  name: software
+  labels:
+    halo.run/do-not-overwrite: "true"
+spec:
+  id: software
+  displayName: 软件与工具
+  description: 软件、SaaS、云服务
+  hidden: false
+---
+apiVersion: subscription.plugin.firefly.i/v1alpha1
+kind: Category
+metadata:
+  name: media
+  labels:
+    halo.run/do-not-overwrite: "true"
+spec:
+  id: media
+  displayName: 媒体与资讯
+  description: 新闻、文章、电子刊物
+  hidden: false
+---
+apiVersion: subscription.plugin.firefly.i/v1alpha1
+kind: Category
+metadata:
+  name: membership
+  labels:
+    halo.run/do-not-overwrite: "true"
+spec:
+  id: membership
+  displayName: 会员权益
+  description: 会员身份、折扣及专属权益
+  hidden: false
+---
+apiVersion: subscription.plugin.firefly.i/v1alpha1
+kind: Category
+metadata:
+  name: product
+  labels:
+    halo.run/do-not-overwrite: "true"
+spec:
+  id: product
+  displayName: 商品配送
+  description: 定期收到实体商品
+  hidden: false
+---
+apiVersion: subscription.plugin.firefly.i/v1alpha1
+kind: Category
+metadata:
+  name: education
+  labels:
+    halo.run/do-not-overwrite: "true"
+spec:
+  id: education
+  displayName: 教育与知识
+  description: 在线课程及学习资源
+  hidden: false
+---
+apiVersion: subscription.plugin.firefly.i/v1alpha1
+kind: Category
+metadata:
+  name: access
+  labels:
+    halo.run/do-not-overwrite: "true"
+spec:
+  id: access
+  displayName: 场所与使用权
+  description: 场地、设备、资源使用权
+  hidden: false
+---
+apiVersion: subscription.plugin.firefly.i/v1alpha1
+kind: Category
+metadata:
+  name: patronage
+  labels:
+    halo.run/do-not-overwrite: "true"
+spec:
+  id: patronage
+  displayName: 赞助与支持
+  description: 持续资助创作者或组织
+  hidden: false
+---
+apiVersion: subscription.plugin.firefly.i/v1alpha1
+kind: Category
+metadata:
+  name: other
+  labels:
+    halo.run/do-not-overwrite: "true"
+spec:
+  id: other
+  displayName: 其他
+  description: 无法归入其他分类的订阅
+  hidden: false
