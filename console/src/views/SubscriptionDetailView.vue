@@ -304,20 +304,20 @@ async function fetchData() {
 function goBack() {
   const accountId = subscription.value?.spec.accountId
   if (accountId) {
-    void router.push({ name: 'AccountDetail', params: { name: accountId } })
+    void router.push({ name: 'SubscriptionPluginAccountDetail', params: { name: accountId } })
     return
   }
-  void router.push({ name: 'Subscriptions' })
+  void router.push({ name: 'SubscriptionPluginList' })
 }
 
 function goSubscriptions() {
-  void router.push({ name: 'Subscriptions' })
+  void router.push({ name: 'SubscriptionPluginList' })
 }
 
 function goAccount() {
   const accountId = subscription.value?.spec.accountId
   if (!accountId) return
-  void router.push({ name: 'AccountDetail', params: { name: accountId } })
+  void router.push({ name: 'SubscriptionPluginAccountDetail', params: { name: accountId } })
 }
 
 function handleDeleteSubscription() {

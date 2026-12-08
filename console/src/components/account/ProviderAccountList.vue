@@ -84,7 +84,7 @@ function closeModal() {
 }
 
 function openAccount(account: Account) {
-  void router.push({ name: 'AccountDetail', params: { name: account.metadata.name } })
+  void router.push({ name: 'SubscriptionPluginAccountDetail', params: { name: account.metadata.name } })
 }
 
 async function handleSaved() {

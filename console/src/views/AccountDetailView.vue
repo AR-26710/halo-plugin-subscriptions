@@ -35,7 +35,7 @@ let disposed = false
 const backTarget = computed(() => {
   const providerId = account.value?.spec.providerId
   return {
-    name: 'SubscriptionSources',
+    name: 'SubscriptionPluginSources',
     query: providerId ? { provider: providerId } : {},
   }
 })

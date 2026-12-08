@@ -7,16 +7,16 @@ import { RouterView, useRoute, useRouter } from 'vue-router'
 import RiVipCrownLine from '~icons/ri/vip-crown-line'
 
 const tabs: Tab[] = [
-  { label: '订阅列表', value: 'Subscriptions' },
-  { label: '订阅统计', value: 'SubscriptionStatistics' },
-  { label: '来源配置', value: 'SubscriptionSources' },
-  { label: '订阅配置', value: 'SubscriptionSettings' },
+  { label: '订阅列表', value: 'SubscriptionPluginList' },
+  { label: '订阅统计', value: 'SubscriptionPluginStatistics' },
+  { label: '来源配置', value: 'SubscriptionPluginSources' },
+  { label: '订阅配置', value: 'SubscriptionPluginSettings' },
 ]
 
 // 子页面（如详情页）自身不在 tabs 中时，映射到其所属的顶层标签
 const routeTabMap: Record<string, string> = {
-  SubscriptionDetail: 'Subscriptions',
-  AccountDetail: 'SubscriptionSources',
+  SubscriptionPluginDetail: 'SubscriptionPluginList',
+  SubscriptionPluginAccountDetail: 'SubscriptionPluginSources',
 }
 
 const route = useRoute()
@@ -32,7 +32,7 @@ const activeRouteName = computed({
       return mappedTab
     }
     const matchedTab = tabs.find((item) => matchedNames.includes(item.value))
-    return matchedTab?.value || 'Subscriptions'
+    return matchedTab?.value || 'SubscriptionPluginList'
   },
   set: (value) => {
     if (value !== activeRouteName.value) {
