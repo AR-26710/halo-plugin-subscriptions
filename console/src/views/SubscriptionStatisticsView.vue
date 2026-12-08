@@ -211,7 +211,7 @@ function subscriptionName(id?: string): string {
 }
 
 function openSubscription(id?: string) {
-  if (id) void router.push({ name: 'SubscriptionDetail', params: { name: id } })
+  if (id) void router.push({ name: 'SubscriptionPluginDetail', params: { name: id } })
 }
 
 /** 后端分页页码越界时收敛到最后一页。 */

@@ -88,7 +88,7 @@ function handleSizeChange(value: number) {
 }
 
 function openSources() {
-  void router.push({ name: 'SubscriptionSources' })
+  void router.push({ name: 'SubscriptionPluginSources' })
 }
 
 function handleSortSaved() {
@@ -186,7 +186,7 @@ onMounted(() => {
           readonly
           @view-detail="
             (sub) =>
-              router.push({ name: 'SubscriptionDetail', params: { name: sub.metadata.name } })
+              router.push({ name: 'SubscriptionPluginDetail', params: { name: sub.metadata.name } })
           "
         />
       </VEntityContainer>

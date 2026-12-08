@@ -12,10 +12,10 @@ export default definePlugin({
       parentName: 'Root',
       route: {
         path: '/subscriptions',
-        name: 'SubscriptionManager',
+        name: 'SubscriptionPluginManager',
         component: () =>
           import(/* webpackChunkName: "SubscriptionManager" */ './views/SubscriptionManager.vue'),
-        redirect: { name: 'Subscriptions' },
+        redirect: { name: 'SubscriptionPluginList' },
         meta: {
           title: '订阅管理',
           searchable: true,
@@ -29,7 +29,7 @@ export default definePlugin({
         children: [
           {
             path: 'list',
-            name: 'Subscriptions',
+            name: 'SubscriptionPluginList',
             component: () =>
               import(/* webpackChunkName: "SubscriptionsView" */ './views/SubscriptionsView.vue'),
             meta: {
@@ -39,7 +39,7 @@ export default definePlugin({
           },
           {
             path: 'detail/:name',
-            name: 'SubscriptionDetail',
+            name: 'SubscriptionPluginDetail',
             component: () =>
               import(
                 /* webpackChunkName: "SubscriptionDetailView" */ './views/SubscriptionDetailView.vue'
@@ -52,7 +52,7 @@ export default definePlugin({
           },
           {
             path: 'statistics',
-            name: 'SubscriptionStatistics',
+            name: 'SubscriptionPluginStatistics',
             component: () =>
               import(
                 /* webpackChunkName: "SubscriptionStatisticsView" */ './views/SubscriptionStatisticsView.vue'
@@ -64,7 +64,7 @@ export default definePlugin({
           },
           {
             path: 'sources',
-            name: 'SubscriptionSources',
+            name: 'SubscriptionPluginSources',
             component: () =>
               import(
                 /* webpackChunkName: "SubscriptionSourcesView" */ './views/SubscriptionSourcesView.vue'
@@ -76,12 +76,12 @@ export default definePlugin({
           },
           {
             path: 'accounts',
-            name: 'SubscriptionAccounts',
-            redirect: { name: 'SubscriptionSources' },
+            name: 'SubscriptionPluginAccounts',
+            redirect: { name: 'SubscriptionPluginSources' },
           },
           {
             path: 'accounts/:name',
-            name: 'AccountDetail',
+            name: 'SubscriptionPluginAccountDetail',
             component: () =>
               import(
                 /* webpackChunkName: "AccountDetailView" */ './views/AccountDetailView.vue'
@@ -94,7 +94,7 @@ export default definePlugin({
           },
           {
             path: 'settings',
-            name: 'SubscriptionSettings',
+            name: 'SubscriptionPluginSettings',
             component: () =>
               import(
                 /* webpackChunkName: "SubscriptionSettingsView" */ './views/SubscriptionSettingsView.vue'
@@ -111,8 +111,8 @@ export default definePlugin({
       parentName: 'Root',
       route: {
         path: '/subscription-settings',
-        name: 'SubscriptionSettingsLegacy',
-        redirect: { name: 'SubscriptionSettings' },
+        name: 'SubscriptionPluginSettingsLegacy',
+        redirect: { name: 'SubscriptionPluginSettings' },
       },
     },
   ],
@@ -128,7 +128,7 @@ export default definePlugin({
               label: '订阅',
               title: subscription.spec?.planId ?? subscription.metadata.name,
               route: {
-                name: 'SubscriptionDetail',
+                name: 'SubscriptionPluginDetail',
                 params: { name: subscription.metadata.name },
               },
             }

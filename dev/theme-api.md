@@ -602,7 +602,7 @@ public static Map<String, Object> detailModel(
 - 非法 `page`：回退第 1 页；未配置 `theme.pageSize` 时默认每页 10 条，自定义配置生效且不超过 200 条。
 - 确认 `/subscriptions` 与 `/subscriptions/{name}` 不会互相匹配。
 - 评论主体只匹配 `subscription.plugin.firefly.i` / `Subscription`，并能返回套餐名称与详情页地址。
-- 控制台已注册 `comment:subject-ref:create`，评论来源显示为「订阅」并跳转 `SubscriptionDetail`。
+- 控制台已注册 `comment:subject-ref:create`，评论来源显示为「订阅」并跳转 `SubscriptionPluginDetail`。
 
 ### 9.6 控制台评论来源
 
@@ -627,7 +627,7 @@ export default definePlugin({
               label: '订阅',
               title: subscription.spec?.planId ?? subscription.metadata.name,
               route: {
-                name: 'SubscriptionDetail',
+                name: 'SubscriptionPluginDetail',
                 params: { name: subscription.metadata.name },
               },
             }

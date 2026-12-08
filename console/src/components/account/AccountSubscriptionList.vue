@@ -112,7 +112,7 @@ function handleSizeChange(value: number) {
 
 function openDetail(subscription: Subscription) {
   void router.push({
-    name: 'SubscriptionDetail',
+    name: 'SubscriptionPluginDetail',
     params: { name: subscription.metadata.name },
   })
 }
