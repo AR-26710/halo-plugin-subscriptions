@@ -12,7 +12,7 @@ spec:
     name: firefly
     website: https://github.com/AR-26710
   logo: logo.png
-  homepage: https://github.com/AR-26710/plugin-subscriptions#readme
+  homepage: https://blog.xuezero.com/subscriptions
   repo: https://github.com/AR-26710/plugin-subscriptions
   issues: https://github.com/AR-26710/plugin-subscriptions/issues
   displayName: "订阅记录"
