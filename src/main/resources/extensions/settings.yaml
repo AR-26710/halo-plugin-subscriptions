@@ -20,7 +20,7 @@ spec:
           value: []
           multiple: true
           validation: required
-          help: 插件会按此列表维护到期与续费通知订阅；用户仍可在个人通知偏好中调整接收渠道。
+          help: 插件会按此列表维护到期与续费通知订阅。
         - $formkit: number
           name: expiryAdvanceDays
           label: 到期前提醒天数
@@ -49,7 +49,7 @@ spec:
           value: []
           multiple: true
           validation: required
-          help: 插件会按此列表维护评论通知订阅；用户仍可在个人通知偏好中调整接收渠道。
+          help: 插件会按此列表维护评论通知订阅。
     - group: theme
       label: 主题页面
       formSchema:
