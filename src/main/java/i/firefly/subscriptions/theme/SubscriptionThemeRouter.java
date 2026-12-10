@@ -1,4 +1,4 @@
-package i.firefly.subscriptions;
+package i.firefly.subscriptions.theme;
 
 import static org.springframework.web.reactive.function.server.RouterFunctions.route;
 

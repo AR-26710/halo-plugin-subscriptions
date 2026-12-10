@@ -28,7 +28,7 @@ public class SubscriptionCommentReconciler implements Reconciler<Reconciler.Requ
     static final String FINALIZER = "subscriptions.plugin.firefly.i/comment-notified";
 
     private static final GroupVersionKind SUBSCRIPTION_GVK =
-            GroupVersionKind.fromExtension(i.firefly.subscriptions.Subscription.class);
+            GroupVersionKind.fromExtension(i.firefly.subscriptions.model.Subscription.class);
 
     private final ExtensionClient client;
 

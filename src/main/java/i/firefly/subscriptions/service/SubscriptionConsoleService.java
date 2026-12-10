@@ -1,17 +1,17 @@
 package i.firefly.subscriptions.service;
 
-import static i.firefly.subscriptions.ConsoleDtos.AppendStart;
-import static i.firefly.subscriptions.ConsoleDtos.CascadeDeleteResult;
-import static i.firefly.subscriptions.ConsoleDtos.References;
-import static i.firefly.subscriptions.ConsoleDtos.Statistics;
-import static i.firefly.subscriptions.ConsoleDtos.SubscriptionSummary;
-import static i.firefly.subscriptions.ConsoleDtos.SyncChildrenRequest;
-import static i.firefly.subscriptions.ConsoleDtos.SyncChildrenResult;
-import static i.firefly.subscriptions.ConsoleDtos.UpcomingItem;
-import static i.firefly.subscriptions.ConsoleDtos.UsedPlanIds;
+import static i.firefly.subscriptions.endpoint.ConsoleDtos.AppendStart;
+import static i.firefly.subscriptions.endpoint.ConsoleDtos.CascadeDeleteResult;
+import static i.firefly.subscriptions.endpoint.ConsoleDtos.References;
+import static i.firefly.subscriptions.endpoint.ConsoleDtos.Statistics;
+import static i.firefly.subscriptions.endpoint.ConsoleDtos.SubscriptionSummary;
+import static i.firefly.subscriptions.endpoint.ConsoleDtos.SyncChildrenRequest;
+import static i.firefly.subscriptions.endpoint.ConsoleDtos.SyncChildrenResult;
+import static i.firefly.subscriptions.endpoint.ConsoleDtos.UpcomingItem;
+import static i.firefly.subscriptions.endpoint.ConsoleDtos.UsedPlanIds;
 
-import i.firefly.subscriptions.Plan;
-import i.firefly.subscriptions.Subscription;
+import i.firefly.subscriptions.model.Plan;
+import i.firefly.subscriptions.model.Subscription;
 import i.firefly.subscriptions.query.PlanQuery;
 import i.firefly.subscriptions.query.SettingsResourceQuery;
 import i.firefly.subscriptions.query.SubscriptionQuery;

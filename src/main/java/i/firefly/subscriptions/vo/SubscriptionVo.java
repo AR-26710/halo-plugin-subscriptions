@@ -1,15 +1,15 @@
 package i.firefly.subscriptions.vo;
 
-import i.firefly.subscriptions.EntitlementPeriod;
-import i.firefly.subscriptions.PlanPrice;
-import i.firefly.subscriptions.PlanSpec;
-import i.firefly.subscriptions.Provider;
-import i.firefly.subscriptions.Subscription;
 import i.firefly.subscriptions.SubscriptionReferences;
-import i.firefly.subscriptions.SubscriptionSpec;
-import i.firefly.subscriptions.Transaction;
 import i.firefly.subscriptions.common.BillingCycles;
 import i.firefly.subscriptions.common.Currencies;
+import i.firefly.subscriptions.model.EntitlementPeriod;
+import i.firefly.subscriptions.model.PlanPrice;
+import i.firefly.subscriptions.model.PlanSpec;
+import i.firefly.subscriptions.model.Provider;
+import i.firefly.subscriptions.model.Subscription;
+import i.firefly.subscriptions.model.SubscriptionSpec;
+import i.firefly.subscriptions.model.Transaction;
 import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.util.Comparator;

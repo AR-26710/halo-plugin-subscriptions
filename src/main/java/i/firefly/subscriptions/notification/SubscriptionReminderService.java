@@ -1,6 +1,6 @@
 package i.firefly.subscriptions.notification;
 
-import i.firefly.subscriptions.EntitlementPeriod;
+import i.firefly.subscriptions.model.EntitlementPeriod;
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.time.ZoneId;

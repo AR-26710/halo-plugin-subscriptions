@@ -1,7 +1,7 @@
 package i.firefly.subscriptions.comment;
 
-import i.firefly.subscriptions.Plan;
-import i.firefly.subscriptions.Subscription;
+import i.firefly.subscriptions.model.Plan;
+import i.firefly.subscriptions.model.Subscription;
 import java.util.Objects;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;

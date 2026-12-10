@@ -45,7 +45,7 @@ public class ReminderNotificationSubscriptionManager {
             List.of(SubscriptionReminderService.EXPIRY_REASON_TYPE, SubscriptionReminderService.RENEWAL_REASON_TYPE);
 
     private static final GroupVersionKind ENTITLEMENT_PERIOD_GVK =
-            GroupVersionKind.fromExtension(i.firefly.subscriptions.EntitlementPeriod.class);
+            GroupVersionKind.fromExtension(i.firefly.subscriptions.model.EntitlementPeriod.class);
 
     private final ReactiveExtensionClient client;
 

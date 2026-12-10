@@ -7,8 +7,8 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import i.firefly.subscriptions.EntitlementPeriod;
-import i.firefly.subscriptions.EntitlementPeriodSpec;
+import i.firefly.subscriptions.model.EntitlementPeriod;
+import i.firefly.subscriptions.model.EntitlementPeriodSpec;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import org.junit.jupiter.api.BeforeEach;

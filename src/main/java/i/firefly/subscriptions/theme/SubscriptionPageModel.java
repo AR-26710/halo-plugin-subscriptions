@@ -1,4 +1,4 @@
-package i.firefly.subscriptions;
+package i.firefly.subscriptions.theme;
 
 import i.firefly.subscriptions.vo.SubscriptionVo;
 import i.firefly.subscriptions.vo.TransactionVo;

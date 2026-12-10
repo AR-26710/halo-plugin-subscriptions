@@ -5,6 +5,12 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import i.firefly.subscriptions.model.BenefitType;
+import i.firefly.subscriptions.model.Category;
+import i.firefly.subscriptions.model.Model;
+import i.firefly.subscriptions.model.PaymentMethod;
+import i.firefly.subscriptions.model.Provider;
+import i.firefly.subscriptions.model.Tag;
 import i.firefly.subscriptions.notification.SubscriptionReminderService;
 import i.firefly.subscriptions.service.EntitlementPeriodStatusService;
 import i.firefly.subscriptions.service.ProviderMigrationService;

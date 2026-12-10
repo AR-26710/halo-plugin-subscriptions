@@ -2,6 +2,14 @@ package i.firefly.subscriptions;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import i.firefly.subscriptions.model.Account;
+import i.firefly.subscriptions.model.AccountSpec;
+import i.firefly.subscriptions.model.EntitlementPeriod;
+import i.firefly.subscriptions.model.EntitlementPeriodSpec;
+import i.firefly.subscriptions.model.Subscription;
+import i.firefly.subscriptions.model.SubscriptionSpec;
+import i.firefly.subscriptions.model.Transaction;
+import i.firefly.subscriptions.model.TransactionSpec;
 import java.time.OffsetDateTime;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;

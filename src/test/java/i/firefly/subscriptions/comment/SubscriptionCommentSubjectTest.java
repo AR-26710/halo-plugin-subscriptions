@@ -4,10 +4,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-import i.firefly.subscriptions.Plan;
-import i.firefly.subscriptions.PlanSpec;
-import i.firefly.subscriptions.Subscription;
-import i.firefly.subscriptions.SubscriptionSpec;
+import i.firefly.subscriptions.model.Plan;
+import i.firefly.subscriptions.model.PlanSpec;
+import i.firefly.subscriptions.model.Subscription;
+import i.firefly.subscriptions.model.SubscriptionSpec;
 import org.junit.jupiter.api.Test;
 import reactor.core.publisher.Mono;
 import run.halo.app.content.comment.CommentSubject;

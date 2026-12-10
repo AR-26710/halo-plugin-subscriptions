@@ -1,11 +1,11 @@
 package i.firefly.subscriptions.service;
 
-import static i.firefly.subscriptions.ConsoleDtos.HeatmapCell;
-import static i.firefly.subscriptions.ConsoleDtos.HeatmapData;
-import static i.firefly.subscriptions.ConsoleDtos.HeatmapMonthLabel;
+import static i.firefly.subscriptions.endpoint.ConsoleDtos.HeatmapCell;
+import static i.firefly.subscriptions.endpoint.ConsoleDtos.HeatmapData;
+import static i.firefly.subscriptions.endpoint.ConsoleDtos.HeatmapMonthLabel;
 
-import i.firefly.subscriptions.Transaction;
-import i.firefly.subscriptions.TransactionSpec;
+import i.firefly.subscriptions.model.Transaction;
+import i.firefly.subscriptions.model.TransactionSpec;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.time.ZoneId;

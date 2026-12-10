@@ -7,10 +7,10 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import i.firefly.subscriptions.Plan;
-import i.firefly.subscriptions.PlanSpec;
-import i.firefly.subscriptions.Subscription;
-import i.firefly.subscriptions.SubscriptionSpec;
+import i.firefly.subscriptions.model.Plan;
+import i.firefly.subscriptions.model.PlanSpec;
+import i.firefly.subscriptions.model.Subscription;
+import i.firefly.subscriptions.model.SubscriptionSpec;
 import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

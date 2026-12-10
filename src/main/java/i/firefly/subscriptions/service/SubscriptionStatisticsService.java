@@ -1,16 +1,16 @@
 package i.firefly.subscriptions.service;
 
-import static i.firefly.subscriptions.ConsoleDtos.Statistics;
-import static i.firefly.subscriptions.ConsoleDtos.SubscriptionSummary;
-import static i.firefly.subscriptions.ConsoleDtos.UpcomingItem;
+import static i.firefly.subscriptions.endpoint.ConsoleDtos.Statistics;
+import static i.firefly.subscriptions.endpoint.ConsoleDtos.SubscriptionSummary;
+import static i.firefly.subscriptions.endpoint.ConsoleDtos.UpcomingItem;
 
-import i.firefly.subscriptions.Account;
-import i.firefly.subscriptions.Category;
-import i.firefly.subscriptions.EntitlementPeriod;
-import i.firefly.subscriptions.Plan;
-import i.firefly.subscriptions.Provider;
-import i.firefly.subscriptions.Subscription;
-import i.firefly.subscriptions.Transaction;
+import i.firefly.subscriptions.model.Account;
+import i.firefly.subscriptions.model.Category;
+import i.firefly.subscriptions.model.EntitlementPeriod;
+import i.firefly.subscriptions.model.Plan;
+import i.firefly.subscriptions.model.Provider;
+import i.firefly.subscriptions.model.Subscription;
+import i.firefly.subscriptions.model.Transaction;
 import java.time.OffsetDateTime;
 import java.util.List;
 import org.springframework.data.domain.Sort;

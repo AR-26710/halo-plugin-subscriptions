@@ -1,13 +1,13 @@
 package i.firefly.subscriptions.service;
 
-import static i.firefly.subscriptions.ConsoleDtos.AppendStart;
-import static i.firefly.subscriptions.ConsoleDtos.CascadeDeleteResult;
-import static i.firefly.subscriptions.ConsoleDtos.SyncChildrenRequest;
-import static i.firefly.subscriptions.ConsoleDtos.SyncChildrenResult;
+import static i.firefly.subscriptions.endpoint.ConsoleDtos.AppendStart;
+import static i.firefly.subscriptions.endpoint.ConsoleDtos.CascadeDeleteResult;
+import static i.firefly.subscriptions.endpoint.ConsoleDtos.SyncChildrenRequest;
+import static i.firefly.subscriptions.endpoint.ConsoleDtos.SyncChildrenResult;
 
-import i.firefly.subscriptions.EntitlementPeriod;
-import i.firefly.subscriptions.Subscription;
-import i.firefly.subscriptions.Transaction;
+import i.firefly.subscriptions.model.EntitlementPeriod;
+import i.firefly.subscriptions.model.Subscription;
+import i.firefly.subscriptions.model.Transaction;
 import java.time.OffsetDateTime;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;

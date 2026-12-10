@@ -7,6 +7,18 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import i.firefly.subscriptions.finders.impl.SubscriptionFinderImpl;
+import i.firefly.subscriptions.model.Account;
+import i.firefly.subscriptions.model.BenefitType;
+import i.firefly.subscriptions.model.Category;
+import i.firefly.subscriptions.model.EntitlementPeriod;
+import i.firefly.subscriptions.model.EntitlementPeriodSpec;
+import i.firefly.subscriptions.model.Model;
+import i.firefly.subscriptions.model.Plan;
+import i.firefly.subscriptions.model.Provider;
+import i.firefly.subscriptions.model.Subscription;
+import i.firefly.subscriptions.model.SubscriptionSpec;
+import i.firefly.subscriptions.model.Tag;
+import i.firefly.subscriptions.model.Transaction;
 import i.firefly.subscriptions.vo.SubscriptionVo;
 import java.util.List;
 import org.junit.jupiter.api.Test;

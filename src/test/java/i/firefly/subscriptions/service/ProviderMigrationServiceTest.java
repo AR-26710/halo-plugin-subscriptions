@@ -7,9 +7,9 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import i.firefly.subscriptions.Provider;
-import i.firefly.subscriptions.Subscription;
-import i.firefly.subscriptions.SubscriptionSpec;
+import i.firefly.subscriptions.model.Provider;
+import i.firefly.subscriptions.model.Subscription;
+import i.firefly.subscriptions.model.SubscriptionSpec;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

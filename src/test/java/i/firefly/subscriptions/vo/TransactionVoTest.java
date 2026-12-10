@@ -2,8 +2,8 @@ package i.firefly.subscriptions.vo;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import i.firefly.subscriptions.Transaction;
-import i.firefly.subscriptions.TransactionSpec;
+import i.firefly.subscriptions.model.Transaction;
+import i.firefly.subscriptions.model.TransactionSpec;
 import java.time.OffsetDateTime;
 import org.junit.jupiter.api.Test;
 import run.halo.app.extension.Metadata;

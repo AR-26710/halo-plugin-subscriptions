@@ -1,5 +1,14 @@
-package i.firefly.subscriptions;
+package i.firefly.subscriptions.endpoint;
 
+import i.firefly.subscriptions.model.Account;
+import i.firefly.subscriptions.model.BenefitType;
+import i.firefly.subscriptions.model.Category;
+import i.firefly.subscriptions.model.Model;
+import i.firefly.subscriptions.model.PaymentMethod;
+import i.firefly.subscriptions.model.Plan;
+import i.firefly.subscriptions.model.Provider;
+import i.firefly.subscriptions.model.Subscription;
+import i.firefly.subscriptions.model.Tag;
 import java.util.List;
 import java.util.Map;
 

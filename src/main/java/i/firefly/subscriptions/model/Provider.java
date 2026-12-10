@@ -1,4 +1,4 @@
-package i.firefly.subscriptions;
+package i.firefly.subscriptions.model;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
@@ -7,9 +7,7 @@ import run.halo.app.extension.AbstractExtension;
 import run.halo.app.extension.GVK;
 
 /**
- * 平台账户。
- *
- * <p>一个 Provider 可以拥有多个 Account。一个 Account 可以拥有多个 Subscription。
+ * 订阅服务供应商。
  *
  * @author firefly
  */
@@ -18,11 +16,11 @@ import run.halo.app.extension.GVK;
 @GVK(
         group = "subscription.plugin.firefly.i",
         version = "v1alpha1",
-        kind = "Account",
-        plural = "accounts",
-        singular = "account")
-public class Account extends AbstractExtension {
+        kind = "Provider",
+        plural = "providers",
+        singular = "provider")
+public class Provider extends AbstractExtension {
 
     @Schema(requiredMode = Schema.RequiredMode.REQUIRED)
-    private AccountSpec spec;
+    private ProviderSpec spec;
 }

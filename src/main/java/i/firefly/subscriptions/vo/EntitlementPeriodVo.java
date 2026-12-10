@@ -1,8 +1,8 @@
 package i.firefly.subscriptions.vo;
 
-import i.firefly.subscriptions.EntitlementPeriod;
-import i.firefly.subscriptions.EntitlementPeriodSpec;
 import i.firefly.subscriptions.common.Currencies;
+import i.firefly.subscriptions.model.EntitlementPeriod;
+import i.firefly.subscriptions.model.EntitlementPeriodSpec;
 import java.time.OffsetDateTime;
 import java.util.Collection;
 import java.util.Comparator;

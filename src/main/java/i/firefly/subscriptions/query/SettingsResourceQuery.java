@@ -7,12 +7,12 @@ import static run.halo.app.extension.index.query.Queries.contains;
 import static run.halo.app.extension.index.query.Queries.isNull;
 import static run.halo.app.extension.index.query.Queries.or;
 
-import i.firefly.subscriptions.BenefitType;
-import i.firefly.subscriptions.Category;
-import i.firefly.subscriptions.Model;
-import i.firefly.subscriptions.PaymentMethod;
-import i.firefly.subscriptions.Plan;
-import i.firefly.subscriptions.Tag;
+import i.firefly.subscriptions.model.BenefitType;
+import i.firefly.subscriptions.model.Category;
+import i.firefly.subscriptions.model.Model;
+import i.firefly.subscriptions.model.PaymentMethod;
+import i.firefly.subscriptions.model.Plan;
+import i.firefly.subscriptions.model.Tag;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Sort;
 import org.springframework.util.MultiValueMap;
