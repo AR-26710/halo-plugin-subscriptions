@@ -110,8 +110,7 @@ public class SubscriptionConsoleEndpoint implements CustomEndpoint {
     }
 
     private Mono<ServerResponse> dashboardUpcoming(ServerRequest request) {
-        return service.getUpcoming(intParam(request, "days", 30))
-                .flatMap(body -> ok(body));
+        return service.getUpcoming(intParam(request, "days", 30)).flatMap(body -> ok(body));
     }
 
     private Mono<ServerResponse> appendStart(ServerRequest request) {
