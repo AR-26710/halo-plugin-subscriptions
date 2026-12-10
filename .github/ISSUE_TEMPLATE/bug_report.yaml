@@ -1,0 +1,89 @@
+name: Bug 报告
+description: 提交一个可复现的 Bug
+title: "[Bug] "
+labels: ["bug", "triage"]
+assignees: ""
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢你提交 Bug 报告！请尽可能提供详细信息，以帮助我们快速定位问题。
+
+  - type: input
+    id: plugin-version
+    attributes:
+      label: 插件版本
+      description: 你当前使用的插件版本号
+      placeholder: "例如 1.0.0"
+    validations:
+      required: true
+
+  - type: input
+    id: halo-version
+    attributes:
+      label: Halo 版本
+      description: 你当前使用的 Halo 版本号
+      placeholder: "例如 2.27.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: browser
+    attributes:
+      label: 浏览器
+      description: 你使用的浏览器（如果问题涉及控制台 UI）
+      multiple: false
+      options:
+        - 不涉及
+        - Chrome
+        - Firefox
+        - Safari
+        - Edge
+        - 其他
+
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 请清晰、简洁地描述你遇到的问题
+      placeholder: 当我执行 X 操作时，Y 发生了，预期应该是 Z
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+      description: 请提供可以稳定复现此问题的详细步骤
+      placeholder: |
+        1. 进入 '...'
+        2. 点击 '...'
+        3. 配置 '...'
+        4. 看到错误
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期行为
+      description: 请描述你认为应该发生什么
+      placeholder: 我预期应该看到 ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志信息
+      description: 如有相关的错误日志或控制台输出，请贴在下方
+      placeholder: |
+        ```
+        在此粘贴日志内容
+        ```
+
+  - type: textarea
+    id: context
+    attributes:
+      label: 附加信息
+      description: 任何其他可能帮助排查的信息，如截图、自定义配置、插件冲突等

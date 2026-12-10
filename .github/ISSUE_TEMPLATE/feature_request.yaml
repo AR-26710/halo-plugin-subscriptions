@@ -1,0 +1,41 @@
+name: 功能请求
+description: 提交一个新功能建议或改进想法
+title: "[Feature] "
+labels: ["enhancement", "triage"]
+assignees: ""
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢你的功能请求！请详细描述你期望的功能，以及它将如何帮助你的使用场景。
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 问题背景
+      description: 你遇到了什么问题或痛点？当前缺少什么功能让你的工作变得困难？
+      placeholder: 我在使用这个插件时遇到了 ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: 期望的解决方案
+      description: 请描述你希望这个功能如何实现
+      placeholder: 我希望能够 ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 考虑过的替代方案
+      description: 你是否考虑过其他实现方式或现有的变通办法？
+      placeholder: 我也考虑过 ...
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: 附加信息
+      description: 任何能帮助我们理解需求的材料，如截图、参考实现、相关文档链接等

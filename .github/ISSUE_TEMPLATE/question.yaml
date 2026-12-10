@@ -1,0 +1,39 @@
+name: 一般问题
+description: 关于使用、配置或开发的一般问题
+title: "[Question] "
+labels: ["question", "triage"]
+assignees: ""
+body:
+  - type: markdown
+    attributes:
+      value: |
+        有问题？请在下方描述你的疑问，我们会尽快回复。
+
+  - type: input
+    id: plugin-version
+    attributes:
+      label: 插件版本
+      description: 你当前使用的插件版本号
+      placeholder: "例如 1.0.0"
+    validations:
+      required: true
+
+  - type: input
+    id: halo-version
+    attributes:
+      label: Halo 版本
+      description: 你当前使用的 Halo 版本号
+      placeholder: "例如 2.27.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: question
+    attributes:
+      label: 你的问题
+      description: 请清晰地描述你的问题，以及你已经尝试过的解决方法
+      placeholder: |
+        我想了解/实现 ...
+        我已经尝试了 ... 但没有成功
+    validations:
+      required: true
