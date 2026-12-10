@@ -33,7 +33,7 @@ const hasCustom = computed(() => Boolean(props.image?.trim()))
 }
 
 .account-avatar :deep(.platform-icon) {
-  border-radius: 9999px;
+  border-radius: var(--ui-radius-3xl);
   background-color: transparent;
 }
 </style>

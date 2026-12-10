@@ -119,7 +119,7 @@ const activeTab = ref('accounts')
 
 .provider-detail__header h2 {
   margin: 0;
-  color: #111827;
+  color: var(--ui-color-foreground);
   font-size: 0.875rem;
   font-weight: 600;
 }
@@ -149,7 +149,7 @@ const activeTab = ref('accounts')
 
 .provider-summary__content h3 {
   margin: 0 0 0.75rem;
-  color: #111827;
+  color: var(--ui-color-foreground);
   font-size: 1rem;
   font-weight: 600;
   overflow-wrap: anywhere;
@@ -164,19 +164,19 @@ const activeTab = ref('accounts')
 
 .provider-summary__fields dt {
   margin-bottom: 0.25rem;
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted);
   font-size: 0.75rem;
 }
 
 .provider-summary__fields dd {
   margin: 0;
-  color: #374151;
+  color: var(--ui-color-foreground-secondary);
   font-size: 0.875rem;
   overflow-wrap: anywhere;
 }
 
 .provider-summary__fields a {
-  color: #2563eb;
+  color: var(--ui-color-link);
   text-decoration: none;
 }
 

@@ -232,7 +232,7 @@ onMounted(() => {
 .list-header {
   width: 100%;
   padding: 0.75rem 1rem;
-  background-color: #fff;
+  background-color: var(--ui-color-surface);
 }
 
 .list-heading {
@@ -244,14 +244,14 @@ onMounted(() => {
 }
 
 .list-title {
-  color: #111827;
+  color: var(--ui-color-foreground);
   font-size: 0.875rem;
   font-weight: 600;
 }
 
 .result-count,
 .list-footer {
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted);
   font-size: 0.75rem;
 }
 
@@ -277,15 +277,15 @@ onMounted(() => {
   justify-content: center;
   padding: 0.25rem;
   border: 0;
-  border-radius: 0.25rem;
+  border-radius: var(--ui-radius-xs);
   background: transparent;
-  color: #4b5563;
+  color: var(--ui-color-foreground-secondary);
   cursor: pointer;
 }
 
 .refresh-button:hover {
-  background-color: #e5e7eb;
-  color: #111827;
+  background-color: var(--ui-color-border);
+  color: var(--ui-color-foreground);
 }
 
 .refresh-button svg {

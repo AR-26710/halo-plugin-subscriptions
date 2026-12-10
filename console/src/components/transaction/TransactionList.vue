@@ -141,9 +141,9 @@ function statusClass(status?: string): string {
 .type-badge {
   flex-shrink: 0;
   padding: 0.125rem 0.5rem;
-  border-radius: 9999px;
-  background-color: #f3f4f6;
-  color: #374151;
+  border-radius: var(--ui-radius-3xl);
+  background-color: var(--ui-color-surface-muted);
+  color: var(--ui-color-foreground-secondary);
   font-size: 0.7rem;
   font-weight: 500;
   white-space: nowrap;
@@ -174,14 +174,14 @@ function statusClass(status?: string): string {
 }
 
 .status-completed :deep(.entity-field-title) {
-  color: #15803d;
+  color: var(--ui-color-success-strong);
 }
 
 .status-refund :deep(.entity-field-title) {
-  color: #b45309;
+  color: var(--ui-color-warning-strong);
 }
 
 .status-failed :deep(.entity-field-title) {
-  color: #b91c1c;
+  color: var(--ui-color-danger-strong);
 }
 </style>

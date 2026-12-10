@@ -33,16 +33,16 @@ defineProps<{ items: readonly KpiItem[] }>()
   padding: 11px 15px 10px;
 }
 .kpi + .kpi {
-  border-left: 1px solid #f3f4f6;
+  border-left: 1px solid var(--ui-color-border);
 }
 .kpi-label {
   font-size: 11px;
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted);
 }
 .kpi-value {
   margin: 2px 0 0;
   overflow: hidden;
-  color: #111827;
+  color: var(--ui-color-foreground);
   font-size: 22px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -51,12 +51,12 @@ defineProps<{ items: readonly KpiItem[] }>()
   text-overflow: ellipsis;
 }
 .kpi--warning .kpi-value {
-  color: #b45309;
+  color: var(--ui-color-warning-strong);
 }
 .kpi-sub {
   margin: 3px 0 0;
   overflow: hidden;
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted);
   font-size: 11px;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -65,14 +65,14 @@ defineProps<{ items: readonly KpiItem[] }>()
   height: 5px;
   margin: 8px 0 0;
   overflow: hidden;
-  border-radius: 3px;
-  background: #f3f4f6;
+  border-radius: var(--ui-radius-sm);
+  background: var(--ui-color-surface-muted);
 }
 .kpi-meter i {
   display: block;
   height: 100%;
-  border-radius: 3px;
-  background: var(--stat-accent, #4ccba0);
+  border-radius: var(--ui-radius-sm);
+  background: var(--stat-accent, var(--ui-color-primary));
 }
 @media (min-width: 1024px) {
   .kpi-strip {
@@ -84,7 +84,7 @@ defineProps<{ items: readonly KpiItem[] }>()
     border-left: 0;
   }
   .kpi:nth-child(n + 3) {
-    border-top: 1px solid #f3f4f6;
+    border-top: 1px solid var(--ui-color-border);
   }
 }
 @media (min-width: 640px) and (max-width: 1023px) {

@@ -280,14 +280,14 @@ onBeforeUnmount(() => {
 
 .plans-header h3 {
   margin: 0;
-  color: #111827;
+  color: var(--ui-color-foreground);
   font-size: 0.875rem;
   font-weight: 600;
 }
 
 .plans-header p {
   margin: 0.25rem 0 0;
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted);
   font-size: 0.75rem;
 }
 
@@ -297,7 +297,7 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   gap: 0.75rem;
   min-height: 2rem;
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted);
   font-size: 0.75rem;
 }
 
@@ -309,17 +309,17 @@ onBeforeUnmount(() => {
 }
 
 .plan-price {
-  background-color: #eff6ff;
-  color: #1d4ed8;
+  background-color: var(--ui-color-primary-soft);
+  color: var(--ui-color-primary-strong);
 }
 
 .plan-tier {
-  background-color: #fef3c7;
-  color: #92400e;
+  background-color: var(--ui-color-warning-soft);
+  color: var(--ui-color-warning-strong);
 }
 
 .plan-inactive {
-  background-color: #f3f4f6;
-  color: #6b7280;
+  background-color: var(--ui-color-surface-muted);
+  color: var(--ui-color-foreground-muted);
 }
 </style>

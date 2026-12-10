@@ -86,7 +86,7 @@ watch(
 .stat-heat-month {
   align-self: end;
   padding-bottom: 2px;
-  color: #9ca3af;
+  color: var(--ui-color-foreground-subtle);
   font-size: 10px;
   line-height: 1;
   white-space: nowrap;
@@ -94,7 +94,7 @@ watch(
 .stat-heat-weekday {
   align-self: center;
   padding-right: 6px;
-  color: #9ca3af;
+  color: var(--ui-color-foreground-subtle);
   font-size: 10px;
   line-height: 11px;
   white-space: nowrap;
@@ -106,22 +106,22 @@ watch(
   border-radius: 20%;
 }
 .stat-heat-cell.l0 {
-  background: #f3f4f6;
+  background: var(--ui-color-surface-muted);
 }
 .stat-heat-cell.l1 {
-  background: #d7f0e7;
+  background: color-mix(in oklab, var(--stat-accent, #4ccba0) 25%, var(--ui-color-surface-muted));
 }
 .stat-heat-cell.l2 {
-  background: #a9e0cd;
+  background: color-mix(in oklab, var(--stat-accent, #4ccba0) 50%, var(--ui-color-surface-muted));
 }
 .stat-heat-cell.l3 {
-  background: #79cdb2;
+  background: color-mix(in oklab, var(--stat-accent, #4ccba0) 75%, var(--ui-color-surface-muted));
 }
 .stat-heat-cell.l4 {
-  background: var(--stat-accent, #4ccba0);
+  background: var(--stat-accent, var(--ui-color-primary, #4ccba0));
 }
 .stat-heat-cell.is-future {
-  background: #f3f4f6;
+  background: var(--ui-color-surface-muted);
   opacity: 0.4;
 }
 .stat-heat-legend {
@@ -130,7 +130,7 @@ watch(
   justify-content: flex-end;
   gap: 4px;
   margin-top: 8px;
-  color: #9ca3af;
+  color: var(--ui-color-foreground-subtle);
   font-size: 11px;
 }
 .stat-heat-legend .stat-heat-cell {

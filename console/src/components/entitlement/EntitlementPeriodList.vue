@@ -188,9 +188,9 @@ function statusClass(status?: string): string {
 .type-badge {
   flex-shrink: 0;
   padding: 0.125rem 0.5rem;
-  border-radius: 9999px;
-  background-color: #f3f4f6;
-  color: #374151;
+  border-radius: var(--ui-radius-3xl);
+  background-color: var(--ui-color-surface-muted);
+  color: var(--ui-color-foreground-secondary);
   font-size: 0.7rem;
   font-weight: 500;
   white-space: nowrap;
@@ -199,16 +199,16 @@ function statusClass(status?: string): string {
 .mini-badge {
   flex-shrink: 0;
   padding: 0.0625rem 0.375rem;
-  border-radius: 9999px;
-  background-color: #eef2ff;
-  color: #4338ca;
+  border-radius: var(--ui-radius-3xl);
+  background-color: var(--ui-color-primary-soft);
+  color: var(--ui-color-primary-strong);
   font-size: 0.625rem;
   font-weight: 500;
 }
 
 .mini-badge--info {
-  background-color: #e0f2fe;
-  color: #0369a1;
+  background-color: var(--ui-color-info-soft);
+  color: var(--ui-color-info-strong);
 }
 
 /* 右侧字段列：固定列宽的表格化布局，列间对齐，铺满行宽不留白。 */
@@ -231,18 +231,18 @@ function statusClass(status?: string): string {
 }
 
 .status-active :deep(.entity-field-title) {
-  color: #15803d;
+  color: var(--ui-color-success-strong);
 }
 
 .status-expired :deep(.entity-field-title) {
-  color: #b91c1c;
+  color: var(--ui-color-danger-strong);
 }
 
 .status-pending :deep(.entity-field-title) {
-  color: #a16207;
+  color: var(--ui-color-warning-strong);
 }
 
 .status-inactive :deep(.entity-field-title) {
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted);
 }
 </style>

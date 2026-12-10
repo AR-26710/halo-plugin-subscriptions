@@ -254,14 +254,14 @@ watch(
 
 .subscriptions-header h3 {
   margin: 0;
-  color: #111827;
+  color: var(--ui-color-foreground);
   font-size: 0.875rem;
   font-weight: 600;
 }
 
 .subscriptions-header p {
   margin: 0.25rem 0 0;
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted);
   font-size: 0.75rem;
 }
 
@@ -271,7 +271,7 @@ watch(
   justify-content: space-between;
   gap: 0.75rem;
   min-height: 2rem;
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted);
   font-size: 0.75rem;
 }
 </style>
