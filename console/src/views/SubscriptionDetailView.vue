@@ -633,9 +633,9 @@ onMounted(() => {
   align-items: center;
   min-width: 0;
   padding: 0.375rem 0.5rem;
-  border: 1px solid #eaecf0;
-  border-radius: 0.5rem;
-  background-color: #fff;
+  border: 1px solid var(--ui-color-border);
+  border-radius: var(--ui-radius-lg);
+  background-color: var(--ui-color-surface);
 }
 
 .detail-tabs :deep(.tabbar-wrapper) {
@@ -660,9 +660,9 @@ onMounted(() => {
   justify-content: center;
   width: 56px;
   height: 56px;
-  border-radius: 0.5rem;
-  background: linear-gradient(135deg, #6366f1, #3b82f6);
-  color: #fff;
+  border-radius: var(--ui-radius-lg);
+  background: var(--ui-color-primary);
+  color: var(--ui-color-primary-foreground);
   font-size: 1.375rem;
   font-weight: 600;
   line-height: 1;
@@ -675,7 +675,7 @@ onMounted(() => {
 
 .overview-identity__content h2 {
   margin: 0;
-  color: #111827;
+  color: var(--ui-color-foreground);
   font-size: 1.0625rem;
   font-weight: 600;
   overflow-wrap: anywhere;
@@ -687,28 +687,28 @@ onMounted(() => {
   gap: 0.375rem;
   margin-top: 0.5rem;
   padding: 0.125rem 0.5rem;
-  border-radius: 9999px;
-  background: #f3f4f6;
-  color: #6b7280;
+  border-radius: var(--ui-radius-3xl);
+  background: var(--ui-color-surface-muted);
+  color: var(--ui-color-foreground-muted);
   font-size: 0.6875rem;
   font-weight: 500;
   white-space: nowrap;
 }
 
 .status-badge.is-active {
-  background: #ecfdf5;
-  color: #15803d;
+  background: var(--ui-color-success-soft);
+  color: var(--ui-color-success-strong);
 }
 
 .status-badge__dot {
   width: 0.375rem;
   height: 0.375rem;
-  border-radius: 9999px;
-  background: #d1d5db;
+  border-radius: var(--ui-radius-3xl);
+  background: var(--ui-color-border-strong);
 }
 
 .status-badge.is-active .status-badge__dot {
-  background: #22c55e;
+  background: var(--ui-color-success);
 }
 
 .overview-actions {
@@ -720,12 +720,12 @@ onMounted(() => {
 
 .overview-section {
   padding: 0.875rem 1rem;
-  border-top: 1px solid #f3f4f6;
+  border-top: 1px solid var(--ui-color-border);
 }
 
 .overview-section h3 {
   margin: 0 0 0.75rem;
-  color: #111827;
+  color: var(--ui-color-foreground);
   font-size: 0.8125rem;
   font-weight: 600;
 }
@@ -745,13 +745,13 @@ onMounted(() => {
 }
 
 .info-list dt {
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted);
   font-size: 0.6875rem;
 }
 
 .info-list dd {
   margin: 0;
-  color: #374151;
+  color: var(--ui-color-foreground-secondary);
   font-size: 0.8125rem;
   overflow-wrap: anywhere;
 }
@@ -768,19 +768,19 @@ onMounted(() => {
   gap: 0.125rem;
   min-width: 0;
   padding: 0.625rem 0.75rem;
-  border: 1px solid #eef0f3;
-  border-radius: 0.5rem;
-  background-color: #f9fafb;
+  border: 1px solid var(--ui-color-border);
+  border-radius: var(--ui-radius-lg);
+  background-color: var(--ui-color-surface-hover-subtle);
 }
 
 .stat-item__label {
-  color: #9ca3af;
+  color: var(--ui-color-foreground-subtle);
   font-size: 0.6875rem;
   white-space: nowrap;
 }
 
 .stat-item__value {
-  color: #111827;
+  color: var(--ui-color-foreground);
   font-size: 1.125rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -793,24 +793,24 @@ onMounted(() => {
 }
 
 .stat-item__value small {
-  color: #9ca3af;
+  color: var(--ui-color-foreground-subtle);
   font-size: 0.6875rem;
   font-weight: 400;
 }
 
 .stat-item__sub {
-  color: #9ca3af;
+  color: var(--ui-color-foreground-subtle);
   font-size: 0.625rem;
   overflow-wrap: anywhere;
 }
 
 .stat-item.is-warning {
-  border-color: #fed7aa;
-  background-color: #fff7ed;
+  border-color: var(--ui-color-warning-soft);
+  background-color: var(--ui-color-warning-soft);
 }
 
 .stat-item.is-warning .stat-item__value {
-  color: #c2410c;
+  color: var(--ui-color-warning-strong);
 }
 
 @media (min-width: 48rem) {

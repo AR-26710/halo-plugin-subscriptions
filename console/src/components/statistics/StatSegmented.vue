@@ -76,19 +76,17 @@ onBeforeUnmount(() => observer?.disconnect())
   display: inline-flex;
   flex: none;
   padding: 2px;
-  border-radius: 7px;
-  background: #f3f4f6;
+  border-radius: var(--ui-radius-lg);
+  background: var(--ui-color-surface-muted);
 }
 .stat-segmented-thumb {
   position: absolute;
   top: 2px;
   left: 2px;
   height: calc(100% - 4px);
-  border-radius: 5px;
-  background: #fff;
-  box-shadow:
-    0 1px 2px rgb(0 0 0 / 12%),
-    0 0 0 0.5px rgb(0 0 0 / 6%);
+  border-radius: var(--ui-radius-md);
+  background: var(--ui-color-surface-elevated);
+  box-shadow: var(--ui-shadow-2xs);
   transition:
     transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1),
     width 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -99,23 +97,23 @@ onBeforeUnmount(() => observer?.disconnect())
   height: 26px;
   padding: 0 12px;
   border: 0;
-  border-radius: 5px;
+  border-radius: var(--ui-radius-md);
   background: transparent;
   font-size: 12px;
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted);
   white-space: nowrap;
   cursor: pointer;
   transition: color 0.15s;
 }
 .stat-segmented-option:hover {
-  color: #374151;
+  color: var(--ui-color-foreground-secondary);
 }
 .stat-segmented-option[data-active='true'] {
-  color: #111827;
+  color: var(--ui-color-foreground);
   font-weight: 500;
 }
 .stat-segmented-option:focus-visible {
-  outline: 2px solid #9ca3af;
+  outline: var(--ui-focus-ring-width) solid var(--ui-color-ring);
   outline-offset: 1px;
 }
 </style>

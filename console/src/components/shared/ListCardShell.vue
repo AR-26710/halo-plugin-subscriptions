@@ -89,7 +89,7 @@ function handleSizeChange(value: number) {
 }
 
 .section-title {
-  color: #111827;
+  color: var(--ui-color-foreground);
   font-size: 0.875rem;
   font-weight: 600;
 }
@@ -101,7 +101,7 @@ function handleSizeChange(value: number) {
 }
 
 .result-count {
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted);
   font-size: 0.75rem;
   white-space: nowrap;
 }

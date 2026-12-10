@@ -136,9 +136,9 @@ function statusClass(status?: string): string {
 }
 .stat-table th {
   padding: 7px 9px 6px;
-  border-bottom: 1px solid #e5e7eb;
-  background: #f9fafb;
-  color: #6b7280;
+  border-bottom: 1px solid var(--ui-color-border);
+  background: var(--ui-color-surface-hover-subtle);
+  color: var(--ui-color-foreground-muted);
   font-size: 10.5px;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -147,8 +147,8 @@ function statusClass(status?: string): string {
 }
 .stat-table td {
   padding: 6px 9px;
-  border-top: 1px solid #f3f4f6;
-  color: #374151;
+  border-top: 1px solid var(--ui-color-border);
+  color: var(--ui-color-foreground-secondary);
   white-space: nowrap;
 }
 .stat-table tbody:first-of-type td {
@@ -158,10 +158,10 @@ function statusClass(status?: string): string {
   text-align: right;
 }
 .stat-table-row:hover {
-  background: #f9fafb;
+  background: var(--ui-color-surface-hover-subtle);
 }
 .stat-table-time {
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted);
 }
 .stat-ellipsis {
   max-width: 220px;
@@ -170,45 +170,45 @@ function statusClass(status?: string): string {
   text-overflow: ellipsis;
 }
 .stat-strong {
-  color: #111827;
+  color: var(--ui-color-foreground);
   font-weight: 500;
 }
 .stat-table .is-refund {
-  color: #059669;
+  color: var(--ui-color-success-strong);
 }
 .stat-status {
   display: inline-flex;
   align-items: center;
   padding: 2px 8px;
-  border-radius: 9999px;
+  border-radius: var(--ui-radius-3xl);
   font-size: 11px;
   font-weight: 500;
   white-space: nowrap;
 }
 .stat-status.is-success {
-  background: #dcfce7;
-  color: #15803d;
+  background: var(--ui-color-success-soft);
+  color: var(--ui-color-success-strong);
 }
 .stat-status.is-info {
-  background: #e0f2fe;
-  color: #0369a1;
+  background: var(--ui-color-info-soft);
+  color: var(--ui-color-info-strong);
 }
 .stat-status.is-warning {
-  background: #fef3c7;
-  color: #b45309;
+  background: var(--ui-color-warning-soft);
+  color: var(--ui-color-warning-strong);
 }
 .stat-status.is-danger {
-  background: #fee2e2;
-  color: #b91c1c;
+  background: var(--ui-color-danger-soft);
+  color: var(--ui-color-danger-strong);
 }
 .stat-status.is-neutral {
-  background: #f3f4f6;
-  color: #4b5563;
+  background: var(--ui-color-surface-muted);
+  color: var(--ui-color-foreground-secondary);
 }
 .stat-skel-bar {
   height: 14px;
-  border-radius: 4px;
-  background: #f3f4f6;
+  border-radius: var(--ui-radius-sm);
+  background: var(--ui-color-surface-muted);
   animation: stat-skel-pulse 1.2s ease-in-out infinite;
 }
 .stat-table-error {
@@ -217,7 +217,7 @@ function statusClass(status?: string): string {
   justify-content: center;
   gap: 12px;
   padding: 40px 0;
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted);
   font-size: 13px;
 }
 .stat-table-footer {
@@ -226,7 +226,7 @@ function statusClass(status?: string): string {
   justify-content: space-between;
   gap: 12px;
   padding: 14px 20px;
-  color: #9ca3af;
+  color: var(--ui-color-foreground-subtle);
   font-size: 11px;
 }
 @keyframes stat-skel-pulse {

@@ -15,13 +15,13 @@ defineProps<{
 .stat-card {
   min-width: 0;
   padding: 0.75rem 0.9375rem;
-  background-color: #fff;
+  background-color: var(--ui-color-surface);
 }
 
 .stat-label {
   display: block;
   overflow: hidden;
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted);
   font-size: 0.75rem;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -31,7 +31,7 @@ defineProps<{
   display: block;
   overflow: hidden;
   margin-top: 0.125rem;
-  color: #111827;
+  color: var(--ui-color-foreground);
   font-size: 1.375rem;
   font-variant-numeric: tabular-nums;
   font-weight: 600;

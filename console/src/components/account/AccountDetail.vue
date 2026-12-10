@@ -147,7 +147,7 @@ const hasBasicInfo = computed(
 
 .account-detail__header h2 {
   margin: 0;
-  color: #111827;
+  color: var(--ui-color-foreground);
   font-size: 0.875rem;
   font-weight: 600;
 }
@@ -172,9 +172,9 @@ const hasBasicInfo = computed(
   flex-shrink: 0;
   width: 3.5rem;
   height: 3.5rem;
-  border-radius: 9999px;
-  background: linear-gradient(135deg, #6366f1, #3b82f6);
-  color: #fff;
+  border-radius: var(--ui-radius-3xl);
+  background: var(--ui-color-primary);
+  color: var(--ui-color-primary-foreground);
   font-size: 1.25rem;
   font-weight: 600;
 }
@@ -186,7 +186,7 @@ const hasBasicInfo = computed(
 
 .account-summary__content h3 {
   margin: 0;
-  color: #111827;
+  color: var(--ui-color-foreground);
   font-size: 1rem;
   font-weight: 600;
   overflow-wrap: anywhere;
@@ -195,24 +195,24 @@ const hasBasicInfo = computed(
 .account-summary__provider {
   display: inline-block;
   margin-top: 0.25rem;
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted);
   font-size: 0.8125rem;
 }
 
 .account-summary__provider-label {
-  color: #9ca3af;
+  color: var(--ui-color-foreground-subtle);
 }
 
 .account-summary__description {
   margin: 0.5rem 0 0;
-  color: #4b5563;
+  color: var(--ui-color-foreground-secondary);
   font-size: 0.875rem;
   white-space: pre-wrap;
 }
 
 .section-title {
   margin: 0 0 0.75rem;
-  color: #111827;
+  color: var(--ui-color-foreground);
   font-size: 0.875rem;
   font-weight: 600;
 }
@@ -231,19 +231,19 @@ const hasBasicInfo = computed(
 }
 
 .info-grid dt {
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted);
   font-size: 0.75rem;
 }
 
 .info-grid dd {
   margin: 0;
-  color: #374151;
+  color: var(--ui-color-foreground-secondary);
   font-size: 0.875rem;
   overflow-wrap: anywhere;
 }
 
 .info-grid dd a {
-  color: #2563eb;
+  color: var(--ui-color-link);
   text-decoration: none;
 }
 
@@ -259,7 +259,7 @@ const hasBasicInfo = computed(
 .tags-section dt,
 .notes-section dt {
   margin-bottom: 0.375rem;
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted);
   font-size: 0.75rem;
 }
 
@@ -272,25 +272,25 @@ const hasBasicInfo = computed(
 
 .tag-chip {
   padding: 0.125rem 0.625rem;
-  border-radius: 9999px;
-  background-color: #e0e7ff;
-  color: #3730a3;
+  border-radius: var(--ui-radius-3xl);
+  background-color: var(--ui-color-primary-soft);
+  color: var(--ui-color-primary-strong);
   font-size: 0.75rem;
 }
 
 .notes-content {
   margin: 0;
   padding: 0.625rem 0.75rem;
-  border-radius: 0.375rem;
-  background-color: #f9fafb;
-  color: #374151;
+  border-radius: var(--ui-radius-md);
+  background-color: var(--ui-color-surface-hover-subtle);
+  color: var(--ui-color-foreground-secondary);
   font-size: 0.875rem;
   white-space: pre-wrap;
 }
 
 .empty-hint {
   margin: 0;
-  color: #9ca3af;
+  color: var(--ui-color-foreground-subtle);
   font-size: 0.8125rem;
 }
 

@@ -155,7 +155,7 @@ onMounted(() => {
 
 .sort-hint {
   margin: 0 0 0.25rem;
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted);
   font-size: 0.75rem;
 }
 
@@ -164,10 +164,10 @@ onMounted(() => {
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 0.75rem;
-  border: 1px solid #e5e7eb;
-  border-radius: 0.5rem;
-  background-color: #fff;
-  color: #374151;
+  border: 1px solid var(--ui-color-border);
+  border-radius: var(--ui-radius-lg);
+  background-color: var(--ui-color-surface);
+  color: var(--ui-color-foreground-secondary);
   cursor: move;
   transition:
     border-color 0.15s ease,
@@ -188,7 +188,7 @@ onMounted(() => {
   width: 1rem;
   height: 1rem;
   flex-shrink: 0;
-  color: #9ca3af;
+  color: var(--ui-color-foreground-subtle);
 }
 
 .sort-name {
@@ -202,7 +202,7 @@ onMounted(() => {
 .sort-provider {
   margin-left: auto;
   overflow: hidden;
-  color: #9ca3af;
+  color: var(--ui-color-foreground-subtle);
   font-size: 0.75rem;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -214,7 +214,7 @@ onMounted(() => {
   align-items: center;
   gap: 0.75rem;
   padding: 2rem 0;
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted);
   font-size: 0.875rem;
 }
 </style>

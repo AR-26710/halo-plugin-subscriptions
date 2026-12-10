@@ -33,8 +33,8 @@ const boxStyle = computed(() => {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  border-radius: 0.5rem;
-  background-color: var(--halo-color-neutral-soft, #eef2ff);
+  border-radius: var(--ui-radius-lg);
+  background-color: var(--ui-color-primary-soft);
   line-height: 1;
 }
 

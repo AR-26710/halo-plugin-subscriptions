@@ -100,7 +100,7 @@ function onHighlight(entry: SpendRankEntry, key: string | null) {
   gap: 3px;
   padding: 6px 8px;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--ui-radius-md);
   background: transparent;
   text-align: left;
   cursor: pointer;
@@ -110,7 +110,7 @@ function onHighlight(entry: SpendRankEntry, key: string | null) {
 }
 .stat-rank-item:hover:not(.is-static),
 .stat-rank-item:focus-visible {
-  background: #f3f4f6;
+  background: var(--ui-color-surface-hover-subtle);
   outline: none;
 }
 .stat-rank-item.is-dimmed {
@@ -129,12 +129,12 @@ function onHighlight(entry: SpendRankEntry, key: string | null) {
   flex: none;
   width: 8px;
   height: 8px;
-  border-radius: 2px;
+  border-radius: var(--ui-radius-xs);
 }
 .stat-rank-name {
   min-width: 0;
   overflow: hidden;
-  color: #111827;
+  color: var(--ui-color-foreground);
   font-size: 12px;
   font-weight: 500;
   white-space: nowrap;
@@ -143,7 +143,7 @@ function onHighlight(entry: SpendRankEntry, key: string | null) {
 .stat-rank-value {
   flex: none;
   margin-left: auto;
-  color: #111827;
+  color: var(--ui-color-foreground);
   font-size: 12px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -152,17 +152,17 @@ function onHighlight(entry: SpendRankEntry, key: string | null) {
   display: block;
   height: 4px;
   overflow: hidden;
-  border-radius: 2px;
-  background: #f3f4f6;
+  border-radius: var(--ui-radius-xs);
+  background: var(--ui-color-surface-muted);
 }
 .stat-rank-bar i {
   display: block;
   height: 100%;
-  border-radius: 2px;
+  border-radius: var(--ui-radius-xs);
 }
 .stat-rank-sub {
   overflow: hidden;
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted);
   font-size: 11px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -170,7 +170,7 @@ function onHighlight(entry: SpendRankEntry, key: string | null) {
 }
 .stat-rank-empty {
   padding: 24px 0;
-  color: #9ca3af;
+  color: var(--ui-color-foreground-subtle);
   font-size: 12px;
   text-align: center;
 }

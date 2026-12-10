@@ -19,9 +19,9 @@ withDefaults(
   grid-template-columns: repeat(var(--stat-columns, 3), minmax(0, 1fr));
   gap: 1px;
   overflow: hidden;
-  border: 1px solid #e5e7eb;
-  border-radius: 0.5rem;
-  background-color: #f3f4f6;
+  border: 1px solid var(--ui-color-border);
+  border-radius: var(--ui-radius-lg);
+  background-color: var(--ui-color-surface-muted);
 }
 
 @media (max-width: 48rem) {

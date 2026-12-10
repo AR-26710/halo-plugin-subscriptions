@@ -735,14 +735,14 @@ async function handleSubmit() {
 .locked-plan {
   margin-bottom: 1rem;
   padding: 0.75rem;
-  border: 1px solid #e5e7eb;
-  border-radius: 0.375rem;
-  background-color: #f9fafb;
+  border: 1px solid var(--ui-color-border);
+  border-radius: var(--ui-radius-md);
+  background-color: var(--ui-color-surface-hover-subtle);
 }
 
 .locked-plan--empty {
-  border-color: #fecaca;
-  background-color: #fef2f2;
+  border-color: var(--ui-color-danger-soft);
+  background-color: var(--ui-color-danger-soft);
 }
 
 .locked-plan__content {
@@ -752,37 +752,37 @@ async function handleSubmit() {
 }
 
 .locked-plan__label {
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted);
   font-size: 0.75rem;
 }
 
 .locked-plan__name {
-  color: #111827;
+  color: var(--ui-color-foreground);
   font-size: 0.875rem;
 }
 
 .locked-plan__hint {
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted);
   font-size: 0.75rem;
 }
 
 .included-plans {
   margin-bottom: 0.75rem;
   padding: 0.75rem;
-  border: 1px solid #e5e7eb;
-  border-radius: 0.375rem;
-  background-color: #f9fafb;
+  border: 1px solid var(--ui-color-border);
+  border-radius: var(--ui-radius-md);
+  background-color: var(--ui-color-surface-hover-subtle);
 }
 
 .included-plans__title {
-  color: #111827;
+  color: var(--ui-color-foreground);
   font-size: 0.8125rem;
   font-weight: 600;
 }
 
 .included-plans__hint {
   margin: 0.25rem 0 0.5rem;
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted);
   font-size: 0.75rem;
 }
 
@@ -796,7 +796,7 @@ async function handleSubmit() {
 .end-date-reset button {
   padding: 0;
   font-size: 0.75rem;
-  color: var(--halo-color-foreground-secondary, #6b7280);
+  color: var(--ui-color-foreground-secondary);
   cursor: pointer;
   background: none;
   border: none;
@@ -804,6 +804,6 @@ async function handleSubmit() {
 }
 
 .end-date-reset button:hover {
-  color: var(--halo-color-foreground, #111827);
+  color: var(--ui-color-foreground);
 }
 </style>

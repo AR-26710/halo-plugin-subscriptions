@@ -31,9 +31,9 @@ defineProps<{
   min-width: 0;
   padding: 0.75rem;
   border: 1px solid transparent;
-  border-radius: 0.375rem;
-  background-color: #fff;
-  color: #111827;
+  border-radius: var(--ui-radius-md);
+  background-color: var(--ui-color-surface);
+  color: var(--ui-color-foreground);
   text-align: left;
   cursor: pointer;
   transition:
@@ -42,18 +42,18 @@ defineProps<{
 }
 
 .provider-list-item:hover {
-  border-color: #e5e7eb;
-  background-color: #f9fafb;
+  border-color: var(--ui-color-border);
+  background-color: var(--ui-color-surface-hover-subtle);
 }
 
 .provider-list-item:focus-visible {
-  outline: 2px solid #2563eb;
+  outline: var(--ui-focus-ring-width) solid var(--ui-color-ring);
   outline-offset: 1px;
 }
 
 .provider-list-item.is-selected {
-  border-color: #bfdbfe;
-  background-color: #eff6ff;
+  border-color: var(--ui-color-primary-soft);
+  background-color: var(--ui-color-primary-soft);
 }
 
 .provider-list-item__content {

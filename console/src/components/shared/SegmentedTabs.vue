@@ -56,8 +56,8 @@ const activeValue = computed(() => props.modelValue ?? props.tabs[0]?.value ?? '
   min-width: max-content;
   height: 2.5rem;
   padding: 0.25rem;
-  border-radius: 0.5rem;
-  background-color: rgb(229 231 235 / 50%);
+  border-radius: var(--ui-radius-lg);
+  background-color: var(--ui-color-surface-muted);
 }
 
 .segmented-tab {
@@ -70,9 +70,9 @@ const activeValue = computed(() => props.modelValue ?? props.tabs[0]?.value ?? '
   height: 2rem;
   padding: 0.5rem 1rem;
   border: 0;
-  border-radius: 0.375rem;
+  border-radius: var(--ui-radius-md);
   background: transparent;
-  color: #475569;
+  color: var(--ui-color-foreground-secondary);
   font-size: 0.75rem;
   font-weight: 600;
   white-space: nowrap;
@@ -84,22 +84,22 @@ const activeValue = computed(() => props.modelValue ?? props.tabs[0]?.value ?? '
 }
 
 .segmented-tab:hover:not(:disabled) {
-  color: #172554;
+  color: var(--ui-color-foreground);
 }
 
 .segmented-tab.is-active {
-  background-color: #fff;
-  color: #0f172a;
-  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 5%));
+  background-color: var(--ui-color-surface-elevated);
+  color: var(--ui-color-foreground);
+  filter: drop-shadow(var(--ui-shadow-2xs));
 }
 
 .segmented-tab:focus-visible {
-  outline: 2px solid #2563eb;
+  outline: var(--ui-focus-ring-width) solid var(--ui-color-ring);
   outline-offset: 1px;
 }
 
 .segmented-tab:disabled {
-  color: #94a3b8;
+  color: var(--ui-color-foreground-subtle);
   cursor: not-allowed;
 }
 

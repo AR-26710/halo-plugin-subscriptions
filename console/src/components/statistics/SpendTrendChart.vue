@@ -188,7 +188,7 @@ const ariaLabel = computed(() =>
           :x2="width - PLOT_RIGHT"
           :y1="tick.y"
           :y2="tick.y"
-          stroke="#e5e7eb"
+          stroke="var(--ui-color-border)"
           stroke-dasharray="2 3"
         />
         <text
@@ -207,7 +207,7 @@ const ariaLabel = computed(() =>
         :y="PLOT_TOP"
         :width="activeBar.slotWidth"
         :height="PLOT_HEIGHT"
-        fill="#f3f4f6"
+        fill="var(--ui-color-surface-hover-subtle)"
         opacity="0.6"
       />
       <g v-for="bar in bars" :key="bar.point.key">
@@ -273,7 +273,7 @@ const ariaLabel = computed(() =>
   display: block;
 }
 .stat-axis-label {
-  fill: #9ca3af;
+  fill: var(--ui-color-foreground-subtle);
   font-size: 11px;
   font-variant-numeric: tabular-nums;
 }
@@ -288,17 +288,15 @@ const ariaLabel = computed(() =>
   max-width: 260px;
   padding: 8px 10px;
   transform: translateX(-50%);
-  border-radius: 9px;
-  background: #fff;
-  box-shadow:
-    0 16px 44px rgb(20 22 30 / 16%),
-    0 2px 8px rgb(20 22 30 / 6%),
-    0 0 0 0.5px rgb(20 22 30 / 10%);
+  border-radius: var(--ui-radius-lg);
+  background: var(--ui-color-surface-elevated);
+  box-shadow: var(--ui-shadow-xl);
+  border: 1px solid var(--ui-color-border);
   pointer-events: none;
 }
 .stat-chart-tooltip-title {
   margin-bottom: 4px;
-  color: #374151;
+  color: var(--ui-color-foreground-secondary);
   font-size: 11px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -307,7 +305,7 @@ const ariaLabel = computed(() =>
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #4b5563;
+  color: var(--ui-color-foreground-secondary);
   font-size: 11px;
   line-height: 1.7;
 }
@@ -315,7 +313,7 @@ const ariaLabel = computed(() =>
   flex: none;
   width: 7px;
   height: 7px;
-  border-radius: 2px;
+  border-radius: var(--ui-radius-xs);
 }
 .stat-chart-tooltip-name {
   min-width: 0;
@@ -326,15 +324,15 @@ const ariaLabel = computed(() =>
 .stat-chart-tooltip-value {
   flex: none;
   margin-left: auto;
-  color: #111827;
+  color: var(--ui-color-foreground);
   font-variant-numeric: tabular-nums;
 }
 .stat-chart-tooltip-total {
   display: flex;
   margin-top: 4px;
   padding-top: 4px;
-  border-top: 1px solid #f3f4f6;
-  color: #374151;
+  border-top: 1px solid var(--ui-color-border);
+  color: var(--ui-color-foreground-secondary);
   font-size: 11px;
   font-weight: 600;
 }
@@ -345,7 +343,7 @@ const ariaLabel = computed(() =>
 .stat-chart-xaxis span {
   flex: 1;
   min-width: 0;
-  color: #9ca3af;
+  color: var(--ui-color-foreground-subtle);
   font-size: 11px;
   font-variant-numeric: tabular-nums;
   text-align: center;

@@ -316,7 +316,7 @@ onMounted(() => {
 
 .price-section {
   padding-top: 0.75rem;
-  border-top: 1px solid #f3f4f6;
+  border-top: 1px solid var(--ui-color-border);
 }
 
 .price-section__header {
@@ -328,29 +328,29 @@ onMounted(() => {
 }
 
 .price-section__title {
-  color: #111827;
+  color: var(--ui-color-foreground);
   font-size: 0.875rem;
   font-weight: 600;
 }
 
 .price-section__hint {
   margin: 0.25rem 0 0;
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted);
   font-size: 0.75rem;
 }
 
 .price-section__empty {
   margin: 0.75rem 0 0;
-  color: #9ca3af;
+  color: var(--ui-color-foreground-subtle);
   font-size: 0.8125rem;
 }
 
 .price-row {
   margin-top: 0.75rem;
   padding: 0.75rem;
-  border: 1px solid #e5e7eb;
-  border-radius: 0.375rem;
-  background-color: #f9fafb;
+  border: 1px solid var(--ui-color-border);
+  border-radius: var(--ui-radius-md);
+  background-color: var(--ui-color-surface-hover-subtle);
 }
 
 .price-row__fields {

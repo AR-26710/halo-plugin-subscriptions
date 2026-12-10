@@ -78,10 +78,10 @@ const emit = defineEmits<{
   height: 100%;
   min-height: 18rem;
   overflow: hidden;
-  border: 1px solid #e5e7eb;
-  border-radius: 0.5rem;
-  background-color: #fff;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+  border: 1px solid var(--ui-color-border);
+  border-radius: var(--ui-radius-lg);
+  background-color: var(--ui-color-surface);
+  box-shadow: var(--ui-shadow-xs);
 }
 
 .provider-list__header {
@@ -91,26 +91,26 @@ const emit = defineEmits<{
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.875rem 1rem;
-  border-bottom: 1px solid #f3f4f6;
+  border-bottom: 1px solid var(--ui-color-border);
 }
 
 .provider-list__header h2 {
   margin: 0;
-  color: #111827;
+  color: var(--ui-color-foreground);
   font-size: 0.875rem;
   font-weight: 600;
 }
 
 .provider-list__header p {
   margin: 0.25rem 0 0;
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted);
   font-size: 0.75rem;
 }
 
 .provider-list__body {
   flex: 1;
   min-height: 0;
-  background-color: #f9fafb;
+  background-color: var(--ui-color-surface-hover-subtle);
 }
 
 .provider-list__alert {

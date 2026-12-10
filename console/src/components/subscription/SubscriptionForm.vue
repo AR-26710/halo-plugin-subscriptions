@@ -188,7 +188,7 @@ defineExpose({ submit })
 <style scoped>
 .form-section {
   padding: 0.875rem 0;
-  border-top: 1px solid #f3f4f6;
+  border-top: 1px solid var(--ui-color-border);
 }
 
 .form-section:first-of-type {
@@ -198,7 +198,7 @@ defineExpose({ submit })
 
 .form-section h3 {
   margin: 0 0 0.75rem;
-  color: #111827;
+  color: var(--ui-color-foreground);
   font-size: 0.875rem;
   font-weight: 600;
 }
@@ -213,9 +213,9 @@ defineExpose({ submit })
   gap: 0.75rem;
   margin-bottom: 1rem;
   padding: 0.75rem;
-  border: 1px solid #e5e7eb;
-  border-radius: 0.375rem;
-  background-color: #f9fafb;
+  border: 1px solid var(--ui-color-border);
+  border-radius: var(--ui-radius-md);
+  background-color: var(--ui-color-surface-hover-subtle);
 }
 
 .current-provider__content {
@@ -223,12 +223,12 @@ defineExpose({ submit })
   flex-direction: column;
   gap: 0.125rem;
   min-width: 0;
-  color: #111827;
+  color: var(--ui-color-foreground);
   font-size: 0.875rem;
 }
 
 .current-provider__label {
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted);
   font-size: 0.75rem;
 }
 
@@ -238,9 +238,9 @@ defineExpose({ submit })
   gap: 0.75rem;
   margin-bottom: 1rem;
   padding: 0.75rem;
-  border: 1px solid #e5e7eb;
-  border-radius: 0.375rem;
-  background-color: #f9fafb;
+  border: 1px solid var(--ui-color-border);
+  border-radius: var(--ui-radius-md);
+  background-color: var(--ui-color-surface-hover-subtle);
 }
 
 .current-account__avatar {
@@ -250,9 +250,9 @@ defineExpose({ submit })
   flex-shrink: 0;
   width: 2.25rem;
   height: 2.25rem;
-  border-radius: 9999px;
-  background: linear-gradient(135deg, #6366f1, #3b82f6);
-  color: #fff;
+  border-radius: var(--ui-radius-3xl);
+  background: var(--ui-color-primary);
+  color: var(--ui-color-primary-foreground);
   font-size: 0.875rem;
   font-weight: 600;
 }
@@ -262,12 +262,12 @@ defineExpose({ submit })
   flex-direction: column;
   gap: 0.125rem;
   min-width: 0;
-  color: #111827;
+  color: var(--ui-color-foreground);
   font-size: 0.875rem;
 }
 
 .current-account__label {
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted);
   font-size: 0.75rem;
 }
 </style>
