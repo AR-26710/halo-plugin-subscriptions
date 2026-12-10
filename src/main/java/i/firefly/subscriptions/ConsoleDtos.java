@@ -66,13 +66,18 @@ public final class ConsoleDtos {
             String key,
             String periodName,
             String subscriptionId,
+            String subscriptionName,
             String planId,
             String kind,
             String date,
             long timestamp,
             int daysLeft,
             Double amount,
-            String currency) {}
+            String currency,
+            String providerId,
+            String providerName,
+            String accountId,
+            String accountName) {}
 
     /** 统计页的完整响应。 */
     public record Statistics(

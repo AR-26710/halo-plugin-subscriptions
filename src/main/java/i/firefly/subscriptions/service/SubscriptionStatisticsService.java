@@ -2,7 +2,9 @@ package i.firefly.subscriptions.service;
 
 import static i.firefly.subscriptions.ConsoleDtos.Statistics;
 import static i.firefly.subscriptions.ConsoleDtos.SubscriptionSummary;
+import static i.firefly.subscriptions.ConsoleDtos.UpcomingItem;
 
+import i.firefly.subscriptions.Account;
 import i.firefly.subscriptions.Category;
 import i.firefly.subscriptions.EntitlementPeriod;
 import i.firefly.subscriptions.Plan;
@@ -88,7 +90,8 @@ public class SubscriptionStatisticsService {
                         listActive(Transaction.class).collectList(),
                         listActive(Plan.class).collectList(),
                         listActive(Provider.class).collectList(),
-                        listActive(Category.class).collectList())
+                        listActive(Category.class).collectList(),
+                        listActive(Account.class).collectList())
                 .map(tuple -> buildStatistics(
                         tuple.getT1(),
                         tuple.getT2(),
@@ -96,6 +99,7 @@ public class SubscriptionStatisticsService {
                         tuple.getT4(),
                         tuple.getT5(),
                         tuple.getT6(),
+                        tuple.getT7(),
                         normalizedMonths,
                         currency,
                         normalizedDimension));
@@ -108,6 +112,7 @@ public class SubscriptionStatisticsService {
             List<Plan> plans,
             List<Provider> providers,
             List<Category> categories,
+            List<Account> accounts,
             int months,
             String requestedCurrency,
             String dimension) {
@@ -141,7 +146,11 @@ public class SubscriptionStatisticsService {
         var rank = SpendTrendAnalysis.rankSpend(trend, 6);
         var heatmap = SpendHeatmapAnalysis.dailySpendHeatmap(
                 transactions, activeCurrency, now, SpendHeatmapAnalysis.HEATMAP_WEEKS);
-        var upcoming = UpcomingAnalysis.upcomingItems(periods, UpcomingAnalysis.UPCOMING_DAYS, now);
+        var upcoming = enrichUpcomingItems(
+                UpcomingAnalysis.upcomingItems(periods, UpcomingAnalysis.UPCOMING_DAYS, now),
+                subscriptions,
+                providers,
+                accounts);
         var providerTotal = (int) subscriptions.stream()
                 .filter(subscription -> subscription.getSpec() != null)
                 .map(subscription -> StringUtils.hasText(subscription.getSpec().getProviderId())
@@ -168,6 +177,70 @@ public class SubscriptionStatisticsService {
                 renewalCount,
                 expiryCount,
                 subscriptionNames);
+    }
+
+    /**
+     * 查询指定天数内即将续费和到期的订阅事项，用于仪表盘。
+     *
+     * @param days 未来天数窗口
+     * @return 按时间排序的即将到期/续费事项
+     */
+    public Mono<List<UpcomingItem>> getUpcoming(int days) {
+        var normalizedDays = Math.max(1, Math.min(days, 365));
+        return Mono.zip(
+                        listActive(EntitlementPeriod.class).collectList(),
+                        listActive(Subscription.class).collectList(),
+                        listActive(Provider.class).collectList(),
+                        listActive(Account.class).collectList())
+                .map(tuple -> {
+                    var items = UpcomingAnalysis.upcomingItems(
+                            tuple.getT1(), normalizedDays, OffsetDateTime.now());
+                    return enrichUpcomingItems(items, tuple.getT2(), tuple.getT3(), tuple.getT4());
+                });
+    }
+
+    /** 用 Subscription、Provider、Account 的显示名称填充 UpcomingItem 的占位字段。 */
+    private List<UpcomingItem> enrichUpcomingItems(
+            List<UpcomingItem> items,
+            List<Subscription> subscriptions,
+            List<Provider> providers,
+            List<Account> accounts) {
+        var subscriptionNames = SpendTrendAnalysis.toStringMap(
+                subscriptions.stream()
+                        .filter(sub -> sub.getMetadata() != null && sub.getSpec() != null)
+                        .toList(),
+                sub -> sub.getMetadata().getName(),
+                sub -> sub.getSpec().getPlanId());
+        var providerNames = SpendTrendAnalysis.toStringMap(
+                providers.stream()
+                        .filter(p -> p.getMetadata() != null && p.getSpec() != null)
+                        .toList(),
+                p -> p.getMetadata().getName(),
+                p -> p.getSpec().getDisplayName());
+        var accountNames = SpendTrendAnalysis.toStringMap(
+                accounts.stream()
+                        .filter(a -> a.getMetadata() != null && a.getSpec() != null)
+                        .toList(),
+                a -> a.getMetadata().getName(),
+                a -> a.getSpec().getName());
+        return items.stream()
+                .map(item -> new UpcomingItem(
+                        item.key(),
+                        item.periodName(),
+                        item.subscriptionId(),
+                        subscriptionNames.get(item.subscriptionId()),
+                        item.planId(),
+                        item.kind(),
+                        item.date(),
+                        item.timestamp(),
+                        item.daysLeft(),
+                        item.amount(),
+                        item.currency(),
+                        item.providerId(),
+                        providerNames.get(item.providerId()),
+                        item.accountId(),
+                        accountNames.get(item.accountId())))
+                .toList();
     }
 
     private Flux<EntitlementPeriod> periodsBySubscription(String subscriptionId) {

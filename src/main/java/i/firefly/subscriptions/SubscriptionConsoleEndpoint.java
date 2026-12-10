@@ -44,6 +44,7 @@ public class SubscriptionConsoleEndpoint implements CustomEndpoint {
                 .GET("/subscriptions/{name}/summary", this::subscriptionSummary)
                 .POST("/subscriptions/-/sort", this::sortSubscriptions)
                 .GET("/statistics", this::statistics)
+                .GET("/dashboard/upcoming", this::dashboardUpcoming)
                 .GET("/append-start", this::appendStart)
                 .GET("/plans", this::listPlans)
                 .GET("/settings/resources", this::listSettingsResources)
@@ -105,6 +106,11 @@ public class SubscriptionConsoleEndpoint implements CustomEndpoint {
                         intParam(request, "months", SubscriptionConsoleService.DEFAULT_STATISTICS_MONTHS),
                         request.queryParam("currency").orElse(null),
                         request.queryParam("dimension").orElse(null))
+                .flatMap(body -> ok(body));
+    }
+
+    private Mono<ServerResponse> dashboardUpcoming(ServerRequest request) {
+        return service.getUpcoming(intParam(request, "days", 30))
                 .flatMap(body -> ok(body));
     }
 
