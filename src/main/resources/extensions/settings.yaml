@@ -59,3 +59,8 @@ spec:
           value: 10
           validation: required|min:1|max:200
           help: 设置主题端订阅列表每页显示的记录数，默认为 10 条。
+        - $formkit: switch
+          name: seoEnabled
+          label: 自动注入 SEO 标签
+          value: true
+          help: 为订阅列表页和详情页自动注入 canonical、Open Graph、Twitter Card 和 description 标签。若主题或其他插件已提供同类标签，可关闭此选项避免重复输出。
