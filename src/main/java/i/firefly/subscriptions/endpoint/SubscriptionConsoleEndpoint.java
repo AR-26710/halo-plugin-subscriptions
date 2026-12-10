@@ -1,11 +1,11 @@
-package i.firefly.subscriptions;
+package i.firefly.subscriptions.endpoint;
 
 import static org.springframework.http.MediaType.APPLICATION_JSON;
 import static org.springframework.web.reactive.function.server.RouterFunctions.route;
 
-import i.firefly.subscriptions.ConsoleDtos.FoundSubscription;
-import i.firefly.subscriptions.ConsoleDtos.SortRequest;
-import i.firefly.subscriptions.ConsoleDtos.SyncChildrenRequest;
+import i.firefly.subscriptions.endpoint.ConsoleDtos.FoundSubscription;
+import i.firefly.subscriptions.endpoint.ConsoleDtos.SortRequest;
+import i.firefly.subscriptions.endpoint.ConsoleDtos.SyncChildrenRequest;
 import i.firefly.subscriptions.query.PlanQuery;
 import i.firefly.subscriptions.query.SettingsResourceQuery;
 import i.firefly.subscriptions.query.SubscriptionQuery;

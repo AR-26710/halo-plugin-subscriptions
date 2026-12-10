@@ -1,6 +1,6 @@
 package i.firefly.subscriptions.service;
 
-import i.firefly.subscriptions.EntitlementPeriod;
+import i.firefly.subscriptions.model.EntitlementPeriod;
 import java.time.OffsetDateTime;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Sort;

@@ -1,18 +1,18 @@
 package i.firefly.subscriptions.service;
 
-import static i.firefly.subscriptions.ConsoleDtos.References;
-import static i.firefly.subscriptions.ConsoleDtos.UsedPlanIds;
+import static i.firefly.subscriptions.endpoint.ConsoleDtos.References;
+import static i.firefly.subscriptions.endpoint.ConsoleDtos.UsedPlanIds;
 
-import i.firefly.subscriptions.Account;
-import i.firefly.subscriptions.BenefitType;
-import i.firefly.subscriptions.Category;
-import i.firefly.subscriptions.EntitlementPeriod;
-import i.firefly.subscriptions.Model;
-import i.firefly.subscriptions.PaymentMethod;
-import i.firefly.subscriptions.Plan;
-import i.firefly.subscriptions.Provider;
-import i.firefly.subscriptions.Subscription;
-import i.firefly.subscriptions.Tag;
+import i.firefly.subscriptions.model.Account;
+import i.firefly.subscriptions.model.BenefitType;
+import i.firefly.subscriptions.model.Category;
+import i.firefly.subscriptions.model.EntitlementPeriod;
+import i.firefly.subscriptions.model.Model;
+import i.firefly.subscriptions.model.PaymentMethod;
+import i.firefly.subscriptions.model.Plan;
+import i.firefly.subscriptions.model.Provider;
+import i.firefly.subscriptions.model.Subscription;
+import i.firefly.subscriptions.model.Tag;
 import i.firefly.subscriptions.query.PlanQuery;
 import i.firefly.subscriptions.query.SettingsResourceQuery;
 import i.firefly.subscriptions.query.SubscriptionQuery;

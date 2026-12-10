@@ -42,7 +42,7 @@ public class CommentNotificationSubscriptionManager {
     static final String REASON_TYPE = "plugin-subscriptions-new-comment";
 
     private static final GroupVersionKind SUBSCRIPTION_GVK =
-            GroupVersionKind.fromExtension(i.firefly.subscriptions.Subscription.class);
+            GroupVersionKind.fromExtension(i.firefly.subscriptions.model.Subscription.class);
 
     private final ReactiveExtensionClient client;
 

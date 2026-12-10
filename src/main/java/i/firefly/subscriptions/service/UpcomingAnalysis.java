@@ -1,9 +1,9 @@
 package i.firefly.subscriptions.service;
 
-import static i.firefly.subscriptions.ConsoleDtos.UpcomingItem;
+import static i.firefly.subscriptions.endpoint.ConsoleDtos.UpcomingItem;
 
-import i.firefly.subscriptions.EntitlementPeriod;
-import i.firefly.subscriptions.EntitlementPeriodSpec;
+import i.firefly.subscriptions.model.EntitlementPeriod;
+import i.firefly.subscriptions.model.EntitlementPeriodSpec;
 import java.time.Duration;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;

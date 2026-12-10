@@ -1,15 +1,15 @@
 package i.firefly.subscriptions.service;
 
-import static i.firefly.subscriptions.ConsoleDtos.CurrencySpend;
-import static i.firefly.subscriptions.ConsoleDtos.SpendRankEntry;
-import static i.firefly.subscriptions.ConsoleDtos.SpendSegment;
-import static i.firefly.subscriptions.ConsoleDtos.SpendTrendPoint;
+import static i.firefly.subscriptions.endpoint.ConsoleDtos.CurrencySpend;
+import static i.firefly.subscriptions.endpoint.ConsoleDtos.SpendRankEntry;
+import static i.firefly.subscriptions.endpoint.ConsoleDtos.SpendSegment;
+import static i.firefly.subscriptions.endpoint.ConsoleDtos.SpendTrendPoint;
 
-import i.firefly.subscriptions.EntitlementPeriod;
-import i.firefly.subscriptions.Plan;
-import i.firefly.subscriptions.Subscription;
-import i.firefly.subscriptions.Transaction;
-import i.firefly.subscriptions.TransactionSpec;
+import i.firefly.subscriptions.model.EntitlementPeriod;
+import i.firefly.subscriptions.model.Plan;
+import i.firefly.subscriptions.model.Subscription;
+import i.firefly.subscriptions.model.Transaction;
+import i.firefly.subscriptions.model.TransactionSpec;
 import java.time.OffsetDateTime;
 import java.time.YearMonth;
 import java.util.ArrayList;

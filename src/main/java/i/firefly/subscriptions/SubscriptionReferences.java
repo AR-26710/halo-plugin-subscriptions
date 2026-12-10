@@ -1,5 +1,10 @@
 package i.firefly.subscriptions;
 
+import i.firefly.subscriptions.model.Account;
+import i.firefly.subscriptions.model.EntitlementPeriod;
+import i.firefly.subscriptions.model.Plan;
+import i.firefly.subscriptions.model.Provider;
+import i.firefly.subscriptions.model.Transaction;
 import java.util.List;
 import java.util.Map;
 

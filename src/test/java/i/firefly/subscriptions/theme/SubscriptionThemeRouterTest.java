@@ -1,4 +1,4 @@
-package i.firefly.subscriptions;
+package i.firefly.subscriptions.theme;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
@@ -9,6 +9,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import i.firefly.subscriptions.finders.SubscriptionFinder;
+import i.firefly.subscriptions.model.Subscription;
 import i.firefly.subscriptions.vo.SubscriptionVo;
 import java.net.URI;
 import java.util.List;

@@ -1,4 +1,4 @@
-package i.firefly.subscriptions;
+package i.firefly.subscriptions.model;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
@@ -7,15 +7,20 @@ import run.halo.app.extension.AbstractExtension;
 import run.halo.app.extension.GVK;
 
 /**
- * 用户自定义订阅标签。
+ * 订阅商业模式。
  *
  * @author firefly
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
-@GVK(group = "subscription.plugin.firefly.i", version = "v1alpha1", kind = "Tag", plural = "tags", singular = "tag")
-public class Tag extends AbstractExtension {
+@GVK(
+        group = "subscription.plugin.firefly.i",
+        version = "v1alpha1",
+        kind = "Model",
+        plural = "models",
+        singular = "model")
+public class Model extends AbstractExtension {
 
     @Schema(requiredMode = Schema.RequiredMode.REQUIRED)
-    private TagSpec spec;
+    private ModelSpec spec;
 }

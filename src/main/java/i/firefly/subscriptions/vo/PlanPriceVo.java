@@ -1,6 +1,6 @@
 package i.firefly.subscriptions.vo;
 
-import i.firefly.subscriptions.PlanPrice;
+import i.firefly.subscriptions.model.PlanPrice;
 import i.firefly.subscriptions.common.BillingCycles;
 import i.firefly.subscriptions.common.CustomIntervalUnits;
 import lombok.Builder;

@@ -1,4 +1,4 @@
-package i.firefly.subscriptions;
+package i.firefly.subscriptions.model;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
@@ -7,7 +7,7 @@ import run.halo.app.extension.AbstractExtension;
 import run.halo.app.extension.GVK;
 
 /**
- * 订阅服务供应商。
+ * 订阅权益类型。
  *
  * @author firefly
  */
@@ -16,11 +16,11 @@ import run.halo.app.extension.GVK;
 @GVK(
         group = "subscription.plugin.firefly.i",
         version = "v1alpha1",
-        kind = "Provider",
-        plural = "providers",
-        singular = "provider")
-public class Provider extends AbstractExtension {
+        kind = "BenefitType",
+        plural = "benefittypes",
+        singular = "benefittype")
+public class BenefitType extends AbstractExtension {
 
     @Schema(requiredMode = Schema.RequiredMode.REQUIRED)
-    private ProviderSpec spec;
+    private BenefitTypeSpec spec;
 }

@@ -1,8 +1,8 @@
 package i.firefly.subscriptions.service;
 
-import i.firefly.subscriptions.Provider;
-import i.firefly.subscriptions.ProviderSpec;
-import i.firefly.subscriptions.Subscription;
+import i.firefly.subscriptions.model.Provider;
+import i.firefly.subscriptions.model.ProviderSpec;
+import i.firefly.subscriptions.model.Subscription;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
