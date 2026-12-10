@@ -1,8 +1,8 @@
 package i.firefly.subscriptions.comment;
 
+import i.firefly.subscriptions.event.SubscriptionCommentedEvent;
 import i.firefly.subscriptions.model.Plan;
 import i.firefly.subscriptions.model.Subscription;
-import i.firefly.subscriptions.event.SubscriptionCommentedEvent;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;

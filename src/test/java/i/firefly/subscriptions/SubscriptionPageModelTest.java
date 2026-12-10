@@ -1,11 +1,8 @@
 package i.firefly.subscriptions;
 
-import i.firefly.subscriptions.model.Model;
-import i.firefly.subscriptions.theme.SubscriptionPageModel;
-import i.firefly.subscriptions.model.Subscription;
-import i.firefly.subscriptions.model.Transaction;
 import static org.assertj.core.api.Assertions.assertThat;
 
+import i.firefly.subscriptions.theme.SubscriptionPageModel;
 import i.firefly.subscriptions.vo.SubscriptionVo;
 import i.firefly.subscriptions.vo.TransactionVo;
 import java.util.List;

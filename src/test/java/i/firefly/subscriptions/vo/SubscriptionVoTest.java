@@ -2,6 +2,7 @@ package i.firefly.subscriptions.vo;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import i.firefly.subscriptions.SubscriptionReferences;
 import i.firefly.subscriptions.model.Account;
 import i.firefly.subscriptions.model.AccountSpec;
 import i.firefly.subscriptions.model.EntitlementPeriod;
@@ -12,7 +13,6 @@ import i.firefly.subscriptions.model.PlanSpec;
 import i.firefly.subscriptions.model.Provider;
 import i.firefly.subscriptions.model.ProviderSpec;
 import i.firefly.subscriptions.model.Subscription;
-import i.firefly.subscriptions.SubscriptionReferences;
 import i.firefly.subscriptions.model.SubscriptionSpec;
 import i.firefly.subscriptions.model.Transaction;
 import i.firefly.subscriptions.model.TransactionSpec;

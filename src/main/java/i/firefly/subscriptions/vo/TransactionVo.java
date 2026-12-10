@@ -1,7 +1,7 @@
 package i.firefly.subscriptions.vo;
 
-import i.firefly.subscriptions.model.Transaction;
 import i.firefly.subscriptions.common.Currencies;
+import i.firefly.subscriptions.model.Transaction;
 import java.time.OffsetDateTime;
 import lombok.Builder;
 import lombok.Data;

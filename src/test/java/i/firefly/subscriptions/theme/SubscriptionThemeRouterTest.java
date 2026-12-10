@@ -9,7 +9,6 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import i.firefly.subscriptions.finders.SubscriptionFinder;
-import i.firefly.subscriptions.model.Subscription;
 import i.firefly.subscriptions.vo.SubscriptionVo;
 import java.net.URI;
 import java.util.List;
