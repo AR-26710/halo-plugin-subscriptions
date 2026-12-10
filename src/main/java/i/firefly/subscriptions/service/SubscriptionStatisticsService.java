@@ -193,8 +193,7 @@ public class SubscriptionStatisticsService {
                         listActive(Provider.class).collectList(),
                         listActive(Account.class).collectList())
                 .map(tuple -> {
-                    var items = UpcomingAnalysis.upcomingItems(
-                            tuple.getT1(), normalizedDays, OffsetDateTime.now());
+                    var items = UpcomingAnalysis.upcomingItems(tuple.getT1(), normalizedDays, OffsetDateTime.now());
                     return enrichUpcomingItems(items, tuple.getT2(), tuple.getT3(), tuple.getT4());
                 });
     }
