@@ -1,0 +1,9 @@
+apiVersion: plugin.halo.run/v1alpha1
+kind: ExtensionDefinition
+metadata:
+  name: subscription-halo-documents-provider
+spec:
+  extensionPointName: halo-documents-provider
+  className: i.firefly.subscriptions.search.SubscriptionHaloDocumentsProvider
+  displayName: "订阅搜索文档提供者"
+  description: "为 Halo 搜索引擎提供可索引的订阅资源文档，支持在搜索结果中跳转到主题端订阅详情页。"
