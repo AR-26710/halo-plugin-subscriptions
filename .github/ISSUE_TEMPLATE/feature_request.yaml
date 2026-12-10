@@ -2,7 +2,6 @@ name: 功能请求
 description: 提交一个新功能建议或改进想法
 title: "[Feature] "
 labels: ["enhancement", "triage"]
-assignees: ""
 body:
   - type: markdown
     attributes:
