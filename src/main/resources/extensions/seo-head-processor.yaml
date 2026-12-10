@@ -1,0 +1,9 @@
+apiVersion: plugin.halo.run/v1alpha1
+kind: ExtensionDefinition
+metadata:
+  name: subscription-seo-head-processor
+spec:
+  extensionPointName: template-head-processor
+  className: i.firefly.subscriptions.SubscriptionSeoHeadProcessor
+  displayName: "订阅主题页面 SEO 标签处理"
+  description: "为订阅列表页和详情页注入 canonical、Open Graph、Twitter Card 和 description 等 SEO 标签。"
