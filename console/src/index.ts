@@ -4,6 +4,7 @@ import type { CommentSubjectRefProvider } from '@halo-dev/ui-shared'
 import { markRaw } from 'vue'
 import RiVipCrownLine from '~icons/ri/vip-crown-line'
 import type { Subscription } from './api/generated'
+import UpcomingSubscriptionsWidget from './components/dashboard/UpcomingSubscriptionsWidget.vue'
 
 export default definePlugin({
   components: {},
@@ -132,6 +133,45 @@ export default definePlugin({
                 params: { name: subscription.metadata.name },
               },
             }
+          },
+        },
+      ]
+    },
+    'console:dashboard:widgets:create'() {
+      return [
+        {
+          id: 'subscriptions-upcoming',
+          component: markRaw(UpcomingSubscriptionsWidget),
+          group: '订阅管理',
+          configFormKitSchema: [
+            {
+              $formkit: 'text',
+              name: 'title',
+              label: '标题',
+              value: '即将到期与续费',
+            },
+            {
+              $formkit: 'number',
+              name: 'days',
+              label: '天数窗口',
+              value: 30,
+              min: 1,
+              max: 365,
+              step: 1,
+              help: '显示未来多少天内即将续费或到期的订阅',
+            },
+          ],
+          defaultConfig: {
+            title: '即将到期与续费',
+            days: 30,
+          },
+          defaultSize: {
+            w: 6,
+            h: 8,
+            minW: 3,
+            minH: 5,
+            maxW: 12,
+            maxH: 16,
           },
         },
       ]

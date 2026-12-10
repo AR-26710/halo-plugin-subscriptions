@@ -92,6 +92,7 @@ export interface UpcomingItem {
   key: string
   periodName: string
   subscriptionId?: string
+  subscriptionName?: string
   planId?: string
   kind: 'renewal' | 'expiry'
   date: string
@@ -99,6 +100,10 @@ export interface UpcomingItem {
   daysLeft: number
   amount?: number
   currency?: string
+  providerId?: string
+  providerName?: string
+  accountId?: string
+  accountName?: string
 }
 
 export interface StatisticsPayload {
@@ -209,6 +214,13 @@ export async function getStatistics(params: {
 }): Promise<StatisticsPayload> {
   const { data } = await axiosInstance.get<StatisticsPayload>(`${BASE}/statistics`, {
     params: withoutEmpty(params),
+  })
+  return data
+}
+
+export async function getDashboardUpcoming(days = 30): Promise<UpcomingItem[]> {
+  const { data } = await axiosInstance.get<UpcomingItem[]>(`${BASE}/dashboard/upcoming`, {
+    params: { days },
   })
   return data
 }

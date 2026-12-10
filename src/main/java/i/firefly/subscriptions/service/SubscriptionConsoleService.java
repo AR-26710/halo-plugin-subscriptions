@@ -7,6 +7,7 @@ import static i.firefly.subscriptions.ConsoleDtos.Statistics;
 import static i.firefly.subscriptions.ConsoleDtos.SubscriptionSummary;
 import static i.firefly.subscriptions.ConsoleDtos.SyncChildrenRequest;
 import static i.firefly.subscriptions.ConsoleDtos.SyncChildrenResult;
+import static i.firefly.subscriptions.ConsoleDtos.UpcomingItem;
 import static i.firefly.subscriptions.ConsoleDtos.UsedPlanIds;
 
 import i.firefly.subscriptions.Plan;
@@ -131,6 +132,16 @@ public class SubscriptionConsoleService {
      */
     public Mono<Statistics> getStatistics(int months, String currency, String dimension) {
         return statisticsService.getStatistics(months, currency, dimension);
+    }
+
+    /**
+     * 查询指定天数内即将续费和到期的订阅事项。
+     *
+     * @param days 未来天数窗口
+     * @return 按时间排序的即将到期/续费事项
+     */
+    public Mono<List<UpcomingItem>> getUpcoming(int days) {
+        return statisticsService.getUpcoming(days);
     }
 
     /**

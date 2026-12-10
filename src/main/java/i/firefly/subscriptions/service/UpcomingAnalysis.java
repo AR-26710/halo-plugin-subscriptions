@@ -119,12 +119,17 @@ final class UpcomingAnalysis {
                 period.getMetadata().getName() + "-" + kind,
                 period.getSpec().getName(),
                 period.getSpec().getSubscriptionId(),
+                null, // subscriptionName 由调用方 enrich
                 period.getSpec().getPlanId(),
                 kind,
                 date.toString(),
                 timestamp,
                 daysLeft,
                 amount,
-                currency));
+                currency,
+                period.getSpec().getProviderId(),
+                null, // providerName 由调用方 enrich
+                period.getSpec().getAccountId(),
+                null)); // accountName 由调用方 enrich
     }
 }
