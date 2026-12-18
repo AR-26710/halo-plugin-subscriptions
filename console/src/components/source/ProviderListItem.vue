@@ -11,12 +11,12 @@ defineProps<{
 <template>
   <button
     type="button"
-    class="provider-list-item"
+    class="provider-list-item flex items-center gap-3 w-full min-w-0 p-3"
     :class="{ 'is-selected': isSelected }"
     :aria-pressed="isSelected"
   >
     <PlatformIcon :image="provider.spec.iconImage" :size="40" />
-    <span class="provider-list-item__content">
+    <span class="provider-list-item__content flex flex-1 flex-col gap-1 min-w-0">
       <span class="provider-list-item__name">{{ provider.spec.displayName }}</span>
     </span>
   </button>
@@ -24,12 +24,7 @@ defineProps<{
 
 <style scoped>
 .provider-list-item {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  width: 100%;
-  min-width: 0;
-  padding: 0.75rem;
+  /* display: flex align-items gap width min-width padding 已迁移至模板 flex items-center gap-3 w-full min-w-0 p-3 */
   border: 1px solid transparent;
   border-radius: var(--ui-radius-md);
   background-color: var(--ui-color-surface);
@@ -57,11 +52,7 @@ defineProps<{
 }
 
 .provider-list-item__content {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 0.25rem;
-  min-width: 0;
+  /* display: flex flex: 1 flex-direction gap min-width 已迁移至模板 flex flex-1 flex-col gap-1 min-w-0 */
 }
 
 .provider-list-item__name {

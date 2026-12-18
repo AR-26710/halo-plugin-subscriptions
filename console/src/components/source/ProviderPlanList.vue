@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup lang="ts">
 import { entitlementPeriodApiClient, planApiClient } from '@/api'
 import { listPlans } from '@/api/console'
 import type { Plan, Provider } from '@/api/generated'
@@ -177,12 +177,12 @@ onBeforeUnmount(() => {
 <template>
   <VCard :body-class="['provider-plans-body']">
     <template #header>
-      <div class="plans-header">
+      <div class="plans-header flex flex-wrap items-center justify-between gap-3 w-full">
         <div>
           <h3>套餐模板</h3>
           <p>当前供应商下共 {{ total }} 个套餐模板</p>
         </div>
-        <VButton size="sm" type="secondary" @click="openCreate">
+        <VButton size="sm" color="neutral" variant="solid" @click="openCreate">
           <template #icon>
             <IconAddCircle />
           </template>
@@ -201,7 +201,7 @@ onBeforeUnmount(() => {
 
     <VEmpty v-else-if="total === 0" title="暂无套餐模板" message="为该供应商新增第一个套餐模板。">
       <template #actions>
-        <VButton type="secondary" @click="openCreate">新增套餐模板</VButton>
+        <VButton color="neutral" variant="solid" @click="openCreate">新增套餐模板</VButton>
       </template>
     </VEmpty>
 
@@ -215,7 +215,7 @@ onBeforeUnmount(() => {
             @click="openEdit(plan)"
           >
             <template #extra>
-              <div class="plan-tags">
+              <div class="plan-tags flex flex-wrap min-w-0">
                 <VTag v-for="(price, index) in planPrices(plan)" :key="index" class="plan-price">
                   {{ price }}
                 </VTag>
@@ -229,13 +229,13 @@ onBeforeUnmount(() => {
         <template #dropdownItems>
           <VDropdownItem @click="openEdit(plan)">编辑</VDropdownItem>
           <VDropdownDivider />
-          <VDropdownItem type="danger" @click="handleDelete(plan)">删除</VDropdownItem>
+          <VDropdownItem color="danger" @click="handleDelete(plan)">删除</VDropdownItem>
         </template>
       </VEntity>
     </VEntityContainer>
 
     <template #footer>
-      <div class="list-footer">
+      <div class="list-footer flex items-center justify-between gap-3">
         <span>共 {{ total }} 个套餐模板</span>
         <VPagination
           :page="page"
@@ -269,12 +269,7 @@ onBeforeUnmount(() => {
 }
 
 .plans-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  width: 100%;
+  /* display: flex flex-wrap align-items justify-content gap width 已迁移至模板 flex flex-wrap items-center justify-between gap-3 w-full */
   padding: 0.75rem 1rem;
 }
 
@@ -292,20 +287,15 @@ onBeforeUnmount(() => {
 }
 
 .list-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
+  /* display: flex align-items justify-content gap 已迁移至模板 flex items-center justify-between gap-3 */
   min-height: 2rem;
   color: var(--ui-color-foreground-muted);
   font-size: 0.75rem;
 }
 
 .plan-tags {
-  display: flex;
-  flex-wrap: wrap;
+  /* display: flex flex-wrap min-width: 0 已迁移至模板 flex flex-wrap min-w-0 */
   gap: 0.375rem;
-  min-width: 0;
 }
 
 .plan-price {

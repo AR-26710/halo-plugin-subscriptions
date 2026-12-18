@@ -13,17 +13,19 @@
     "type-check": "vue-tsc --build"
   },
   "dependencies": {
-    "@halo-dev/api-client": "^2.27.0",
-    "@halo-dev/components": "^2.27.0",
-    "@halo-dev/ui-shared": "^2.27.0",
+    "@halo-dev/api-client": "^2.28.0",
+    "@halo-dev/components": "^2.28.0",
+    "@halo-dev/ui-shared": "^2.28.0",
     "axios": "^1.19.0",
     "canvas-confetti": "^1.9.4",
     "vue": "^3.5.40",
-    "vue-router": "~5.1.0"
+    "vue-router": "^5.6.1"
   },
   "devDependencies": {
-    "@halo-dev/ui-plugin-bundler-kit": "^2.27.0",
+    "@halo-dev/design-tokens": "^2.28.0",
+    "@halo-dev/ui-plugin-bundler-kit": "^2.28.0",
     "@iconify-json/ri": "^1.2.10",
+    "@tailwindcss/vite": "^4.1.14",
     "@tsconfig/node24": "^24.0.4",
     "@types/canvas-confetti": "^1.9.0",
     "@types/jsdom": "^28.0.3",
@@ -43,6 +45,7 @@
     "oxlint": "~1.77.0",
     "prettier": "3.9.6",
     "sass": "^1.102.0",
+    "tailwindcss": "^4.1.14",
     "typescript": "~6.0.0",
     "unplugin-icons": "^23.0.1",
     "vite": "^8.2.0",

@@ -28,9 +28,9 @@ watch(
 </script>
 
 <template>
-  <div ref="scroller" class="stat-heat-scroll">
+  <div ref="scroller" class="stat-heat-scroll pb-1">
     <div
-      class="stat-heat-grid"
+      class="stat-heat-grid grid w-full"
       :style="{ gridTemplateColumns: `auto repeat(${data.weeks}, minmax(0, 1fr))` }"
       role="img"
       aria-label="最近一年每日实付热力图"
@@ -55,32 +55,32 @@ watch(
       <i
         v-for="cell in data.cells"
         :key="cell.date"
-        class="stat-heat-cell"
+        class="stat-heat-cell block w-full"
         :class="[`l${cell.level}`, { 'is-future': cell.future }]"
         :style="{ gridColumn: cell.week + 2, gridRow: cell.weekday + 2 }"
         :title="cellTitle(cell)"
         :aria-label="cellTitle(cell)"
       ></i>
     </div>
-    <div class="stat-heat-legend">
+    <div class="stat-heat-legend flex items-center justify-end mt-2">
       少
       <i v-for="level in 5" :key="level" class="stat-heat-cell" :class="`l${level - 1}`"></i>
       多
-      <span class="stat-heat-legend-note">未来日期以浅色显示</span>
+      <span class="stat-heat-legend-note ml-2">未来日期以浅色显示</span>
     </div>
   </div>
 </template>
 
 <style scoped>
 .stat-heat-scroll {
+  /* padding-bottom 已迁移至模板 pb-1 */
+  --stat-accent: var(--ui-color-primary);
   overflow-x: auto;
-  padding-bottom: 4px;
 }
 .stat-heat-grid {
-  display: grid;
+  /* display: grid width: 100% 已迁移至模板 grid w-full */
   grid-template-rows: auto repeat(7, auto);
   gap: 3px;
-  width: 100%;
   min-width: 720px;
 }
 .stat-heat-month {
@@ -100,8 +100,7 @@ watch(
   white-space: nowrap;
 }
 .stat-heat-cell {
-  display: block;
-  width: 100%;
+  /* display: block width: 100% 已迁移至模板 block w-full */
   aspect-ratio: 1;
   border-radius: 20%;
 }
@@ -109,27 +108,24 @@ watch(
   background: var(--ui-color-surface-muted);
 }
 .stat-heat-cell.l1 {
-  background: color-mix(in oklab, var(--stat-accent, #4ccba0) 25%, var(--ui-color-surface-muted));
+  background: color-mix(in oklab, var(--stat-accent) 25%, var(--ui-color-surface-muted));
 }
 .stat-heat-cell.l2 {
-  background: color-mix(in oklab, var(--stat-accent, #4ccba0) 50%, var(--ui-color-surface-muted));
+  background: color-mix(in oklab, var(--stat-accent) 50%, var(--ui-color-surface-muted));
 }
 .stat-heat-cell.l3 {
-  background: color-mix(in oklab, var(--stat-accent, #4ccba0) 75%, var(--ui-color-surface-muted));
+  background: color-mix(in oklab, var(--stat-accent) 75%, var(--ui-color-surface-muted));
 }
 .stat-heat-cell.l4 {
-  background: var(--stat-accent, var(--ui-color-primary, #4ccba0));
+  background: var(--stat-accent);
 }
 .stat-heat-cell.is-future {
   background: var(--ui-color-surface-muted);
   opacity: 0.4;
 }
 .stat-heat-legend {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
+  /* display: flex align-items: center justify-content: flex-end margin-top 已迁移至模板 flex items-center justify-end mt-2 */
   gap: 4px;
-  margin-top: 8px;
   color: var(--ui-color-foreground-subtle);
   font-size: 11px;
 }
@@ -139,6 +135,6 @@ watch(
   flex: none;
 }
 .stat-heat-legend-note {
-  margin-left: 8px;
+  /* margin-left 已迁移至模板 ml-2 */
 }
 </style>

@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup lang="ts">
 import { transactionApiClient } from '@/api'
 import { getStatistics } from '@/api/console'
 import type { StatisticsPayload } from '@/api/console'
@@ -313,7 +313,7 @@ onMounted(refresh)
   <div class="statistics-page">
     <VAlert
       v-if="referencesError"
-      type="warning"
+      color="warning"
       title="订阅配置加载失败"
       :description="referencesError"
       :closable="false"
@@ -323,7 +323,7 @@ onMounted(refresh)
         <VButton size="sm" @click="loadReferences">重试</VButton>
       </template>
     </VAlert>
-    <VAlert v-else-if="referencesLoading" type="info" title="正在加载订阅配置" :closable="false" />
+    <VAlert v-else-if="referencesLoading" color="info" title="正在加载订阅配置" :closable="false" />
 
     <VCard :body-class="['stat-card-body']">
       <div class="stat-toolbar">
@@ -547,16 +547,13 @@ onMounted(refresh)
 <style scoped>
 .statistics-page {
   --stat-accent: var(--ui-color-primary);
-  --stat-other-color: #cbd5e1;
+  --stat-other-color: var(--ui-color-surface-muted);
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
   width: 100%;
   margin-inline: auto;
   padding: 0.5rem;
-}
-.statistics-page[data-theme='dark'] {
-  --stat-other-color: #475569;
 }
 :deep(.stat-card-body) {
   padding: 0;

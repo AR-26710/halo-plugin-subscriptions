@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup lang="ts">
 import type { Provider } from '@/api/generated'
 import { IconAddCircle, VAlert, VButton, VEmpty, VLoading } from '@halo-dev/components'
 import ProviderListItem from './ProviderListItem.vue'
@@ -18,13 +18,13 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <section class="provider-list" aria-label="供应商列表">
-    <div class="provider-list__header">
+  <section class="provider-list flex flex-col" aria-label="供应商列表">
+    <div class="provider-list__header flex shrink-0 items-center justify-between gap-3">
       <div>
         <h2>供应商</h2>
         <p>共 {{ providers.length }} 个</p>
       </div>
-      <VButton size="sm" type="secondary" @click="emit('create')">
+      <VButton size="sm" color="neutral" variant="solid" @click="emit('create')">
         <template #icon>
           <IconAddCircle />
         </template>
@@ -32,13 +32,13 @@ const emit = defineEmits<{
       </VButton>
     </div>
 
-    <div class="provider-list__body">
+    <div class="provider-list__body flex-1 min-h-0">
       <VLoading v-if="loading" />
 
       <VAlert
         v-else-if="error"
         class="provider-list__alert"
-        type="error"
+        color="danger"
         title="供应商加载失败"
         :description="error"
         :closable="false"
@@ -54,11 +54,11 @@ const emit = defineEmits<{
         message="新增供应商后即可管理订阅。"
       >
         <template #actions>
-          <VButton type="secondary" @click="emit('create')">新增供应商</VButton>
+          <VButton color="neutral" variant="solid" @click="emit('create')">新增供应商</VButton>
         </template>
       </VEmpty>
 
-      <div v-else class="provider-list__items">
+      <div v-else class="provider-list__items flex flex-col gap-2 p-2">
         <ProviderListItem
           v-for="provider in providers"
           :key="provider.metadata.name"
@@ -73,8 +73,7 @@ const emit = defineEmits<{
 
 <style scoped>
 .provider-list {
-  display: flex;
-  flex-direction: column;
+  /* display: flex flex-direction: column 已迁移至模板 flex flex-col */
   height: 100%;
   min-height: 18rem;
   overflow: hidden;
@@ -85,11 +84,7 @@ const emit = defineEmits<{
 }
 
 .provider-list__header {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
+  /* display: flex flex-shrink align-items justify-content gap 已迁移至模板 flex shrink-0 items-center justify-between gap-3 */
   padding: 0.875rem 1rem;
   border-bottom: 1px solid var(--ui-color-border);
 }
@@ -108,8 +103,7 @@ const emit = defineEmits<{
 }
 
 .provider-list__body {
-  flex: 1;
-  min-height: 0;
+  /* flex: 1 min-height: 0 已迁移至模板 flex-1 min-h-0 */
   background-color: var(--ui-color-surface-hover-subtle);
 }
 
@@ -118,11 +112,8 @@ const emit = defineEmits<{
 }
 
 .provider-list__items {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+  /* display: flex flex-direction gap padding 已迁移至模板 flex flex-col gap-2 p-2 */
   height: 100%;
   overflow-y: auto;
-  padding: 0.5rem;
 }
 </style>

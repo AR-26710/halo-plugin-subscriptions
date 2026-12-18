@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup lang="ts">
 import type { Account, Provider, Subscription, SubscriptionSpec } from '@/api/generated'
 import AccountAvatar from '@/components/account/AccountAvatar.vue'
 import IconField from '@/components/shared/IconField.vue'
@@ -120,11 +120,11 @@ defineExpose({ submit })
     :config="{ validationVisibility: 'submit' }"
     @submit="handleSubmit"
   >
-    <div v-if="referencesLoading || referencesError" class="reference-alert">
-      <VAlert v-if="referencesLoading" type="info" title="正在加载订阅配置" :closable="false" />
+    <div v-if="referencesLoading || referencesError" class="reference-alert mb-3">
+      <VAlert v-if="referencesLoading" color="info" title="正在加载订阅配置" :closable="false" />
       <VAlert
         v-else
-        type="error"
+        color="danger"
         title="订阅配置加载失败"
         :description="referencesError"
         :closable="false"
@@ -153,16 +153,16 @@ defineExpose({ submit })
         :validation-messages="{ required: '请选择套餐模板' }"
         :help="planHelp"
       />
-      <div v-if="currentProvider" class="current-provider">
+      <div v-if="currentProvider" class="current-provider flex items-center gap-3 mb-4 p-3">
         <PlatformIcon :image="currentProvider.spec.iconImage" :size="36" />
-        <div class="current-provider__content">
+        <div class="current-provider__content flex flex-col gap-0.5 min-w-0">
           <span class="current-provider__label">服务提供商</span>
           <strong>{{ currentProvider.spec.displayName }}</strong>
         </div>
       </div>
-      <div v-if="currentAccount" class="current-account">
+      <div v-if="currentAccount" class="current-account flex items-center gap-3 mb-4 p-3">
         <AccountAvatar :image="currentAccount.spec.avatarImage" :size="36" />
-        <div class="current-account__content">
+        <div class="current-account__content flex flex-col gap-0.5 min-w-0">
           <span class="current-account__label">所属平台账户</span>
           <strong>{{ currentAccount.spec.name }}</strong>
         </div>
@@ -203,26 +203,19 @@ defineExpose({ submit })
   font-weight: 600;
 }
 
+/* mb-3 已迁移至模板 */
 .reference-alert {
-  margin-bottom: 0.75rem;
 }
 
+/* flex items-center gap-3 mb-4 p-3 已迁移至模板 */
 .current-provider {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
-  padding: 0.75rem;
   border: 1px solid var(--ui-color-border);
   border-radius: var(--ui-radius-md);
   background-color: var(--ui-color-surface-hover-subtle);
 }
 
+/* flex flex-col gap-0.5 min-w-0 已迁移至模板 */
 .current-provider__content {
-  display: flex;
-  flex-direction: column;
-  gap: 0.125rem;
-  min-width: 0;
   color: var(--ui-color-foreground);
   font-size: 0.875rem;
 }
@@ -232,12 +225,8 @@ defineExpose({ submit })
   font-size: 0.75rem;
 }
 
+/* flex items-center gap-3 mb-4 p-3 已迁移至模板 */
 .current-account {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
-  padding: 0.75rem;
   border: 1px solid var(--ui-color-border);
   border-radius: var(--ui-radius-md);
   background-color: var(--ui-color-surface-hover-subtle);
@@ -257,11 +246,8 @@ defineExpose({ submit })
   font-weight: 600;
 }
 
+/* flex flex-col gap-0.5 min-w-0 已迁移至模板 */
 .current-account__content {
-  display: flex;
-  flex-direction: column;
-  gap: 0.125rem;
-  min-width: 0;
   color: var(--ui-color-foreground);
   font-size: 0.875rem;
 }

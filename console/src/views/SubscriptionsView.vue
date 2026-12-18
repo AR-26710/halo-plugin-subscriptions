@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup lang="ts">
 import { listSubscriptions } from '@/api/console'
 import type { Subscription } from '@/api/generated'
 import SubscriptionItem from '@/components/subscription/SubscriptionItem.vue'
@@ -110,24 +110,24 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="subscription-page">
+  <div class="subscription-page flex flex-col gap-3 p-2">
     <VCard :body-class="['list-card-body']">
       <template #header>
-        <div class="list-header">
-          <div class="list-heading">
+        <div class="list-header w-full">
+          <div class="list-heading flex flex-col gap-1 min-w-0 mb-3">
             <span class="list-title">订阅列表</span>
             <span class="result-count">{{ resultText }}</span>
           </div>
-          <div class="toolbar">
-            <div class="search-field">
+          <div class="toolbar flex flex-col items-stretch gap-3">
+            <div class="search-field flex-1 min-w-0">
               <SearchInput v-model="keyword" placeholder="搜索名称、提供商或账户" />
             </div>
-            <VSpace class="filter-actions">
+            <VSpace class="filter-actions flex-wrap">
               <VButton size="sm" @click="sortModalVisible = true">调整排序</VButton>
               <FilterCleanButton v-if="hasActiveFilters" @click="resetFilters" />
               <button
                 type="button"
-                class="refresh-button"
+                class="refresh-button inline-flex items-center justify-center p-1"
                 aria-label="刷新订阅列表"
                 title="刷新"
                 @click="fetchSubscriptions"
@@ -140,10 +140,10 @@ onMounted(() => {
       </template>
 
       <div v-if="referencesLoading || referencesError" class="reference-alert">
-        <VAlert v-if="referencesLoading" type="info" title="正在加载订阅配置" :closable="false" />
+        <VAlert v-if="referencesLoading" color="info" title="正在加载订阅配置" :closable="false" />
         <VAlert
           v-else
-          type="error"
+          color="danger"
           title="订阅配置加载失败"
           :description="referencesError"
           :closable="false"
@@ -173,7 +173,7 @@ onMounted(() => {
       >
         <template #actions>
           <VButton v-if="hasActiveFilters" @click="resetFilters">清除筛选</VButton>
-          <VButton v-else type="secondary" @click="openSources">前往来源配置</VButton>
+          <VButton v-else color="neutral" variant="solid" @click="openSources">前往来源配置</VButton>
         </template>
       </VEmpty>
 
@@ -192,7 +192,7 @@ onMounted(() => {
       </VEntityContainer>
 
       <template #footer>
-        <div class="list-footer">
+        <div class="list-footer flex items-center justify-between gap-3">
           <span>{{ resultText }}</span>
           <VPagination
             :page="page"
@@ -219,10 +219,7 @@ onMounted(() => {
 
 <style scoped>
 .subscription-page {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  padding: 0.5rem;
+  /* display: flex flex-direction: column gap padding 已迁移至模板 flex flex-col gap-3 p-2 */
 }
 
 :deep(.list-card-body) {
@@ -230,17 +227,13 @@ onMounted(() => {
 }
 
 .list-header {
-  width: 100%;
+  /* width: 100% 已迁移至模板 w-full */
   padding: 0.75rem 1rem;
   background-color: var(--ui-color-surface);
 }
 
 .list-heading {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  min-width: 0;
-  margin-bottom: 0.75rem;
+  /* display: flex flex-direction: column gap min-width margin-bottom 已迁移至模板 flex flex-col gap-1 min-w-0 mb-3 */
 }
 
 .list-title {
@@ -256,26 +249,19 @@ onMounted(() => {
 }
 
 .toolbar {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0.75rem;
+  /* display: flex flex-direction: column align-items: stretch gap 已迁移至模板 flex flex-col items-stretch gap-3 */
 }
 
 .search-field {
-  flex: 1;
-  min-width: 0;
+  /* flex: 1 min-width: 0 已迁移至模板 flex-1 min-w-0 */
 }
 
 .filter-actions {
-  flex-wrap: wrap;
+  /* flex-wrap: wrap 已迁移至模板 flex-wrap */
 }
 
 .refresh-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.25rem;
+  /* display: inline-flex align-items: center justify-content: center padding 已迁移至模板 inline-flex items-center justify-center p-1 */
   border: 0;
   border-radius: var(--ui-radius-xs);
   background: transparent;
@@ -302,10 +288,7 @@ onMounted(() => {
 }
 
 .list-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
+  /* display: flex align-items: center justify-content: space-between gap 已迁移至模板 flex items-center justify-between gap-3 */
   min-height: 2.25rem;
   font-size: 0.875rem;
 }

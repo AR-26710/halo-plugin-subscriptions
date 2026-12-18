@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup lang="ts">
 import type { Account } from '@/api/generated'
 import type { Provider } from '@/api/generated'
 import AccountAvatar from './AccountAvatar.vue'
@@ -45,16 +45,15 @@ const hasBasicInfo = computed(
 <template>
   <VCard :body-class="['account-detail-body']">
     <template #header>
-      <div class="account-detail__header">
+      <div class="account-detail__header flex flex-wrap items-center justify-between gap-3 w-full">
         <div>
           <h2>账户详情</h2>
         </div>
-        <div class="account-detail__actions">
+        <div class="account-detail__actions flex flex-wrap gap-2">
           <VButton size="sm" :disabled="deleting" @click="emit('edit', account)">编辑</VButton>
           <VButton
             size="sm"
-            type="danger"
-            ghost
+            color="danger" variant="ghost"
             :loading="deleting"
             :disabled="deleting"
             @click="emit('delete', account)"
@@ -65,9 +64,9 @@ const hasBasicInfo = computed(
       </div>
     </template>
 
-    <div class="account-summary">
+    <div class="account-summary flex items-start gap-4 p-4">
       <AccountAvatar :image="account.spec.avatarImage" :size="56" />
-      <div class="account-summary__content">
+      <div class="account-summary__content flex-1 min-w-0">
         <h3>{{ account.spec.name }}</h3>
         <span class="account-summary__provider" v-if="account.spec.providerId">
           <span class="account-summary__provider-label">所属供应商：</span>
@@ -82,12 +81,12 @@ const hasBasicInfo = computed(
 
   <VCard>
     <h3 class="section-title">基本信息</h3>
-    <dl class="info-grid">
-      <div>
+    <dl class="info-grid grid gap-3 m-0">
+      <div class="flex flex-col">
         <dt>账户标识</dt>
         <dd>{{ account.spec.accountIdentifier || '未设置' }}</dd>
       </div>
-      <div>
+      <div class="flex flex-col">
         <dt>个人主页</dt>
         <dd>
           <a
@@ -101,22 +100,22 @@ const hasBasicInfo = computed(
           <span v-else>未设置</span>
         </dd>
       </div>
-      <div>
+      <div class="flex flex-col">
         <dt>默认付款方式</dt>
         <dd>{{ account.spec.defaultPaymentMethod || '未设置' }}</dd>
       </div>
-      <div>
+      <div class="flex flex-col">
         <dt>默认付款账户</dt>
         <dd>{{ account.spec.defaultPaymentAccount || '未设置' }}</dd>
       </div>
-      <div>
+      <div class="flex flex-col">
         <dt>默认币种</dt>
         <dd>{{ account.spec.defaultCurrency || 'CNY' }}</dd>
       </div>
     </dl>
     <div v-if="tags.length > 0" class="tags-section">
       <dt>标签</dt>
-      <dd class="tags-list">
+      <dd class="tags-list flex flex-wrap m-0">
         <span v-for="tag in tags" :key="tag" class="tag-chip">{{ tag }}</span>
       </dd>
     </div>
@@ -136,12 +135,7 @@ const hasBasicInfo = computed(
 }
 
 .account-detail__header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  width: 100%;
+  /* display: flex flex-wrap align-items justify-content gap width 已迁移至模板 flex flex-wrap items-center justify-between gap-3 w-full */
   padding: 0.75rem 1rem;
 }
 
@@ -153,16 +147,11 @@ const hasBasicInfo = computed(
 }
 
 .account-detail__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  /* display: flex flex-wrap gap 已迁移至模板 flex flex-wrap gap-2 */
 }
 
 .account-summary {
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-  padding: 1rem;
+  /* display: flex align-items gap padding 已迁移至模板 flex items-start gap-4 p-4 */
 }
 
 .account-summary__avatar {
@@ -180,8 +169,7 @@ const hasBasicInfo = computed(
 }
 
 .account-summary__content {
-  flex: 1;
-  min-width: 0;
+  /* flex: 1 min-width 已迁移至模板 flex-1 min-w-0 */
 }
 
 .account-summary__content h3 {
@@ -218,15 +206,12 @@ const hasBasicInfo = computed(
 }
 
 .info-grid {
-  display: grid;
+  /* display: grid gap margin 已迁移至模板 grid gap-3 m-0 */
   grid-template-columns: minmax(0, 1fr);
-  gap: 0.75rem;
-  margin: 0;
 }
 
 .info-grid div {
-  display: flex;
-  flex-direction: column;
+  /* display: flex flex-direction 已迁移至模板 flex flex-col */
   gap: 0.125rem;
 }
 
@@ -264,10 +249,8 @@ const hasBasicInfo = computed(
 }
 
 .tags-list {
-  display: flex;
-  flex-wrap: wrap;
+  /* display: flex flex-wrap margin 已迁移至模板 flex flex-wrap m-0 */
   gap: 0.375rem;
-  margin: 0;
 }
 
 .tag-chip {

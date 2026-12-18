@@ -48,7 +48,7 @@ onBeforeUnmount(() => observer?.disconnect())
 </script>
 
 <template>
-  <div ref="root" class="stat-segmented" role="tablist" :aria-label="props.ariaLabel">
+  <div ref="root" class="stat-segmented inline-flex flex-none p-0.5" role="tablist" :aria-label="props.ariaLabel">
     <span
       v-show="thumb.ready"
       class="stat-segmented-thumb"
@@ -72,10 +72,8 @@ onBeforeUnmount(() => observer?.disconnect())
 
 <style scoped>
 .stat-segmented {
+  /* inline-flex + flex-none + p-0.5 已迁移至模板 */
   position: relative;
-  display: inline-flex;
-  flex: none;
-  padding: 2px;
   border-radius: var(--ui-radius-lg);
   background: var(--ui-color-surface-muted);
 }

@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup lang="ts">
 import type { EntitlementPeriod, Subscription, Transaction } from '@/api/generated'
 import { entitlementPeriodApiClient, subscriptionApiClient, transactionApiClient } from '@/api'
 import { deletePeriodCascade, getSubscriptionSummary } from '@/api/console'
@@ -390,36 +390,36 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="detail-page">
+  <div class="detail-page flex flex-col gap-3 w-full p-2">
     <VPageHeader>
       <template #actions>
         <VButton
           v-if="activeTab === 'periods'"
           size="sm"
-          type="secondary"
+          color="neutral" variant="solid"
           @click="periodModalVisible = true"
         >
           添加权益周期
         </VButton>
-        <VButton size="sm" type="secondary" @click="goSubscriptions">返回订阅列表</VButton>
+        <VButton size="sm" color="neutral" variant="solid" @click="goSubscriptions">返回订阅列表</VButton>
       </template>
     </VPageHeader>
 
-    <div v-if="loading" class="loading-wrap">
+    <div v-if="loading" class="loading-wrap flex justify-center p-12">
       <VLoading />
     </div>
 
-    <VAlert v-else-if="error" type="error" :title="error">
+    <VAlert v-else-if="error" color="danger" :title="error">
       <template #actions>
         <VButton size="sm" @click="fetchData">重试</VButton>
       </template>
     </VAlert>
 
     <template v-else-if="subscription">
-      <div v-if="referencesError || referencesLoading" class="reference-alert">
+      <div v-if="referencesError || referencesLoading" class="reference-alert flex flex-col">
         <VAlert
           v-if="referencesError"
-          type="warning"
+          color="warning"
           title="订阅配置加载失败"
           :description="referencesError"
           :closable="false"
@@ -428,59 +428,59 @@ onMounted(() => {
             <VButton size="sm" @click="loadReferences">重试</VButton>
           </template>
         </VAlert>
-        <VAlert v-else type="info" title="正在加载订阅配置" :closable="false" />
+        <VAlert v-else color="info" title="正在加载订阅配置" :closable="false" />
       </div>
 
-      <div class="detail-layout">
-        <aside class="detail-aside">
+      <div class="detail-layout grid items-start gap-3">
+        <aside class="detail-aside flex flex-col gap-3 min-w-0">
           <VCard :body-class="['overview-card-body']">
-            <div class="overview-identity">
+            <div class="overview-identity flex items-start p-4">
               <PlatformIcon
                 v-if="subscription.spec.iconImage"
                 :image="subscription.spec.iconImage"
                 :size="56"
               />
               <PlatformIcon v-else-if="provider" :image="provider.spec.iconImage" :size="56" />
-              <span v-else class="overview-avatar">
+              <span v-else class="overview-avatar inline-flex shrink-0 items-center justify-center">
                 {{ planName.slice(0, 1).toUpperCase() }}
               </span>
-              <div class="overview-identity__content">
+              <div class="overview-identity__content flex-1 min-w-0">
                 <h2>{{ planName }}</h2>
-                <span class="status-badge" :class="activePeriodCount ? 'is-active' : 'is-idle'">
+                <span class="status-badge inline-flex items-center mt-2" :class="activePeriodCount ? 'is-active' : 'is-idle'">
                   <span class="status-badge__dot"></span>
                   {{ activePeriodCount ? '有生效权益' : '暂无生效权益' }}
                 </span>
               </div>
             </div>
 
-            <div class="overview-actions">
-              <VButton size="sm" type="secondary" @click="subscriptionModalVisible = true">
+            <div class="overview-actions flex flex-wrap gap-2 px-4 pb-4">
+              <VButton size="sm" color="neutral" variant="solid" @click="subscriptionModalVisible = true">
                 编辑订阅
               </VButton>
               <VButton v-if="subscription.spec.accountId" size="sm" @click="goAccount">
                 查看账户
               </VButton>
-              <VButton size="sm" type="danger" ghost @click="handleDeleteSubscription">
+              <VButton size="sm" color="danger" variant="ghost" @click="handleDeleteSubscription">
                 删除
               </VButton>
             </div>
 
             <section class="overview-section">
               <h3>订阅信息</h3>
-              <dl class="info-list">
-                <div>
+              <dl class="info-list grid m-0">
+                <div class="flex flex-col min-w-0">
                   <dt>所属供应商</dt>
                   <dd>{{ providerName }}</dd>
                 </div>
-                <div>
+                <div class="flex flex-col min-w-0">
                   <dt>所属平台账户</dt>
                   <dd>{{ accountName }}</dd>
                 </div>
-                <div>
+                <div class="flex flex-col min-w-0">
                   <dt>关联套餐</dt>
                   <dd>{{ planName }}</dd>
                 </div>
-                <div>
+                <div class="flex flex-col min-w-0">
                   <dt>创建时间</dt>
                   <dd>{{ createdAt }}</dd>
                 </div>
@@ -489,11 +489,11 @@ onMounted(() => {
 
             <section class="overview-section">
               <h3>订阅概览</h3>
-              <div class="stat-grid">
+              <div class="stat-grid grid gap-2">
                 <div
                   v-for="item in statItems"
                   :key="item.label"
-                  class="stat-item"
+                  class="stat-item flex flex-col min-w-0"
                   :class="{ 'is-warning': item.tone === 'warning' }"
                 >
                   <span class="stat-item__label">{{ item.label }}</span>
@@ -507,8 +507,8 @@ onMounted(() => {
           </VCard>
         </aside>
 
-        <div class="detail-main">
-          <div class="detail-tabs">
+        <div class="detail-main flex flex-col gap-3 min-w-0">
+          <div class="detail-tabs flex items-center min-w-0">
             <VTabbar
               :active-id="activeTab"
               :items="detailTabs"
@@ -593,45 +593,31 @@ onMounted(() => {
 
 <style scoped>
 .detail-page {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  width: 100%;
+  /* display: flex flex-direction: column gap width padding 已迁移至模板 flex flex-col gap-3 w-full p-2 */
   margin-inline: auto;
-  padding: 0.5rem;
 }
 
 .loading-wrap {
-  display: flex;
-  justify-content: center;
-  padding: 3rem;
+  /* display: flex justify-content padding 已迁移至模板 flex justify-center p-12 */
 }
 
 .reference-alert {
-  display: flex;
-  flex-direction: column;
+  /* display: flex flex-direction: column 已迁移至模板 flex flex-col */
 }
 
 /* 宽屏左侧信息栏 + 右侧列表主区；窄屏回退单列。 */
 .detail-layout {
-  display: grid;
+  /* display: grid align-items gap 已迁移至模板 grid items-start gap-3 */
   grid-template-columns: minmax(0, 1fr);
-  align-items: start;
-  gap: 0.75rem;
 }
 
 .detail-aside,
 .detail-main {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  min-width: 0;
+  /* display: flex flex-direction: column gap min-width: 0 已迁移至模板 flex flex-col gap-3 min-w-0 */
 }
 
 .detail-tabs {
-  display: flex;
-  align-items: center;
-  min-width: 0;
+  /* display: flex align-items min-width: 0 已迁移至模板 flex items-center min-w-0 */
   padding: 0.375rem 0.5rem;
   border: 1px solid var(--ui-color-border);
   border-radius: var(--ui-radius-lg);
@@ -647,17 +633,12 @@ onMounted(() => {
 }
 
 .overview-identity {
-  display: flex;
-  align-items: flex-start;
+  /* display: flex align-items padding 已迁移至模板 flex items-start p-4 */
   gap: 0.875rem;
-  padding: 1rem;
 }
 
 .overview-avatar {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
+  /* display: inline-flex flex: none align-items justify-content 已迁移至模板 inline-flex shrink-0 items-center justify-center */
   width: 56px;
   height: 56px;
   border-radius: var(--ui-radius-lg);
@@ -669,8 +650,7 @@ onMounted(() => {
 }
 
 .overview-identity__content {
-  flex: 1;
-  min-width: 0;
+  /* flex: 1 min-width: 0 已迁移至模板 flex-1 min-w-0 */
 }
 
 .overview-identity__content h2 {
@@ -682,10 +662,8 @@ onMounted(() => {
 }
 
 .status-badge {
-  display: inline-flex;
-  align-items: center;
+  /* display: inline-flex align-items margin-top 已迁移至模板 inline-flex items-center mt-2 */
   gap: 0.375rem;
-  margin-top: 0.5rem;
   padding: 0.125rem 0.5rem;
   border-radius: var(--ui-radius-3xl);
   background: var(--ui-color-surface-muted);
@@ -712,10 +690,7 @@ onMounted(() => {
 }
 
 .overview-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  padding: 0 1rem 1rem;
+  /* display: flex flex-wrap gap padding 已迁移至模板 flex flex-wrap gap-2 px-4 pb-4 */
 }
 
 .overview-section {
@@ -731,17 +706,14 @@ onMounted(() => {
 }
 
 .info-list {
-  display: grid;
+  /* display: grid margin 已迁移至模板 grid m-0 */
   grid-template-columns: minmax(0, 1fr);
   gap: 0.625rem;
-  margin: 0;
 }
 
 .info-list > div {
-  display: flex;
-  flex-direction: column;
+  /* display: flex flex-direction: column min-width: 0 已迁移至模板 flex flex-col min-w-0 */
   gap: 0.125rem;
-  min-width: 0;
 }
 
 .info-list dt {
@@ -757,16 +729,13 @@ onMounted(() => {
 }
 
 .stat-grid {
-  display: grid;
+  /* display: grid gap 已迁移至模板 grid gap-2 */
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.5rem;
 }
 
 .stat-item {
-  display: flex;
-  flex-direction: column;
+  /* display: flex flex-direction: column min-width: 0 已迁移至模板 flex flex-col min-w-0 */
   gap: 0.125rem;
-  min-width: 0;
   padding: 0.625rem 0.75rem;
   border: 1px solid var(--ui-color-border);
   border-radius: var(--ui-radius-lg);

@@ -53,8 +53,8 @@ function statusClass(status?: string): string {
 </script>
 
 <template>
-  <div class="stat-table-wrap">
-    <div v-if="error" class="stat-table-error">
+  <div class="stat-table-wrap min-w-0">
+    <div v-if="error" class="stat-table-error flex items-center justify-center gap-3">
       <span>扣费明细加载失败</span>
       <VButton size="sm" @click="emit('retry')">重试</VButton>
     </div>
@@ -65,7 +65,7 @@ function statusClass(status?: string): string {
     />
     <template v-else>
       <div class="stat-table-scroll">
-        <table class="stat-table">
+        <table class="stat-table w-full">
           <thead>
             <tr>
               <th>时间</th>
@@ -95,7 +95,7 @@ function statusClass(status?: string): string {
                 {{ formatAmount(row.amount, row.currency) }}
               </td>
               <td>
-                <span class="stat-status" :class="statusClass(row.status)">
+                <span class="stat-status inline-flex items-center" :class="statusClass(row.status)">
                   {{ transactionStatusLabel(row.status) }}
                 </span>
               </td>
@@ -103,7 +103,7 @@ function statusClass(status?: string): string {
           </tbody>
         </table>
       </div>
-      <div v-if="!loading" class="stat-table-footer">
+      <div v-if="!loading" class="stat-table-footer flex items-center justify-between gap-3">
         <span>共 {{ total }} 条</span>
         <VPagination
           v-if="total > 0"
@@ -123,13 +123,13 @@ function statusClass(status?: string): string {
 
 <style scoped>
 .stat-table-wrap {
-  min-width: 0;
+  /* min-width: 0 已迁移至模板 min-w-0 */
 }
 .stat-table-scroll {
   overflow-x: auto;
 }
 .stat-table {
-  width: 100%;
+  /* width: 100% 已迁移至模板 w-full */
   border-collapse: collapse;
   font-size: 12px;
   font-variant-numeric: tabular-nums;
@@ -177,8 +177,7 @@ function statusClass(status?: string): string {
   color: var(--ui-color-success-strong);
 }
 .stat-status {
-  display: inline-flex;
-  align-items: center;
+  /* display: inline-flex align-items: center 已迁移至模板 inline-flex items-center */
   padding: 2px 8px;
   border-radius: var(--ui-radius-3xl);
   font-size: 11px;
@@ -212,19 +211,13 @@ function statusClass(status?: string): string {
   animation: stat-skel-pulse 1.2s ease-in-out infinite;
 }
 .stat-table-error {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
+  /* display: flex align-items: center justify-content: center gap 已迁移至模板 flex items-center justify-center gap-3 */
   padding: 40px 0;
   color: var(--ui-color-foreground-muted);
   font-size: 13px;
 }
 .stat-table-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  /* display: flex align-items: center justify-content: space-between gap 已迁移至模板 flex items-center justify-between gap-3 */
   padding: 14px 20px;
   color: var(--ui-color-foreground-subtle);
   font-size: 11px;

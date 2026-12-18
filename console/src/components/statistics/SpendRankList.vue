@@ -51,13 +51,13 @@ function onHighlight(entry: SpendRankEntry, key: string | null) {
 </script>
 
 <template>
-  <div class="stat-rank" role="list" aria-label="维度排行">
+  <div class="stat-rank flex flex-col min-w-0" role="list" aria-label="维度排行">
     <button
       v-for="entry in props.entries"
       :key="entry.key || '__unknown__'"
       type="button"
       role="listitem"
-      class="stat-rank-item"
+      class="stat-rank-item flex flex-col min-w-0"
       :class="{
         'is-dimmed': props.highlightKey != null && props.highlightKey !== entry.key,
         'is-static': !interactive(entry),
@@ -69,10 +69,10 @@ function onHighlight(entry: SpendRankEntry, key: string | null) {
       @focus="onHighlight(entry, entry.key)"
       @blur="onHighlight(entry, null)"
     >
-      <span class="stat-rank-head">
-        <i class="stat-rank-swatch" :style="{ background: colorOf(entry.key) }"></i>
-        <span class="stat-rank-name" :title="entry.label">{{ entry.label }}</span>
-        <span class="stat-rank-value">{{ valueOf(entry) }}</span>
+      <span class="stat-rank-head flex items-center min-w-0">
+        <i class="stat-rank-swatch shrink-0" :style="{ background: colorOf(entry.key) }"></i>
+        <span class="stat-rank-name min-w-0" :title="entry.label">{{ entry.label }}</span>
+        <span class="stat-rank-value shrink-0 ml-auto">{{ valueOf(entry) }}</span>
       </span>
       <span class="stat-rank-bar" aria-hidden="true">
         <i :style="{ width: barWidth(entry), background: colorOf(entry.key) }"></i>
@@ -88,15 +88,11 @@ function onHighlight(entry: SpendRankEntry, key: string | null) {
 
 <style scoped>
 .stat-rank {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
+  /* display: flex flex-direction: column min-width: 0 已迁移至模板 flex flex-col min-w-0 */
   gap: 2px;
 }
 .stat-rank-item {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
+  /* display: flex flex-direction: column min-width: 0 已迁移至模板 flex flex-col min-w-0 */
   gap: 3px;
   padding: 6px 8px;
   border: 0;
@@ -120,19 +116,17 @@ function onHighlight(entry: SpendRankEntry, key: string | null) {
   cursor: default;
 }
 .stat-rank-head {
-  display: flex;
-  min-width: 0;
-  align-items: center;
+  /* display: flex align-items: center min-width: 0 已迁移至模板 flex items-center min-w-0 */
   gap: 6px;
 }
 .stat-rank-swatch {
-  flex: none;
+  /* flex: none 已迁移至模板 shrink-0 */
   width: 8px;
   height: 8px;
   border-radius: var(--ui-radius-xs);
 }
 .stat-rank-name {
-  min-width: 0;
+  /* min-width: 0 已迁移至模板 min-w-0 */
   overflow: hidden;
   color: var(--ui-color-foreground);
   font-size: 12px;
@@ -141,8 +135,7 @@ function onHighlight(entry: SpendRankEntry, key: string | null) {
   text-overflow: ellipsis;
 }
 .stat-rank-value {
-  flex: none;
-  margin-left: auto;
+  /* flex: none margin-left: auto 已迁移至模板 shrink-0 ml-auto */
   color: var(--ui-color-foreground);
   font-size: 12px;
   font-weight: 600;

@@ -21,22 +21,17 @@ const boxStyle = computed(() => {
 </script>
 
 <template>
-  <span v-if="value" class="platform-icon" :style="boxStyle">
+  <span v-if="value" class="platform-icon inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg bg-primary-soft leading-none" :style="boxStyle">
     <img :src="value" alt="" />
   </span>
 </template>
 
 <style scoped>
+/* inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg bg-primary-soft leading-none 已迁移至模板 */
 .platform-icon {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  border-radius: var(--ui-radius-lg);
-  background-color: var(--ui-color-primary-soft);
-  line-height: 1;
+  /* 容器尺寸由内联 style 控制 */
 }
+
 
 .platform-icon img {
   width: 100%;

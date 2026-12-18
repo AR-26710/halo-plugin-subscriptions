@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup lang="ts">
 import { accountApiClient, subscriptionApiClient } from '@/api'
 import type { Account } from '@/api/generated'
 import AccountDetail from '@/components/account/AccountDetail.vue'
@@ -116,16 +116,16 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="account-detail-page">
+  <div class="account-detail-page flex flex-col gap-3 p-2">
     <VPageHeader>
       <template #actions>
-        <VButton size="sm" type="secondary" @click="goBack">返回来源配置</VButton>
+        <VButton size="sm" color="neutral" variant="solid" @click="goBack">返回来源配置</VButton>
       </template>
     </VPageHeader>
 
     <VLoading v-if="referencesLoading && !initialized" />
 
-    <VAlert v-else-if="referencesError && !account" type="error" title="账户加载失败">
+    <VAlert v-else-if="referencesError && !account" color="danger" title="账户加载失败">
       <template #actions>
         <VButton size="sm" @click="reloadReferences">重试</VButton>
       </template>
@@ -175,10 +175,5 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.account-detail-page {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  padding: 0.5rem;
-}
+/* 布局已迁移至模板 Tailwind utilities: flex flex-col gap-3 p-2 */
 </style>

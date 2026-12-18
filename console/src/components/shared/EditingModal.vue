@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup lang="ts">
 import { VButton, VModal, VSpace } from '@halo-dev/components'
 import { useTemplateRef } from 'vue'
 
@@ -41,14 +41,14 @@ defineExpose({ close })
     </div>
 
     <template #footer>
-      <div class="editing-modal-footer">
+      <div class="editing-modal-footer flex items-center justify-between w-full">
         <VSpace>
-          <VButton type="secondary" :loading="saving" :disabled="saving" @click="emit('submit')">
+          <VButton color="neutral" variant="solid" :loading="saving" :disabled="saving" @click="emit('submit')">
             保存
           </VButton>
           <VButton :disabled="saving" @click="close">取消</VButton>
         </VSpace>
-        <VButton v-if="isEditing" type="danger" ghost :disabled="saving" @click="emit('delete')">
+        <VButton v-if="isEditing" color="danger" variant="ghost" :disabled="saving" @click="emit('delete')">
           删除
         </VButton>
       </div>
@@ -99,10 +99,5 @@ defineExpose({ close })
   }
 }
 
-.editing-modal-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-}
+/* flex items-center justify-between w-full 已迁移至模板 */
 </style>
