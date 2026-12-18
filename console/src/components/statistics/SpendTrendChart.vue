@@ -174,11 +174,11 @@ const ariaLabel = computed(() =>
 </script>
 
 <template>
-  <div ref="wrap" class="stat-chart">
+  <div ref="wrap" class="stat-chart min-w-0">
     <svg
       :width="width"
       :height="SVG_HEIGHT"
-      class="stat-chart-svg"
+      class="stat-chart-svg block"
       role="img"
       :aria-label="ariaLabel"
     >
@@ -245,21 +245,21 @@ const ariaLabel = computed(() =>
       <div class="stat-chart-tooltip-title">
         {{ activeBar.point.key }} · {{ activeBar.point.label }}
       </div>
-      <div v-for="row in tooltipRows" :key="row.key" class="stat-chart-tooltip-row">
-        <i :style="{ background: row.color }"></i>
-        <span class="stat-chart-tooltip-name">{{ row.label }}</span>
-        <span class="stat-chart-tooltip-value">{{ row.value }}</span>
+      <div v-for="row in tooltipRows" :key="row.key" class="stat-chart-tooltip-row flex items-center">
+        <i :style="{ background: row.color }" class="shrink-0"></i>
+        <span class="stat-chart-tooltip-name min-w-0">{{ row.label }}</span>
+        <span class="stat-chart-tooltip-value shrink-0 ml-auto">{{ row.value }}</span>
       </div>
-      <div class="stat-chart-tooltip-total">
+      <div class="stat-chart-tooltip-total flex mt-1 pt-1">
         <span>合计</span>
-        <span class="stat-chart-tooltip-value">{{ formatValue(pointTotal(activeBar.point)) }}</span>
+        <span class="stat-chart-tooltip-value shrink-0 ml-auto">{{ formatValue(pointTotal(activeBar.point)) }}</span>
       </div>
     </div>
     <div
-      class="stat-chart-xaxis"
+      class="stat-chart-xaxis flex justify-between"
       :style="{ marginLeft: `${AXIS_WIDTH}px`, marginRight: `${PLOT_RIGHT}px` }"
     >
-      <span v-for="bar in bars" :key="`x-${bar.point.key}`">{{ bar.point.label }}</span>
+      <span v-for="bar in bars" :key="`x-${bar.point.key}`" class="flex-1 min-w-0">{{ bar.point.label }}</span>
     </div>
   </div>
 </template>
@@ -267,10 +267,10 @@ const ariaLabel = computed(() =>
 <style scoped>
 .stat-chart {
   position: relative;
-  min-width: 0;
+  /* min-width: 0 已迁移至模板 min-w-0 */
 }
 .stat-chart-svg {
-  display: block;
+  /* display: block 已迁移至模板 block */
 }
 .stat-axis-label {
   fill: var(--ui-color-foreground-subtle);
@@ -302,47 +302,41 @@ const ariaLabel = computed(() =>
   font-variant-numeric: tabular-nums;
 }
 .stat-chart-tooltip-row {
-  display: flex;
-  align-items: center;
+  /* display: flex align-items: center 已迁移至模板 flex items-center */
   gap: 6px;
   color: var(--ui-color-foreground-secondary);
   font-size: 11px;
   line-height: 1.7;
 }
 .stat-chart-tooltip-row i {
-  flex: none;
+  /* flex: none 已迁移至模板 shrink-0 */
   width: 7px;
   height: 7px;
   border-radius: var(--ui-radius-xs);
 }
 .stat-chart-tooltip-name {
-  min-width: 0;
+  /* min-width: 0 已迁移至模板 min-w-0 */
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 .stat-chart-tooltip-value {
-  flex: none;
-  margin-left: auto;
+  /* flex: none margin-left: auto 已迁移至模板 shrink-0 ml-auto */
   color: var(--ui-color-foreground);
   font-variant-numeric: tabular-nums;
 }
 .stat-chart-tooltip-total {
-  display: flex;
-  margin-top: 4px;
-  padding-top: 4px;
+  /* display: flex margin-top padding-top 已迁移至模板 flex mt-1 pt-1 */
   border-top: 1px solid var(--ui-color-border);
   color: var(--ui-color-foreground-secondary);
   font-size: 11px;
   font-weight: 600;
 }
 .stat-chart-xaxis {
-  display: flex;
-  justify-content: space-between;
+  /* display: flex justify-content: space-between 已迁移至模板 flex justify-between */
 }
 .stat-chart-xaxis span {
-  flex: 1;
-  min-width: 0;
+  /* flex: 1 min-width: 0 已迁移至模板 flex-1 min-w-0 */
   color: var(--ui-color-foreground-subtle);
   font-size: 11px;
   font-variant-numeric: tabular-nums;

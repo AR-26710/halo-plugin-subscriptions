@@ -5,7 +5,7 @@ defineProps<{
 </script>
 
 <template>
-  <div class="stat-card">
+  <div class="stat-card min-w-0">
     <span class="stat-label">{{ label }}</span>
     <span class="stat-value"><slot /></span>
   </div>
@@ -13,8 +13,8 @@ defineProps<{
 
 <style scoped>
 .stat-card {
-  min-width: 0;
-  padding: 0.75rem 0.9375rem;
+  /* min-w-0 已迁移至模板 */
+  padding: 0.75rem 0.9375rem; /* 非 Tailwind scale 值，保留手写 */
   background-color: var(--ui-color-surface);
 }
 
@@ -30,7 +30,7 @@ defineProps<{
 .stat-value {
   display: block;
   overflow: hidden;
-  margin-top: 0.125rem;
+  margin-top: 2px; /* 保持 Tailwind mt-0.5 等价视觉 */
   color: var(--ui-color-foreground);
   font-size: 1.375rem;
   font-variant-numeric: tabular-nums;

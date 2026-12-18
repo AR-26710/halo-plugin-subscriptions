@@ -49,7 +49,7 @@ const activeRouteName = computed({
     </template>
   </VPageHeader>
 
-  <div class="manager-tabs">
+  <div class="manager-tabs flex overflow-x-auto px-2 pt-2">
     <SegmentedTabs v-model="activeRouteName" :tabs="tabs" aria-label="订阅管理页面导航" />
   </div>
 
@@ -57,9 +57,5 @@ const activeRouteName = computed({
 </template>
 
 <style scoped>
-.manager-tabs {
-  display: flex;
-  overflow-x: auto;
-  padding: 0.5rem 0.5rem 0;
-}
+/* 布局已迁移至模板 Tailwind utilities: flex overflow-x-auto px-2 pt-2 */
 </style>

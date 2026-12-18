@@ -100,10 +100,10 @@ onMounted(() => {
 </script>
 
 <template>
-  <VAlert v-if="referencesLoading" type="info" title="正在加载套餐配置" :closable="false" />
+  <VAlert v-if="referencesLoading" color="info" title="正在加载套餐配置" :closable="false" />
   <VAlert
     v-else-if="referencesError"
-    type="error"
+    color="danger"
     title="套餐配置加载失败"
     :description="referencesError"
     :closable="false"
@@ -200,14 +200,14 @@ onMounted(() => {
   </div>
 
   <section class="price-section">
-    <div class="price-section__header">
+    <div class="price-section__header flex flex-wrap items-start justify-between gap-3">
       <div>
         <span class="price-section__title">计费周期与价格</span>
         <p class="price-section__hint">
           同一套餐可配置多个计费周期，添加权益周期时按周期选用，无需为每个周期单独创建模板。
         </p>
       </div>
-      <VButton size="sm" type="secondary" @click="addPrice">添加计费周期</VButton>
+      <VButton size="sm" color="neutral" variant="solid" @click="addPrice">添加计费周期</VButton>
     </div>
 
     <p v-if="data.prices.length === 0" class="price-section__empty">
@@ -215,7 +215,7 @@ onMounted(() => {
     </p>
 
     <div v-for="(price, index) in data.prices" :key="index" class="price-row">
-      <div class="price-row__fields">
+      <div class="price-row__fields grid items-start gap-3">
         <FormKit
           v-model="price.billingCycle"
           type="select"
@@ -233,7 +233,7 @@ onMounted(() => {
           step="0.01"
         />
       </div>
-      <div v-if="price.billingCycle === 'custom'" class="price-row__fields">
+      <div v-if="price.billingCycle === 'custom'" class="price-row__fields grid items-start gap-3">
         <FormKit
           v-model="price.customInterval"
           type="number"
@@ -250,7 +250,7 @@ onMounted(() => {
           :options="CUSTOM_INTERVAL_UNIT_OPTIONS"
         />
       </div>
-      <VButton size="sm" type="secondary" class="price-row__remove" @click="removePrice(index)">
+      <VButton size="sm" color="neutral" variant="solid" class="price-row__remove" @click="removePrice(index)">
         移除
       </VButton>
     </div>
@@ -286,7 +286,7 @@ onMounted(() => {
     help="开通该套餐时会自动生成这些会员的权益周期，例如大会员随附超级会员与豪华黄钻"
   />
 
-  <div class="plan-switches">
+  <div class="plan-switches flex flex-wrap items-center py-4">
     <FormKit
       v-model="data.isMembershipTier"
       type="checkbox"
@@ -299,11 +299,8 @@ onMounted(() => {
 
 <style scoped>
 .plan-switches {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  /* display: flex flex-wrap align-items padding-block 已迁移至模板 flex flex-wrap items-center py-4 */
   gap: 0.5rem 1.5rem;
-  padding-block: 1rem;
 }
 
 /*
@@ -320,11 +317,7 @@ onMounted(() => {
 }
 
 .price-section__header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.75rem;
+  /* display: flex flex-wrap align-items justify-content gap 已迁移至模板 flex flex-wrap items-start justify-between gap-3 */
 }
 
 .price-section__title {
@@ -354,10 +347,8 @@ onMounted(() => {
 }
 
 .price-row__fields {
-  display: grid;
+  /* display: grid align-items gap 已迁移至模板 grid items-start gap-3 */
   grid-template-columns: minmax(0, 1fr);
-  align-items: start;
-  gap: 0.75rem;
 }
 
 .price-row__remove {

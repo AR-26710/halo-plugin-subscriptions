@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup lang="ts">
 import type { Account, Provider } from '@/api/generated'
 import ProviderAccountList from '@/components/account/ProviderAccountList.vue'
 import PlatformIcon from '@/components/shared/PlatformIcon.vue'
@@ -35,16 +35,15 @@ const activeTab = ref('accounts')
 <template>
   <VCard :body-class="['provider-detail-body']">
     <template #header>
-      <div class="provider-detail__header">
+      <div class="provider-detail__header flex flex-wrap items-center justify-between gap-3 w-full">
         <div>
           <h2>供应商详情</h2>
         </div>
-        <div class="provider-detail__actions">
+        <div class="provider-detail__actions flex flex-wrap gap-2">
           <VButton size="sm" :disabled="deleting" @click="emit('edit', provider)">编辑</VButton>
           <VButton
             size="sm"
-            type="danger"
-            ghost
+            color="danger" variant="ghost"
             :loading="deleting"
             :disabled="deleting"
             @click="emit('delete', provider)"
@@ -55,11 +54,11 @@ const activeTab = ref('accounts')
       </div>
     </template>
 
-    <div class="provider-summary">
+    <div class="provider-summary flex items-start gap-4 p-4">
       <PlatformIcon :image="provider.spec.iconImage" :size="56" />
-      <div class="provider-summary__content">
+      <div class="provider-summary__content flex-1 min-w-0">
         <h3>{{ provider.spec.displayName }}</h3>
-        <dl class="provider-summary__fields">
+        <dl class="provider-summary__fields grid gap-3 m-0">
           <div>
             <dt>官方网站</dt>
             <dd>
@@ -85,7 +84,7 @@ const activeTab = ref('accounts')
     </div>
   </VCard>
 
-  <div class="provider-detail__tabs">
+  <div class="provider-detail__tabs flex min-w-0">
     <SegmentedTabs v-model="activeTab" :tabs="tabs" aria-label="供应商内容切换" />
   </div>
 
@@ -108,12 +107,7 @@ const activeTab = ref('accounts')
 }
 
 .provider-detail__header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  width: 100%;
+  /* display: flex flex-wrap align-items justify-content gap width 已迁移至模板 flex flex-wrap items-center justify-between gap-3 w-full */
   padding: 0.75rem 1rem;
 }
 
@@ -125,26 +119,19 @@ const activeTab = ref('accounts')
 }
 
 .provider-detail__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  /* display: flex flex-wrap gap 已迁移至模板 flex flex-wrap gap-2 */
 }
 
 .provider-detail__tabs {
-  display: flex;
-  min-width: 0;
+  /* display: flex min-width: 0 已迁移至模板 flex min-w-0 */
 }
 
 .provider-summary {
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-  padding: 1rem;
+  /* display: flex align-items gap padding 已迁移至模板 flex items-start gap-4 p-4 */
 }
 
 .provider-summary__content {
-  flex: 1;
-  min-width: 0;
+  /* flex: 1 min-width: 0 已迁移至模板 flex-1 min-w-0 */
 }
 
 .provider-summary__content h3 {
@@ -156,10 +143,8 @@ const activeTab = ref('accounts')
 }
 
 .provider-summary__fields {
-  display: grid;
+  /* display: grid gap margin 已迁移至模板 grid gap-3 m-0 */
   grid-template-columns: minmax(0, 1fr);
-  gap: 0.75rem;
-  margin: 0;
 }
 
 .provider-summary__fields dt {

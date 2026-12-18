@@ -12,7 +12,7 @@ repositories {
 }
 
 dependencies {
-    implementation platform('run.halo.tools.platform:plugin:2.27.0')
+    implementation platform('run.halo.tools.platform:plugin:2.28.0')
     compileOnly 'run.halo.app:api'
 
     testImplementation 'run.halo.app:api'
@@ -41,7 +41,7 @@ tasks.named('generatePluginComponentsIdx') {
 }
 
 halo {
-    version = '2.27'
+    version = '2.28'
     port = 8092
 }
 

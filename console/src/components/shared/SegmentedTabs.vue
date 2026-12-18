@@ -29,13 +29,13 @@ const activeValue = computed(() => props.modelValue ?? props.tabs[0]?.value ?? '
 </script>
 
 <template>
-  <div class="segmented-tabs" role="tablist" :aria-label="props.ariaLabel">
+  <div class="segmented-tabs inline-flex items-center justify-start w-full p-1" role="tablist" :aria-label="props.ariaLabel">
     <button
       v-for="item in props.tabs"
       :key="item.value"
       type="button"
       role="tab"
-      class="segmented-tab"
+      class="segmented-tab inline-flex items-center justify-center w-full py-2 px-4"
       :class="{ 'is-active': activeValue === item.value }"
       :aria-selected="activeValue === item.value"
       :disabled="props.disabled"
@@ -49,26 +49,18 @@ const activeValue = computed(() => props.modelValue ?? props.tabs[0]?.value ?? '
 
 <style scoped>
 .segmented-tabs {
-  display: inline-flex;
-  align-items: center;
-  justify-content: flex-start;
-  width: 100%;
+  /* display: inline-flex align-items justify-content width padding 已迁移至模板 inline-flex items-center justify-start w-full p-1 */
   min-width: max-content;
   height: 2.5rem;
-  padding: 0.25rem;
   border-radius: var(--ui-radius-lg);
   background-color: var(--ui-color-surface-muted);
 }
 
 .segmented-tab {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  /* display: inline-flex align-items justify-content width padding 已迁移至模板 inline-flex items-center justify-center w-full py-2 px-4 */
   gap: 0.375rem;
-  width: 100%;
   min-width: 2rem;
   height: 2rem;
-  padding: 0.5rem 1rem;
   border: 0;
   border-radius: var(--ui-radius-md);
   background: transparent;

@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup lang="ts">
 import ListCardShell from '@/components/shared/ListCardShell.vue'
 import { transactionStatusLabel, transactionTypeLabel, priceTypeLabel } from '@/domain/transaction'
 import { formatAmount } from '@/utils/amount'
@@ -71,11 +71,11 @@ function statusClass(status?: string): string {
     </template>
 
     <template #default="{ items }">
-      <VEntityContainer class="detail-list">
+      <VEntityContainer class="detail-list pb-1">
         <VEntity v-for="tx in items" :key="tx.metadata.name">
           <template #start>
-            <div class="lead">
-              <span class="type-badge">{{ transactionTypeLabel(tx.spec.transactionType) }}</span>
+            <div class="lead flex items-center gap-3 min-w-0">
+              <span class="type-badge shrink-0 px-2 py-0.5 rounded-3xl">{{ transactionTypeLabel(tx.spec.transactionType) }}</span>
               <VEntityField
                 :title="tx.spec.name"
                 :description="tx.spec.description || formatDateTime(tx.spec.transactionTime)"
@@ -84,7 +84,7 @@ function statusClass(status?: string): string {
             </div>
           </template>
           <template #end>
-            <div class="row-fields row-fields--transactions">
+            <div class="row-fields flex-1 min-w-0 grid items-start">
               <VEntityField
                 :title="formatAmount(tx.spec.actualAmount, tx.spec.currency)"
                 :description="amountDescription(tx)"
@@ -108,7 +108,7 @@ function statusClass(status?: string): string {
 
           <template #dropdownItems>
             <VDropdownItem @click="emit('edit', tx)">编辑</VDropdownItem>
-            <VDropdownItem type="danger" @click="emit('delete', tx)">删除</VDropdownItem>
+            <VDropdownItem color="danger" @click="emit('delete', tx)">删除</VDropdownItem>
           </template>
         </VEntity>
       </VEntityContainer>
@@ -118,8 +118,8 @@ function statusClass(status?: string): string {
 
 <style scoped>
 /* 同 EntitlementPeriodList：VEntityContainer 铺满卡片宽度，行间 divide-y 分隔。 */
+/* pb-1 已迁移至模板 */
 .detail-list {
-  padding: 0 0 0.25rem;
 }
 
 .detail-list :deep(.entity-start-wrapper) {
@@ -131,17 +131,12 @@ function statusClass(status?: string): string {
 }
 
 /* 主信息区：类型徽章 + 名称/描述。 */
+/* flex items-center gap-3 min-w-0 已迁移至模板 */
 .lead {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  min-width: 0;
 }
 
+/* shrink-0 px-2 py-0.5 rounded-3xl 已迁移至模板 */
 .type-badge {
-  flex-shrink: 0;
-  padding: 0.125rem 0.5rem;
-  border-radius: var(--ui-radius-3xl);
   background-color: var(--ui-color-surface-muted);
   color: var(--ui-color-foreground-secondary);
   font-size: 0.7rem;
@@ -150,12 +145,9 @@ function statusClass(status?: string): string {
 }
 
 /* 右侧字段列：固定列宽的表格化布局，列间对齐，铺满行宽不留白。 */
+/* flex-1 min-w-0 grid items-start 已迁移至模板 */
 .row-fields {
-  flex: 1;
-  min-width: 0;
-  display: grid;
-  gap: 0.25rem 1rem;
-  align-items: start;
+  gap: 0.25rem 1rem; /* 非 Tailwind scale 值 */
 }
 
 .row-fields--transactions {

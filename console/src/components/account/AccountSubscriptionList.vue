@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup lang="ts">
 import { subscriptionApiClient } from '@/api'
 import { getUsedPlanIds, listSubscriptions } from '@/api/console'
 import type { Account, Provider, Subscription } from '@/api/generated'
@@ -163,12 +163,12 @@ watch(
 <template>
   <VCard :body-class="['account-subscriptions-body']">
     <template #header>
-      <div class="subscriptions-header">
+      <div class="subscriptions-header flex flex-wrap items-center justify-between gap-3 w-full">
         <div>
           <h3>订阅项目</h3>
           <p>该账户下共 {{ total }} 条订阅</p>
         </div>
-        <VButton size="sm" type="secondary" @click="openCreate">
+        <VButton size="sm" color="neutral" variant="solid" @click="openCreate">
           <template #icon>
             <IconAddCircle />
           </template>
@@ -187,7 +187,7 @@ watch(
 
     <VEmpty v-else-if="total === 0" title="暂无订阅" message="为该平台账户新增第一条订阅项目。">
       <template #actions>
-        <VButton type="secondary" @click="openCreate">新增订阅</VButton>
+        <VButton color="neutral" variant="solid" @click="openCreate">新增订阅</VButton>
       </template>
     </VEmpty>
 
@@ -205,7 +205,7 @@ watch(
     </VEntityContainer>
 
     <template #footer>
-      <div class="list-footer">
+      <div class="list-footer flex items-center justify-between gap-3">
         <span>共 {{ total }} 条订阅</span>
         <VPagination
           :page="page"
@@ -243,12 +243,7 @@ watch(
 }
 
 .subscriptions-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  width: 100%;
+  /* display: flex flex-wrap align-items justify-content gap width 已迁移至模板 flex flex-wrap items-center justify-between gap-3 w-full */
   padding: 0.75rem 1rem;
 }
 
@@ -266,10 +261,7 @@ watch(
 }
 
 .list-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
+  /* display: flex align-items justify-content gap 已迁移至模板 flex items-center justify-between gap-3 */
   min-height: 2rem;
   color: var(--ui-color-foreground-muted);
   font-size: 0.75rem;

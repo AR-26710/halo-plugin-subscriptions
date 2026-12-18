@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup lang="ts">
 import { accountApiClient } from '@/api'
 import { fetchReferences } from '@/api/console'
 import type { Account, AccountSpec, Provider } from '@/api/generated'
@@ -158,7 +158,7 @@ onMounted(() => {
     >
       <VAlert
         v-if="loadError"
-        type="error"
+        color="danger"
         :title="loadError"
         :closable="false"
         size="sm"

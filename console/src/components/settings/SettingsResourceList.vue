@@ -62,10 +62,10 @@ function handleTabChange(value: string | number) {
 </script>
 
 <template>
-  <div class="settings-page">
+  <div class="settings-page flex flex-col gap-3 p-2">
     <VCard :body-class="['settings-list-body']">
       <template #header>
-        <div class="settings-header">
+        <div class="settings-header w-full">
           <div class="tabs-wrapper">
             <VTabbar
               :active-id="kind"
@@ -74,23 +74,23 @@ function handleTabChange(value: string | number) {
               @change="handleTabChange"
             />
           </div>
-          <div class="list-heading">
+          <div class="list-heading flex flex-col gap-1 mb-3">
             <span class="list-title">{{ activeConfig.label }}</span>
             <span class="result-count">{{ resultText }}</span>
           </div>
-          <div class="toolbar">
-            <div class="search-field">
+          <div class="toolbar flex items-center gap-3">
+            <div class="search-field flex-1 min-w-0">
               <SearchInput
                 v-model="keyword"
                 :placeholder="`搜索${activeConfig.label}名称或业务 ID`"
               />
             </div>
-            <VButton type="secondary" :disabled="loading || Boolean(error)" @click="emit('create')">
+            <VButton color="neutral" variant="solid" :disabled="loading || Boolean(error)" @click="emit('create')">
               新增{{ activeConfig.label }}
             </VButton>
             <button
               type="button"
-              class="refresh-button"
+              class="refresh-button inline-flex shrink-0 items-center justify-center p-1"
               aria-label="刷新配置列表"
               title="刷新"
               @click="emit('refresh')"
@@ -104,7 +104,7 @@ function handleTabChange(value: string | number) {
       <VLoading v-if="loading" />
 
       <div v-else-if="error" class="settings-alert">
-        <VAlert type="error" title="配置加载失败" :description="error" :closable="false">
+        <VAlert color="danger" title="配置加载失败" :description="error" :closable="false">
           <template #actions>
             <VButton size="sm" @click="emit('refresh')">重试</VButton>
           </template>
@@ -117,7 +117,7 @@ function handleTabChange(value: string | number) {
         :message="total === 0 ? activeConfig.emptyMessage : '请尝试更换关键词，或清空搜索条件。'"
       >
         <template #actions>
-          <VButton v-if="total === 0" type="secondary" @click="emit('create')">
+          <VButton v-if="total === 0" color="neutral" variant="solid" @click="emit('create')">
             新增{{ activeConfig.label }}
           </VButton>
           <VButton v-else @click="keyword = ''">清空搜索</VButton>
@@ -127,8 +127,8 @@ function handleTabChange(value: string | number) {
       <VEntityContainer v-else>
         <VEntity v-for="resource in resources" :key="resource.metadata.name">
           <template #start>
-            <div class="entity-start">
-              <div class="icon-wrapper">
+            <div class="entity-start flex items-center gap-3 min-w-0">
+              <div class="icon-wrapper shrink-0">
                 <PlatformIcon :image="resourceIconImage(resource)" :size="40" />
               </div>
               <VEntityField
@@ -138,7 +138,7 @@ function handleTabChange(value: string | number) {
                 @click="emit('edit', resource)"
               >
                 <template #extra>
-                  <div class="resource-tags">
+                  <div class="resource-tags flex flex-wrap min-w-0">
                     <VTag v-if="resourceHidden(resource)" class="hidden-badge">已隐藏</VTag>
                     <VTag v-if="resourceInactive(resource)" class="inactive-badge">已停用</VTag>
                   </div>
@@ -150,13 +150,13 @@ function handleTabChange(value: string | number) {
           <template #dropdownItems>
             <VDropdownItem @click="emit('edit', resource)">编辑</VDropdownItem>
             <VDropdownDivider />
-            <VDropdownItem type="danger" @click="emit('delete', resource)">删除</VDropdownItem>
+            <VDropdownItem color="danger" @click="emit('delete', resource)">删除</VDropdownItem>
           </template>
         </VEntity>
       </VEntityContainer>
 
       <template #footer>
-        <div class="list-footer">
+        <div class="list-footer flex items-center justify-between gap-3">
           <span>{{ resultText }}</span>
           <VPagination
             :page="page"
@@ -176,10 +176,7 @@ function handleTabChange(value: string | number) {
 
 <style scoped>
 .settings-page {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  padding: 0.5rem;
+  /* display: flex flex-direction gap padding 已迁移至模板 flex flex-col gap-3 p-2 */
 }
 
 :deep(.settings-list-body) {
@@ -187,7 +184,7 @@ function handleTabChange(value: string | number) {
 }
 
 .settings-header {
-  width: 100%;
+  /* width: 100% 已迁移至模板 w-full */
   padding: 0.75rem 1rem;
   background-color: var(--ui-color-surface);
 }
@@ -200,10 +197,7 @@ function handleTabChange(value: string | number) {
 }
 
 .list-heading {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  margin-bottom: 0.75rem;
+  /* display: flex flex-direction gap margin-bottom 已迁移至模板 flex flex-col gap-1 mb-3 */
 }
 
 .list-title {
@@ -219,22 +213,15 @@ function handleTabChange(value: string | number) {
 }
 
 .toolbar {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
+  /* display: flex align-items gap 已迁移至模板 flex items-center gap-3 */
 }
 
 .search-field {
-  flex: 1;
-  min-width: 0;
+  /* flex: 1 min-width: 0 已迁移至模板 flex-1 min-w-0 */
 }
 
 .refresh-button {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  padding: 0.25rem;
+  /* display: inline-flex flex-shrink align-items justify-content padding 已迁移至模板 inline-flex shrink-0 items-center justify-center p-1 */
   border: 0;
   border-radius: var(--ui-radius-xs);
   background: transparent;
@@ -261,10 +248,7 @@ function handleTabChange(value: string | number) {
 }
 
 .list-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
+  /* display: flex align-items justify-content gap 已迁移至模板 flex items-center justify-between gap-3 */
   min-height: 2.25rem;
   font-size: 0.875rem;
 }
@@ -276,21 +260,16 @@ function handleTabChange(value: string | number) {
 }
 
 .entity-start {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  min-width: 0;
+  /* display: flex align-items gap min-width 已迁移至模板 flex items-center gap-3 min-w-0 */
 }
 
 .icon-wrapper {
-  flex-shrink: 0;
+  /* flex-shrink: 0 已迁移至模板 shrink-0 */
 }
 
 .resource-tags {
-  display: flex;
-  flex-wrap: wrap;
+  /* display: flex flex-wrap min-width 已迁移至模板 flex flex-wrap min-w-0 */
   gap: 0.375rem;
-  min-width: 0;
 }
 
 .hidden-badge,

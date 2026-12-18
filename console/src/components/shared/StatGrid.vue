@@ -8,16 +8,15 @@ withDefaults(
 </script>
 
 <template>
-  <div class="stat-grid" :style="{ '--stat-columns': String(columns) }">
+  <div class="stat-grid grid gap-px" :style="{ '--stat-columns': String(columns) }">
     <slot />
   </div>
 </template>
 
 <style scoped>
 .stat-grid {
-  display: grid;
+  /* grid + gap-px 已迁移至模板 */
   grid-template-columns: repeat(var(--stat-columns, 3), minmax(0, 1fr));
-  gap: 1px;
   overflow: hidden;
   border: 1px solid var(--ui-color-border);
   border-radius: var(--ui-radius-lg);

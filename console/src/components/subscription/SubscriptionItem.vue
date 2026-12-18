@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup lang="ts">
 import type { Subscription } from '@/api/generated'
 import PlatformIcon from '@/components/shared/PlatformIcon.vue'
 import { accountLabel, planLabel, providerLabel } from '@/domain/references'
@@ -49,7 +49,7 @@ const detailFields = computed(() => [
 <template>
   <VEntity>
     <template #start>
-      <div class="entity-start">
+      <div class="entity-start flex items-center gap-3 min-w-0">
         <PlatformIcon
           v-if="subscription.spec.iconImage"
           :image="subscription.spec.iconImage"
@@ -65,7 +65,7 @@ const detailFields = computed(() => [
     </template>
 
     <template #end>
-      <div class="entity-end">
+      <div class="entity-end flex flex-wrap items-center justify-end">
         <VEntityField
           v-for="field in detailFields"
           :key="field.key"
@@ -80,25 +80,19 @@ const detailFields = computed(() => [
       <VDropdownItem @click="emit('view-detail', subscription)">详情</VDropdownItem>
       <VDropdownItem @click="emit('edit', subscription)">编辑</VDropdownItem>
       <VDropdownDivider />
-      <VDropdownItem type="danger" @click="emit('delete', subscription)">删除</VDropdownItem>
+      <VDropdownItem color="danger" @click="emit('delete', subscription)">删除</VDropdownItem>
     </template>
   </VEntity>
 </template>
 
 <style scoped>
+/* flex items-center gap-3 min-w-0 已迁移至模板 */
 .entity-start {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  min-width: 0;
 }
 
+/* flex flex-wrap items-center justify-end 已迁移至模板 */
 .entity-end {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.5rem 0.75rem;
+  gap: 0.5rem 0.75rem; /* 非 Tailwind scale 值 */
 }
 
 .detail-field {

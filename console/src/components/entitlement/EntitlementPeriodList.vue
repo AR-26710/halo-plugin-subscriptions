@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup lang="ts">
 import ListCardShell from '@/components/shared/ListCardShell.vue'
 import {
   periodTypeLabel,
@@ -119,19 +119,19 @@ function statusClass(status?: string): string {
       <VEntityContainer class="detail-list">
         <VEntity v-for="ep in items" :key="ep.metadata.name">
           <template #start>
-            <div class="lead">
-              <span class="type-badge">{{ periodTypeLabel(ep.spec.periodType) }}</span>
+            <div class="lead flex items-center gap-3 min-w-0">
+              <span class="type-badge shrink-0">{{ periodTypeLabel(ep.spec.periodType) }}</span>
               <VEntityField
                 :title="ep.spec.name"
                 :description="periodSourceLabel(ep.spec.source)"
                 max-width="20rem"
               />
-              <span v-if="ep.spec.parentPeriodId" class="mini-badge">随附</span>
-              <span v-if="ep.spec.autoRenew" class="mini-badge mini-badge--info">自动续费</span>
+              <span v-if="ep.spec.parentPeriodId" class="mini-badge shrink-0">随附</span>
+              <span v-if="ep.spec.autoRenew" class="mini-badge shrink-0 mini-badge--info">自动续费</span>
             </div>
           </template>
           <template #end>
-            <div class="row-fields row-fields--periods">
+            <div class="row-fields row-fields--periods flex-1 min-w-0 grid items-start">
               <VEntityField :title="planTitle(ep)" :description="planDescription(ep)" />
               <VEntityField
                 :title="formatDateRange(ep.spec.startDate, ep.spec.endDate)"
@@ -149,7 +149,7 @@ function statusClass(status?: string): string {
             <VDropdownItem @click="emit('edit', ep)">编辑</VDropdownItem>
             <VDropdownItem
               v-if="!ep.spec.parentPeriodId"
-              type="danger"
+              color="danger"
               @click="emit('delete', ep)"
             >
               删除
@@ -179,14 +179,11 @@ function statusClass(status?: string): string {
 
 /* 主信息区：类型徽章 + 名称/来源 + 状态小徽章。 */
 .lead {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  min-width: 0;
+  /* display: flex align-items gap min-width 已迁移至模板 flex items-center gap-3 min-w-0 */
 }
 
 .type-badge {
-  flex-shrink: 0;
+  /* flex-shrink: 0 已迁移至模板 shrink-0 */
   padding: 0.125rem 0.5rem;
   border-radius: var(--ui-radius-3xl);
   background-color: var(--ui-color-surface-muted);
@@ -197,7 +194,7 @@ function statusClass(status?: string): string {
 }
 
 .mini-badge {
-  flex-shrink: 0;
+  /* flex-shrink: 0 已迁移至模板 shrink-0 */
   padding: 0.0625rem 0.375rem;
   border-radius: var(--ui-radius-3xl);
   background-color: var(--ui-color-primary-soft);
@@ -213,11 +210,8 @@ function statusClass(status?: string): string {
 
 /* 右侧字段列：固定列宽的表格化布局，列间对齐，铺满行宽不留白。 */
 .row-fields {
-  flex: 1;
-  min-width: 0;
-  display: grid;
+  /* flex: 1 min-width display grid align-items 已迁移至模板 flex-1 min-w-0 grid items-start */
   gap: 0.25rem 1rem;
-  align-items: start;
 }
 
 .row-fields--periods {

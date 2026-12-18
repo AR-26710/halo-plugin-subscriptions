@@ -40,7 +40,7 @@ export const STAT_CATEGORY_COLORS = [
  * "其他" 分类的颜色引用。通过 CSS 变量在浅色/深色之间切换，
  * 宿主样式会提供 --stat-other-color。若组件未声明，则回落到中性色。
  */
-export const STAT_OTHER_COLOR = 'var(--stat-other-color, #cbd5e1)'
+export const STAT_OTHER_COLOR = 'var(--stat-other-color)'
 
 export function statCategoryColor(key: string, categories: readonly string[]): string {
   if (key === '__other__') return STAT_OTHER_COLOR

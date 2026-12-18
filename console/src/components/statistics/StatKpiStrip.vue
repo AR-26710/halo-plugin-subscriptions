@@ -5,11 +5,11 @@ defineProps<{ items: readonly KpiItem[] }>()
 </script>
 
 <template>
-  <dl class="kpi-strip" aria-label="订阅概览">
+  <dl class="kpi-strip grid m-0" aria-label="订阅概览">
     <div
       v-for="item in items"
       :key="item.label"
-      class="kpi"
+      class="kpi min-w-0"
       :class="{ 'kpi--warning': item.tone === 'warning' }"
     >
       <dt class="kpi-label">{{ item.label }}</dt>
@@ -24,12 +24,11 @@ defineProps<{ items: readonly KpiItem[] }>()
 
 <style scoped>
 .kpi-strip {
-  display: grid;
+  /* display: grid margin: 0 已迁移至模板 grid m-0 */
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin: 0;
 }
 .kpi {
-  min-width: 0;
+  /* min-width: 0 已迁移至模板 min-w-0 */
   padding: 11px 15px 10px;
 }
 .kpi + .kpi {

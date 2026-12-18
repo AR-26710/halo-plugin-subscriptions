@@ -530,7 +530,7 @@ async function handleSubmit() {
         :class="{ 'locked-plan--empty': !selectedPlan }"
         data-test="locked-plan"
       >
-        <div class="locked-plan__content">
+        <div class="locked-plan__content flex flex-col">
           <span class="locked-plan__label">套餐模板</span>
           <strong class="locked-plan__name">
             {{ selectedPlan ? lockedPlanName : '未设置' }}
@@ -608,7 +608,7 @@ async function handleSubmit() {
         />
       </div>
 
-      <div v-if="endDateManual && calculatedEndDate" class="end-date-reset">
+      <div v-if="endDateManual && calculatedEndDate" class="end-date-reset flex justify-end">
         <button type="button" @click="resetEndDateToCalculated">恢复按计费周期自动计算</button>
       </div>
 
@@ -746,8 +746,7 @@ async function handleSubmit() {
 }
 
 .locked-plan__content {
-  display: flex;
-  flex-direction: column;
+  /* display: flex flex-direction 已迁移至模板 flex flex-col */
   gap: 0.125rem;
 }
 
@@ -787,8 +786,7 @@ async function handleSubmit() {
 }
 
 .end-date-reset {
-  display: flex;
-  justify-content: flex-end;
+  /* display: flex justify-content 已迁移至模板 flex justify-end */
   margin-top: -0.5rem;
   margin-bottom: 0.5rem;
 }

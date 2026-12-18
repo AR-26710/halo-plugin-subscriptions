@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup lang="ts">
 import { accountApiClient, subscriptionApiClient } from '@/api'
 import { getSubscriptionCounts } from '@/api/console'
 import type { Account, Provider } from '@/api/generated'
@@ -156,12 +156,12 @@ onBeforeUnmount(() => {
 <template>
   <VCard :body-class="['account-list-body']">
     <template #header>
-      <div class="account-list-header">
+      <div class="account-list-header flex flex-wrap items-center justify-between gap-3 w-full">
         <div>
           <h3>平台账户</h3>
           <p>同一平台账户下可管理多个订阅项目，共 {{ providerAccounts.length }} 个账户</p>
         </div>
-        <VButton size="sm" type="secondary" @click="openCreate">
+        <VButton size="sm" color="neutral" variant="solid" @click="openCreate">
           <template #icon>
             <IconAddCircle />
           </template>
@@ -190,14 +190,14 @@ onBeforeUnmount(() => {
       message="先为该供应商创建平台账户，再在账户下新增订阅项目。"
     >
       <template #actions>
-        <VButton type="secondary" @click="openCreate">新增账户</VButton>
+        <VButton color="neutral" variant="solid" @click="openCreate">新增账户</VButton>
       </template>
     </VEmpty>
 
     <VEntityContainer v-else>
       <VEntity v-for="account in providerAccounts" :key="account.metadata.name">
         <template #start>
-          <div class="account-start">
+          <div class="account-start flex items-center gap-3 min-w-0">
             <AccountAvatar :image="account.spec.avatarImage" :size="36" />
             <VEntityField
               :title="account.spec.name"
@@ -208,7 +208,7 @@ onBeforeUnmount(() => {
         </template>
 
         <template #end>
-          <div class="account-end">
+          <div class="account-end flex flex-wrap justify-end">
             <VEntityField
               :title="String(subscriptionCounts.get(account.metadata.name) ?? 0)"
               description="订阅数"
@@ -226,7 +226,7 @@ onBeforeUnmount(() => {
           <VDropdownItem @click="openAccount(account)">查看账户</VDropdownItem>
           <VDropdownItem @click="openEdit(account)">编辑</VDropdownItem>
           <VDropdownItem
-            type="danger"
+            color="danger"
             :disabled="deletingName === account.metadata.name"
             @click="handleDelete(account)"
           >
@@ -253,12 +253,7 @@ onBeforeUnmount(() => {
 }
 
 .account-list-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  width: 100%;
+  /* display: flex flex-wrap align-items justify-content gap width 已迁移至模板 flex flex-wrap items-center justify-between gap-3 w-full */
   padding: 0.75rem 1rem;
 }
 
@@ -276,16 +271,11 @@ onBeforeUnmount(() => {
 }
 
 .account-start {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  min-width: 0;
+  /* display: flex align-items gap min-width 已迁移至模板 flex items-center gap-3 min-w-0 */
 }
 
 .account-end {
-  display: flex;
-  flex-wrap: wrap;
+  /* display: flex flex-wrap justify-content 已迁移至模板 flex flex-wrap justify-end */
   gap: 0.5rem 1rem;
-  justify-content: flex-end;
 }
 </style>

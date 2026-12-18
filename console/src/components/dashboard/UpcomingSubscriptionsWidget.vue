@@ -89,57 +89,57 @@ const expiryCount = computed(() =>
     </template>
 
     <template #actions>
-      <div v-if="items.length > 0" class="flex items-center gap-3 text-xs text-gray-500">
+      <div v-if="items.length > 0" class="flex items-center gap-3 text-xs text-foreground-secondary">
         <span class="inline-flex items-center gap-1.5">
-          <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
           续费 {{ renewalCount }}
         </span>
         <span class="inline-flex items-center gap-1.5">
-          <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-warning"></span>
           到期 {{ expiryCount }}
         </span>
       </div>
     </template>
 
-    <div v-if="previewMode" class="flex items-center justify-center h-40 text-gray-500 text-sm">
+    <div v-if="previewMode" class="flex items-center justify-center h-40 text-foreground-secondary text-sm">
       预览模式 · 未来 {{ days }} 天内的订阅事项
     </div>
 
     <div v-else class="widget-body">
-      <div v-if="loading && items.length === 0" class="flex items-center justify-center h-40 text-gray-500">
+      <div v-if="loading && items.length === 0" class="flex items-center justify-center h-40 text-foreground-secondary">
         <RiRefreshLine class="animate-spin text-lg" />
       </div>
 
-      <div v-else-if="error" class="p-4 text-center text-red-600 text-sm">
+      <div v-else-if="error" class="p-4 text-center text-danger text-sm">
         {{ error }}
       </div>
 
-      <div v-else-if="items.length === 0" class="flex flex-col items-center justify-center py-10 px-4 text-gray-500 text-sm">
+      <div v-else-if="items.length === 0" class="flex flex-col items-center justify-center py-10 px-4 text-foreground-secondary text-sm">
         <RiTimeLine class="text-3xl mb-3 opacity-40" />
-        <div class="text-sm text-gray-500">未来 {{ days }} 天内没有需要处理的订阅</div>
+        <div class="text-sm text-foreground-secondary">未来 {{ days }} 天内没有需要处理的订阅</div>
       </div>
 
-      <div v-else class="upcoming-list">
+      <div v-else class="upcoming-list flex flex-col py-0.5">
         <button
           v-for="item in items.slice(0, 8)"
           :key="item.key"
           type="button"
-          class="upcoming-item group"
+          class="upcoming-item group flex w-full gap-3 items-stretch"
           :class="{ 'is-clickable': item.subscriptionId && !editMode }"
           :disabled="!item.subscriptionId || editMode"
           @click="goSubscription(item.subscriptionId)"
         >
-          <div class="upcoming-left">
+          <div class="upcoming-left flex items-center pt-1">
             <div
-              class="upcoming-dot"
+              class="upcoming-dot w-2 h-2 rounded-full shrink-0"
               :class="item.kind === 'renewal' ? 'is-renewal' : 'is-expiry'"
             ></div>
           </div>
 
-          <div class="upcoming-main">
-            <div class="upcoming-top">
+          <div class="upcoming-main flex-1 min-w-0 flex flex-col gap-1">
+            <div class="upcoming-top flex items-center gap-2">
               <span
-                class="kind-badge"
+                class="kind-badge inline-flex items-center rounded"
                 :class="item.kind === 'renewal' ? 'is-renewal' : 'is-expiry'"
               >
                 {{ kindLabel(item.kind) }}
@@ -155,14 +155,14 @@ const expiryCount = computed(() =>
               </span>
             </div>
             <div class="period-name">{{ item.periodName }}</div>
-            <div class="upcoming-meta">
-              <span v-if="item.providerName" class="meta-chip">{{ item.providerName }}</span>
-              <span v-if="item.accountName" class="meta-chip">{{ item.accountName }}</span>
+            <div class="upcoming-meta flex items-center flex-wrap">
+              <span v-if="item.providerName" class="meta-chip inline-flex items-center rounded">{{ item.providerName }}</span>
+              <span v-if="item.accountName" class="meta-chip inline-flex items-center rounded">{{ item.accountName }}</span>
               <span>{{ formatDate(item.date) }}</span>
             </div>
           </div>
 
-          <div class="upcoming-right">
+          <div class="upcoming-right flex items-center shrink-0 ml-1">
             <div v-if="item.amount != null" class="amount">
               {{ formatAmount(item.amount, item.currency) }}
             </div>
@@ -175,7 +175,7 @@ const expiryCount = computed(() =>
 
         <div
           v-if="items.length > 8"
-          class="list-footer"
+          class="list-footer px-4 py-2"
         >
           还有 {{ items.length - 8 }} 项未显示
         </div>
@@ -189,18 +189,13 @@ const expiryCount = computed(() =>
   min-height: 8rem;
 }
 
+/* flex flex-col py-0.5 已迁移至模板 */
 .upcoming-list {
-  display: flex;
-  flex-direction: column;
-  padding: 0.25rem 0;
 }
 
 .upcoming-item {
-  display: flex;
-  align-items: stretch;
-  gap: 0.75rem;
-  width: 100%;
-  padding: 0.625rem 0.875rem;
+  /* flex w-full gap-3 items-stretch 已迁移至模板 */
+  padding: 0.625rem 0.875rem; /* 非 Tailwind scale 值 */
   background: transparent;
   border: none;
   cursor: default;
@@ -209,7 +204,7 @@ const expiryCount = computed(() =>
 }
 
 .upcoming-item + .upcoming-item {
-  border-top: 1px solid var(--ui-color-border-subtle, rgba(0, 0, 0, 0.04));
+  border-top: 1px solid var(--ui-color-border-subtle);
 }
 
 .upcoming-item.is-clickable {
@@ -217,130 +212,95 @@ const expiryCount = computed(() =>
 }
 
 .upcoming-item.is-clickable:hover {
-  background: var(--ui-color-surface-hover-subtle, rgba(0, 0, 0, 0.03));
+  background: var(--ui-color-surface-hover-subtle);
 }
 
 .upcoming-item:focus-visible {
-  outline: 2px solid var(--ui-color-primary, #3b82f6);
+  outline: 2px solid var(--ui-color-primary);
   outline-offset: -2px;
 }
 
+/* flex items-center pt-1 已迁移至模板 */
 .upcoming-left {
-  display: flex;
-  align-items: center;
-  padding-top: 0.25rem;
 }
 
+/* w-2 h-2 rounded-full shrink-0 已迁移至模板 */
 .upcoming-dot {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  flex-shrink: 0;
 }
 
 .upcoming-dot.is-renewal {
-  background: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  background: var(--ui-color-primary);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ui-color-primary) 15%, transparent);
 }
 
 .upcoming-dot.is-expiry {
-  background: #f97316;
-  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
+  background: var(--ui-color-warning);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ui-color-warning) 15%, transparent);
 }
 
+/* flex-1 min-w-0 flex flex-col gap-1 已迁移至模板 */
 .upcoming-main {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
 }
 
+/* flex items-center gap-2 已迁移至模板 */
 .upcoming-top {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
 }
 
 .kind-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.0625rem 0.4375rem;
-  border-radius: 0.25rem;
+  /* inline-flex items-center rounded 已迁移至模板 */
+  padding: 0.0625rem 0.4375rem; /* 非 Tailwind scale 值 */
   font-size: 0.6875rem;
   font-weight: 600;
   line-height: 1.25;
 }
 
 .kind-badge.is-renewal {
-  background: rgba(59, 130, 246, 0.1);
-  color: #2563eb;
-}
-
-.dark .kind-badge.is-renewal {
-  background: rgba(59, 130, 246, 0.2);
-  color: #60a5fa;
+  background: var(--ui-color-primary-soft);
+  color: var(--ui-color-primary-strong);
 }
 
 .kind-badge.is-expiry {
-  background: rgba(249, 115, 22, 0.1);
-  color: #ea580c;
-}
-
-.dark .kind-badge.is-expiry {
-  background: rgba(249, 115, 22, 0.2);
-  color: #fb923c;
+  background: var(--ui-color-warning-soft);
+  color: var(--ui-color-warning-strong);
 }
 
 .days-left {
   font-size: 0.75rem;
-  color: var(--ui-color-foreground-secondary, #6b7280);
+  color: var(--ui-color-foreground-secondary);
   font-variant-numeric: tabular-nums;
 }
 
 .days-left.is-urgent {
-  color: #dc2626;
+  color: var(--ui-color-danger-strong);
   font-weight: 600;
 }
 
-.dark .days-left.is-urgent {
-  color: #f87171;
-}
-
 .days-left.is-warn {
-  color: #ea580c;
-}
-
-.dark .days-left.is-warn {
-  color: #fb923c;
+  color: var(--ui-color-warning-strong);
 }
 
 .period-name {
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--ui-color-foreground, inherit);
+  color: var(--ui-color-foreground);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .upcoming-meta {
-  display: flex;
-  align-items: center;
-  gap: 0.375rem;
+  /* flex items-center flex-wrap 已迁移至模板 */
+  gap: 0.375rem; /* 非 Tailwind scale 值 */
   font-size: 0.75rem;
-  color: var(--ui-color-foreground-muted, #9ca3af);
-  flex-wrap: wrap;
+  color: var(--ui-color-foreground-muted);
 }
 
 .meta-chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.0625rem 0.375rem;
-  background: var(--ui-color-surface-hover-subtle, rgba(0, 0, 0, 0.04));
-  border-radius: 0.25rem;
+  /* inline-flex items-center rounded 已迁移至模板 */
+  padding: 0.0625rem 0.375rem; /* 非 Tailwind scale 值 */
+  background: var(--ui-color-surface-hover-subtle);
   font-size: 0.6875rem;
-  color: var(--ui-color-foreground-secondary, #6b7280);
+  color: var(--ui-color-foreground-secondary);
   max-width: 8rem;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -348,23 +308,20 @@ const expiryCount = computed(() =>
 }
 
 .upcoming-right {
-  display: flex;
-  align-items: center;
-  gap: 0.375rem;
-  flex-shrink: 0;
-  margin-left: 0.25rem;
+  /* flex items-center shrink-0 ml-1 已迁移至模板 */
+  gap: 0.375rem; /* 非 Tailwind scale 值 */
 }
 
 .amount {
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--ui-color-foreground, inherit);
+  color: var(--ui-color-foreground);
   font-variant-numeric: tabular-nums;
 }
 
 .arrow-icon {
   font-size: 0.875rem;
-  color: var(--ui-color-foreground-muted, #d1d5db);
+  color: var(--ui-color-foreground-muted);
   opacity: 0;
   transform: translateX(-2px);
   transition: opacity 0.15s ease, transform 0.15s ease;
@@ -373,14 +330,14 @@ const expiryCount = computed(() =>
 .upcoming-item.is-clickable:hover .arrow-icon {
   opacity: 1;
   transform: translateX(0);
-  color: var(--ui-color-foreground-secondary, #6b7280);
+  color: var(--ui-color-foreground-secondary);
 }
 
 .list-footer {
-  padding: 0.5rem 1rem;
+  /* px-4 py-2 已迁移至模板 */
   text-align: center;
   font-size: 0.75rem;
-  color: var(--ui-color-foreground-muted, #9ca3af);
-  border-top: 1px solid var(--ui-color-border-subtle, rgba(0, 0, 0, 0.04));
+  color: var(--ui-color-foreground-muted);
+  border-top: 1px solid var(--ui-color-border-subtle);
 }
 </style>

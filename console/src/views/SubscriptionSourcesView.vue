@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup lang="ts">
 import { accountApiClient, providerApiClient, subscriptionApiClient } from '@/api'
 import type { Provider } from '@/api/generated'
 import ProviderDetail from '@/components/source/ProviderDetail.vue'
@@ -193,9 +193,9 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="sources-page">
+  <div class="sources-page grid gap-3 p-2">
     <ProviderList
-      class="sources-sidebar"
+      class="sources-sidebar min-w-0"
       :providers="providers"
       :selected-name="selectedProviderName"
       :loading="!initialized || (referencesLoading && providers.length === 0)"
@@ -205,7 +205,7 @@ onBeforeUnmount(() => {
       @retry="reloadReferences"
     />
 
-    <main class="sources-content">
+    <main class="sources-content flex flex-col gap-3 min-w-0">
       <VLoading v-if="referencesLoading && providers.length === 0" />
 
       <VEmpty
@@ -224,7 +224,7 @@ onBeforeUnmount(() => {
         message="请先新增供应商，再在供应商下创建平台账户与订阅。"
       >
         <template #actions>
-          <VButton type="secondary" @click="openCreate">新增供应商</VButton>
+          <VButton color="neutral" variant="solid" @click="openCreate">新增供应商</VButton>
         </template>
       </VEmpty>
 
@@ -255,22 +255,17 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+/* grid gap-3 p-2 已迁移至模板 */
 .sources-page {
-  display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 0.75rem;
-  padding: 0.5rem;
 }
 
+/* min-w-0 已迁移至模板 */
 .sources-sidebar {
-  min-width: 0;
 }
 
+/* flex flex-col gap-3 min-w-0 已迁移至模板 */
 .sources-content {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  min-width: 0;
 }
 
 @media (min-width: 64rem) {

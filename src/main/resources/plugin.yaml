@@ -7,7 +7,7 @@ metadata:
   name: plugin-subscriptions
 spec:
   enabled: true
-  requires: ">=2.27.0"
+  requires: ">=2.28.0"
   author:
     name: firefly
     website: https://github.com/AR-26710

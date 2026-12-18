@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup lang="ts">
 import { listSubscriptions, sortSubscriptions } from '@/api/console'
 import type { Subscription } from '@/api/generated'
 import PlatformIcon from '@/components/shared/PlatformIcon.vue'
@@ -100,16 +100,16 @@ onMounted(() => {
       <VButton size="sm" @click="fetchAllSubscriptions">重试</VButton>
     </div>
 
-    <div v-else-if="subscriptions.length === 0" class="sort-feedback">
+    <div v-else-if="subscriptions.length === 0" class="sort-feedback flex flex-col items-center gap-3 py-8">
       <p>暂无可排序的订阅。</p>
     </div>
 
-    <div v-else class="sort-list">
+    <div v-else class="sort-list flex flex-col gap-2 max-h-[60vh] overflow-y-auto">
       <p class="sort-hint">拖拽调整顺序，保存后控制台列表与主题端列表都会按此顺序展示。</p>
       <div
         v-for="(subscription, index) in subscriptions"
         :key="subscription.metadata.name"
-        class="sort-row"
+        class="sort-row flex items-center gap-2 px-3 py-2"
         :class="{ 'is-dragging': draggingIndex === index }"
         draggable="true"
         @dragstart="handleDragStart(index)"
@@ -117,12 +117,12 @@ onMounted(() => {
         @dragend="handleDragEnd"
         @drop.prevent="handleDragEnd"
       >
-        <RiDragMove2Line class="sort-handle" />
+        <RiDragMove2Line class="sort-handle w-4 h-4 shrink-0" />
         <PlatformIcon :image="subscription.spec.iconImage" :size="28" />
         <span class="sort-name">
           {{ planLabel(names.plans, subscription.spec.planId, subscription.metadata.name) }}
         </span>
-        <span v-if="subscription.spec.provider" class="sort-provider">
+        <span v-if="subscription.spec.provider" class="sort-provider ml-auto">
           {{ subscription.spec.provider }}
         </span>
       </div>
@@ -131,7 +131,7 @@ onMounted(() => {
     <template #footer>
       <VSpace>
         <VButton
-          type="secondary"
+          color="neutral" variant="solid"
           :loading="saving"
           :disabled="loading || Boolean(loadError) || subscriptions.length === 0"
           @click="handleSave"
@@ -145,13 +145,7 @@ onMounted(() => {
 </template>
 
 <style scoped>
-.sort-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  max-height: 60vh;
-  overflow-y: auto;
-}
+/* flex flex-col gap-2 max-h-[60vh] overflow-y-auto 已迁移至模板 */
 
 .sort-hint {
   margin: 0 0 0.25rem;
@@ -160,10 +154,7 @@ onMounted(() => {
 }
 
 .sort-row {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 0.75rem;
+  /* flex items-center gap-2 px-3 py-2 已迁移至模板 */
   border: 1px solid var(--ui-color-border);
   border-radius: var(--ui-radius-lg);
   background-color: var(--ui-color-surface);
@@ -176,18 +167,16 @@ onMounted(() => {
 }
 
 .sort-row:hover {
-  border-color: #c7d2fe;
-  box-shadow: 0 1px 3px rgb(15 23 42 / 8%);
+  border-color: var(--ui-color-primary);
+  box-shadow: var(--ui-shadow-sm);
 }
 
 .sort-row.is-dragging {
   opacity: 0.5;
 }
 
+/* w-4 h-4 shrink-0 已迁移至模板 */
 .sort-handle {
-  width: 1rem;
-  height: 1rem;
-  flex-shrink: 0;
   color: var(--ui-color-foreground-subtle);
 }
 
@@ -200,7 +189,7 @@ onMounted(() => {
 }
 
 .sort-provider {
-  margin-left: auto;
+  /* ml-auto 已迁移至模板 */
   overflow: hidden;
   color: var(--ui-color-foreground-subtle);
   font-size: 0.75rem;
@@ -208,12 +197,8 @@ onMounted(() => {
   white-space: nowrap;
 }
 
+/* flex flex-col items-center gap-3 py-8 已迁移至模板 */
 .sort-feedback {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 2rem 0;
   color: var(--ui-color-foreground-muted);
   font-size: 0.875rem;
 }
