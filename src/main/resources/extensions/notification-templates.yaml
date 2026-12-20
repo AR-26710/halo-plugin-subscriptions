@@ -7,12 +7,18 @@ spec:
     reasonType: plugin-subscriptions-period-expiring
     language: default
   template:
-    title: "订阅「[(${periodName})]」将于 [(${endDate})] 到期"
+    title: "[(${providerName != null && providerName != '' ? providerName + ' · ' : ''})]订阅「[(${periodName})]」将于 [(${endDate})] 到期"
     rawBody: |
       你的订阅「[(${periodName})]」将于 [(${endDate})] 到期，还剩 [(${daysLeft})] 天。
+      [(${providerName != null && providerName != '' ? '供应商：' + providerName : ''})]
+      [(${providerWebsite != null && providerWebsite != '' ? '官网：' + providerWebsite : ''})]
       请及时处理续费，以免权益中断。
     htmlBody: |
       <p>你的订阅「<strong>[(${periodName})]</strong>」将于 <strong>[(${endDate})]</strong> 到期，还剩 <strong>[(${daysLeft})]</strong> 天。</p>
+      <p>
+        [(${providerName != null && providerName != '' ? '<strong>供应商：</strong>' + providerName : ''})]
+        [(${providerWebsite != null && providerWebsite != '' ? '<br><strong>官网：</strong><a href="' + providerWebsite + '" target="_blank">' + providerWebsite + '</a>' : ''})]
+      </p>
       <p>请及时处理续费，以免权益中断。</p>
 ---
 apiVersion: notification.halo.run/v1alpha1
@@ -24,13 +30,19 @@ spec:
     reasonType: plugin-subscriptions-period-renewal-due
     language: default
   template:
-    title: "订阅「[(${periodName})]」将于 [(${nextBillingDate})] 续费"
+    title: "[(${providerName != null && providerName != '' ? providerName + ' · ' : ''})]订阅「[(${periodName})]」将于 [(${nextBillingDate})] 续费"
     rawBody: |
       你的订阅「[(${periodName})]」预计将于 [(${nextBillingDate})] 续费，还剩 [(${daysLeft})] 天。
       预计扣费金额：[(${currency})] [(${amount})]。
+      [(${providerName != null && providerName != '' ? '供应商：' + providerName : ''})]
+      [(${providerWebsite != null && providerWebsite != '' ? '官网：' + providerWebsite : ''})]
     htmlBody: |
       <p>你的订阅「<strong>[(${periodName})]</strong>」预计将于 <strong>[(${nextBillingDate})]</strong> 续费，还剩 <strong>[(${daysLeft})]</strong> 天。</p>
       <p>预计扣费金额：<strong>[(${currency})] [(${amount})]</strong></p>
+      <p>
+        [(${providerName != null && providerName != '' ? '<strong>供应商：</strong>' + providerName : ''})]
+        [(${providerWebsite != null && providerWebsite != '' ? '<br><strong>官网：</strong><a href="' + providerWebsite + '" target="_blank">' + providerWebsite + '</a>' : ''})]
+      </p>
 ---
 apiVersion: notification.halo.run/v1alpha1
 kind: NotificationTemplate

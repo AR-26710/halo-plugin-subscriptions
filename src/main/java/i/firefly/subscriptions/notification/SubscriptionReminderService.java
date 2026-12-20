@@ -1,6 +1,7 @@
 package i.firefly.subscriptions.notification;
 
 import i.firefly.subscriptions.model.EntitlementPeriod;
+import i.firefly.subscriptions.model.Provider;
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.time.ZoneId;
@@ -120,7 +121,9 @@ public class SubscriptionReminderService {
         attributes.put("periodName", displayName(period));
         attributes.put("endDate", formatDate(endDate));
         attributes.put("daysLeft", String.valueOf(daysLeft(now, endDate)));
-        return emitAndMark(EXPIRY_REASON_TYPE, period, attributes, EXPIRY_REMINDER_ANNOTATION, marker);
+        return enrichWithProvider(attributes, spec.getProviderId())
+                .flatMap(enriched ->
+                        emitAndMark(EXPIRY_REASON_TYPE, period, enriched, EXPIRY_REMINDER_ANNOTATION, marker));
     }
 
     private Mono<Void> remindRenewal(EntitlementPeriod period, ReminderSetting setting, OffsetDateTime now) {
@@ -142,7 +145,9 @@ public class SubscriptionReminderService {
         attributes.put("daysLeft", String.valueOf(daysLeft(now, nextBillingDate)));
         attributes.put("amount", amountText(spec.getEstimatedNextBillingAmount()));
         attributes.put("currency", defaultString(spec.getEstimatedNextBillingCurrency()));
-        return emitAndMark(RENEWAL_REASON_TYPE, period, attributes, RENEWAL_REMINDER_ANNOTATION, marker);
+        return enrichWithProvider(attributes, spec.getProviderId())
+                .flatMap(enriched ->
+                        emitAndMark(RENEWAL_REASON_TYPE, period, enriched, RENEWAL_REMINDER_ANNOTATION, marker));
     }
 
     private Mono<Void> emitAndMark(
@@ -265,6 +270,47 @@ public class SubscriptionReminderService {
 
     private static String defaultString(String value) {
         return value == null ? "" : value;
+    }
+
+    /**
+     * 根据 providerId 查询供应商信息并填充到通知 attributes 中。
+     *
+     * <p>查询失败或 providerId 为空时，返回原始 attributes，保证通知不会因供应商数据缺失而中断。
+     *
+     * @param attributes 待填充的属性 Map
+     * @param providerId 供应商资源名称
+     * @return 填充了供应商信息的属性 Map（与输入为同一实例）
+     */
+    private Mono<Map<String, Object>> enrichWithProvider(Map<String, Object> attributes, String providerId) {
+        if (!StringUtils.hasText(providerId)) {
+            attributes.put("providerName", "");
+            attributes.put("providerWebsite", "");
+            return Mono.just(attributes);
+        }
+        return client.fetch(Provider.class, providerId)
+                .map(provider -> {
+                    var spec = provider.getSpec();
+                    attributes.put(
+                            "providerName",
+                            spec != null && StringUtils.hasText(spec.getDisplayName())
+                                    ? spec.getDisplayName()
+                                    : defaultString(
+                                            provider.getMetadata() == null
+                                                    ? null
+                                                    : provider.getMetadata().getName()));
+                    attributes.put("providerWebsite", spec != null ? defaultString(spec.getWebsite()) : "");
+                    return attributes;
+                })
+                .defaultIfEmpty(attributes)
+                .onErrorResume(error -> {
+                    log.warn(
+                            "Failed to fetch provider [{}] for notification, continuing without provider info",
+                            providerId,
+                            error);
+                    attributes.put("providerName", "");
+                    attributes.put("providerWebsite", "");
+                    return Mono.just(attributes);
+                });
     }
 
     /**
