@@ -21,4 +21,4 @@ spec:
   configMapName: plugin-subscriptions-config
   license:
     - name: "GPL-3.0"
-      url: "https://github.com/firefly/plugin-subscriptions/blob/main/LICENSE"
+      url: "https://github.com/AR-26710/plugin-subscriptions/blob/main/LICENSE"
