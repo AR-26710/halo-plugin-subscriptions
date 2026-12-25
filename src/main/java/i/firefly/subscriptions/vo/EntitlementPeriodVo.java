@@ -6,6 +6,7 @@ import i.firefly.subscriptions.model.EntitlementPeriodSpec;
 import java.time.OffsetDateTime;
 import java.util.Collection;
 import java.util.Comparator;
+import java.util.Locale;
 import lombok.Builder;
 import lombok.Data;
 import org.springframework.util.StringUtils;
@@ -65,13 +66,25 @@ public class EntitlementPeriodVo {
     private String membershipTier;
 
     /**
-     * 将权益周期转换为公开视图，状态按当前时间实时推导。
+     * 将权益周期转换为公开视图，状态按当前时间实时推导，标签使用源语言。
      *
      * @param period 权益周期
      * @param now 当前时间
      * @return 公开权益视图，{@code period} 为空或缺少 spec 时返回 {@code null}
      */
     public static EntitlementPeriodVo from(EntitlementPeriod period, OffsetDateTime now) {
+        return from(period, now, null);
+    }
+
+    /**
+     * 将权益周期转换为公开视图，状态按当前时间实时推导，标签使用指定语言。
+     *
+     * @param period 权益周期
+     * @param now 当前时间
+     * @param locale 主题当前语言，{@code null} 表示源语言
+     * @return 公开权益视图，{@code period} 为空或缺少 spec 时返回 {@code null}
+     */
+    public static EntitlementPeriodVo from(EntitlementPeriod period, OffsetDateTime now, Locale locale) {
         if (period == null || period.getSpec() == null) {
             return null;
         }
@@ -90,7 +103,8 @@ public class EntitlementPeriodVo {
                 .nextBillingDate(spec.getNextBillingDate())
                 .estimatedNextBillingAmount(spec.getEstimatedNextBillingAmount())
                 .estimatedNextBillingCurrency(currency)
-                .estimatedNextBillingCurrencyLabel(StringUtils.hasText(currency) ? Currencies.label(currency) : null)
+                .estimatedNextBillingCurrencyLabel(
+                        StringUtils.hasText(currency) ? Currencies.label(locale, currency) : null)
                 .membershipTier(spec.getMembershipTier())
                 .build();
     }

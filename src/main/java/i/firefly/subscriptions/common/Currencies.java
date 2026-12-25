@@ -3,6 +3,7 @@ package i.firefly.subscriptions.common;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -17,25 +18,12 @@ public final class Currencies {
     /** 历史记录没有币种字段时使用的默认币种。 */
     public static final String DEFAULT = "CNY";
 
-    private static final Map<String, String> LABELS;
+    private static final List<String> CODES =
+            List.of("CNY", "USD", "EUR", "GBP", "JPY", "HKD", "KRW", "SGD", "AUD", "CAD", "TWD");
 
     private static final Map<String, String> SYMBOLS;
 
     static {
-        var labels = new LinkedHashMap<String, String>();
-        labels.put("CNY", "人民币");
-        labels.put("USD", "美元");
-        labels.put("EUR", "欧元");
-        labels.put("GBP", "英镑");
-        labels.put("JPY", "日元");
-        labels.put("HKD", "港元");
-        labels.put("KRW", "韩元");
-        labels.put("SGD", "新加坡元");
-        labels.put("AUD", "澳元");
-        labels.put("CAD", "加元");
-        labels.put("TWD", "新台币");
-        LABELS = Collections.unmodifiableMap(labels);
-
         var symbols = new LinkedHashMap<String, String>();
         symbols.put("CNY", "¥");
         symbols.put("USD", "$");
@@ -64,17 +52,24 @@ public final class Currencies {
             return DEFAULT;
         }
         var code = currency.trim().toUpperCase();
-        return LABELS.containsKey(code) ? code : DEFAULT;
+        return CODES.contains(code) ? code : DEFAULT;
+    }
+
+    public static String label(String currency) {
+        return label(null, currency);
     }
 
     /**
-     * 获取币种中文标签，未知币种回退到默认币种标签。
+     * 获取指定语言下的币种标签，文案缺失时回退到币种代码。
      *
+     * @param locale 目标语言，{@code null} 表示源语言
      * @param currency 币种代码
-     * @return 中文标签
+     * @return 本地化标签
      */
-    public static String label(String currency) {
-        return LABELS.get(normalize(currency));
+    public static String label(Locale locale, String currency) {
+        var code = normalize(currency);
+        var label = Messages.find(locale, "currency." + code);
+        return label == null ? code : label;
     }
 
     /**
@@ -94,15 +89,8 @@ public final class Currencies {
      * @return 从 0 开始的顺序值
      */
     public static int order(String currency) {
-        var code = normalize(currency);
-        var index = 0;
-        for (var supported : LABELS.keySet()) {
-            if (supported.equals(code)) {
-                return index;
-            }
-            index++;
-        }
-        return Integer.MAX_VALUE;
+        var index = CODES.indexOf(normalize(currency));
+        return index < 0 ? Integer.MAX_VALUE : index;
     }
 
     /**
@@ -111,16 +99,7 @@ public final class Currencies {
      * @return 只读的币种代码列表
      */
     public static List<String> codes() {
-        return List.copyOf(LABELS.keySet());
-    }
-
-    /**
-     * 全部币种标签，键为币种代码。
-     *
-     * @return 只读的币种标签映射
-     */
-    public static Map<String, String> labels() {
-        return LABELS;
+        return CODES;
     }
 
     /**

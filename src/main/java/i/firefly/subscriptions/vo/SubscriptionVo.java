@@ -14,6 +14,7 @@ import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import lombok.Builder;
@@ -123,13 +124,25 @@ public class SubscriptionVo {
     }
 
     /**
-     * 将订阅记录转换为只读视图对象，并解析供应商、账户、套餐和权益周期等公开关联数据。
+     * 将订阅记录转换为只读视图对象，并解析供应商、账户、套餐和权益周期等公开关联数据，标签使用源语言。
      *
      * @param subscription 订阅记录
      * @param references 关联资源快照，可为 {@code null}
      * @return 订阅记录视图对象
      */
     public static SubscriptionVo from(Subscription subscription, SubscriptionReferences references) {
+        return from(subscription, references, null);
+    }
+
+    /**
+     * 将订阅记录转换为只读视图对象，并解析供应商、账户、套餐和权益周期等公开关联数据，标签使用指定语言。
+     *
+     * @param subscription 订阅记录
+     * @param references 关联资源快照，可为 {@code null}
+     * @param locale 主题当前语言，{@code null} 表示源语言
+     * @return 订阅记录视图对象
+     */
+    public static SubscriptionVo from(Subscription subscription, SubscriptionReferences references, Locale locale) {
         var refs = references == null ? SubscriptionReferences.empty() : references;
         var metadata = subscription.getMetadata();
         var spec = subscription.getSpec();
@@ -173,15 +186,15 @@ public class SubscriptionVo {
                                 : resolveNames(planSpec.getBenefitTypes(), refs.benefitTypeNames()))
                 .tags(planSpec == null ? List.of() : resolveNames(planSpec.getTags(), refs.tagNames()))
                 .currency(currency)
-                .currencyLabel(currency == null ? null : Currencies.label(currency))
+                .currencyLabel(currency == null ? null : Currencies.label(locale, currency))
                 .currencySymbol(currency == null ? null : Currencies.symbol(currency))
-                .prices(resolvePrices(planSpec))
-                .currentPrice(resolveCurrentPrice(planSpec, currentPeriod, refs.periodTransactions()))
+                .prices(resolvePrices(planSpec, locale))
+                .currentPrice(resolveCurrentPrice(planSpec, currentPeriod, refs.periodTransactions(), locale))
                 .renewalType(planSpec == null ? null : planSpec.getRenewalType())
                 .paymentType(planSpec == null ? null : planSpec.getPaymentType())
                 .membershipTier(planSpec == null ? null : planSpec.getIsMembershipTier())
                 .tierOrder(planSpec == null ? null : planSpec.getTierOrder())
-                .entitlement(EntitlementPeriodVo.from(currentPeriod, now))
+                .entitlement(EntitlementPeriodVo.from(currentPeriod, now, locale))
                 .build();
     }
 
@@ -194,12 +207,12 @@ public class SubscriptionVo {
         return spec.getPlanId();
     }
 
-    private static List<PlanPriceVo> resolvePrices(PlanSpec planSpec) {
+    private static List<PlanPriceVo> resolvePrices(PlanSpec planSpec, Locale locale) {
         if (planSpec == null || planSpec.getPrices() == null) {
             return List.of();
         }
         return planSpec.getPrices().stream()
-                .map(PlanPriceVo::from)
+                .map(price -> PlanPriceVo.from(price, locale))
                 .filter(Objects::nonNull)
                 .toList();
     }
@@ -240,8 +253,11 @@ public class SubscriptionVo {
      * <p>计费周期取自当前权益周期匹配到的套餐价格；价格优先使用该周期关联交易的实际支付金额， 没有实际支付记录时保留套餐标准价格。
      */
     private static PlanPriceVo resolveCurrentPrice(
-            PlanSpec planSpec, EntitlementPeriod currentPeriod, Map<String, List<Transaction>> periodTransactions) {
-        var priceVo = PlanPriceVo.from(selectCurrentPrice(planSpec, currentPeriod));
+            PlanSpec planSpec,
+            EntitlementPeriod currentPeriod,
+            Map<String, List<Transaction>> periodTransactions,
+            Locale locale) {
+        var priceVo = PlanPriceVo.from(selectCurrentPrice(planSpec, currentPeriod), locale);
         if (priceVo == null) {
             return null;
         }

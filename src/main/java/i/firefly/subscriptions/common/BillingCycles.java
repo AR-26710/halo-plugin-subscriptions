@@ -1,8 +1,7 @@
 package i.firefly.subscriptions.common;
 
 import java.time.OffsetDateTime;
-import java.util.Collections;
-import java.util.LinkedHashMap;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -26,44 +25,67 @@ public final class BillingCycles {
     private static final double WEEKS_PER_YEAR = 52.0;
     private static final double DAYS_PER_YEAR = 365.0;
 
-    private static final Map<String, String> LABELS;
+    private static final String CUSTOM_INTERVAL_KEY = "billingCycle.custom.interval";
 
-    static {
-        var labels = new LinkedHashMap<String, String>();
-        labels.put(WEEKLY, "每周");
-        labels.put(MONTHLY, "每月");
-        labels.put(QUARTERLY, "每季度");
-        labels.put(SEMI_ANNUAL, "每半年");
-        labels.put(YEARLY, "每年");
-        labels.put(DAILY, "每日");
-        labels.put(CUSTOM, "自定义周期");
-        labels.put(ONE_TIME, "一次性付款");
-        labels.put(USAGE_BASED, "按使用量计费");
-        LABELS = Collections.unmodifiableMap(labels);
-    }
+    private static final Map<String, String> MESSAGE_KEYS = Map.ofEntries(
+            Map.entry(WEEKLY, "billingCycle.weekly"),
+            Map.entry(MONTHLY, "billingCycle.monthly"),
+            Map.entry(QUARTERLY, "billingCycle.quarterly"),
+            Map.entry(SEMI_ANNUAL, "billingCycle.semi_annual"),
+            Map.entry(YEARLY, "billingCycle.yearly"),
+            Map.entry(DAILY, "billingCycle.daily"),
+            Map.entry(CUSTOM, "billingCycle.custom"),
+            Map.entry(ONE_TIME, "billingCycle.one_time"),
+            Map.entry(USAGE_BASED, "billingCycle.usage_based"));
 
     private BillingCycles() {}
 
     public static String label(String billingCycle) {
+        return label(null, billingCycle);
+    }
+
+    /**
+     * 获取指定语言下的计费周期标签，未知周期回退到原始代码。
+     *
+     * @param locale 目标语言，{@code null} 表示源语言
+     * @param billingCycle 计费周期
+     * @return 本地化标签
+     */
+    public static String label(Locale locale, String billingCycle) {
         if (billingCycle == null || billingCycle.isBlank()) {
             return "";
         }
         var code = billingCycle.trim().toLowerCase();
-        return LABELS.getOrDefault(code, code);
+        var key = MESSAGE_KEYS.get(code);
+        if (key == null) {
+            return code;
+        }
+        var label = Messages.find(locale, key);
+        return label == null ? code : label;
     }
 
     public static String label(String billingCycle, Integer customInterval, String customIntervalUnit) {
-        if (CUSTOM.equals(billingCycle) && customInterval != null && customInterval > 0) {
-            var unitLabel = CustomIntervalUnits.label(customIntervalUnit);
-            if (!unitLabel.isEmpty()) {
-                return "每 " + customInterval + " " + unitLabel;
-            }
-        }
-        return label(billingCycle);
+        return label(null, billingCycle, customInterval, customIntervalUnit);
     }
 
-    public static Map<String, String> labels() {
-        return LABELS;
+    /**
+     * 获取指定语言下的计费周期标签，自定义周期形如「每 3 周」或「Every 3 weeks」。
+     *
+     * @param locale 目标语言，{@code null} 表示源语言
+     * @param billingCycle 计费周期
+     * @param customInterval 自定义周期数值
+     * @param customIntervalUnit 自定义周期单位
+     * @return 本地化标签
+     */
+    public static String label(Locale locale, String billingCycle, Integer customInterval, String customIntervalUnit) {
+        if (CUSTOM.equals(billingCycle) && customInterval != null && customInterval > 0) {
+            var unitLabel = CustomIntervalUnits.label(locale, customIntervalUnit, customInterval);
+            var pattern = Messages.find(locale, CUSTOM_INTERVAL_KEY);
+            if (!unitLabel.isEmpty() && pattern != null) {
+                return Messages.format(locale, pattern, customInterval, unitLabel);
+            }
+        }
+        return label(locale, billingCycle);
     }
 
     /**

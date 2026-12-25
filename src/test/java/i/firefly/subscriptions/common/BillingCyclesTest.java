@@ -1,9 +1,9 @@
 package i.firefly.subscriptions.common;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.Assertions.within;
 
+import java.util.Locale;
 import org.junit.jupiter.api.Test;
 
 class BillingCyclesTest {
@@ -22,6 +22,27 @@ class BillingCyclesTest {
     }
 
     @Test
+    void labelsFollowRequestedLocale() {
+        assertThat(BillingCycles.label(Locale.SIMPLIFIED_CHINESE, "monthly")).isEqualTo("每月");
+        assertThat(BillingCycles.label(Locale.ENGLISH, "monthly")).isEqualTo("Monthly");
+        assertThat(BillingCycles.label(Locale.ENGLISH, "semi_annual")).isEqualTo("Semi-annual");
+        assertThat(BillingCycles.label(Locale.ENGLISH, "one_time")).isEqualTo("One-time payment");
+        assertThat(BillingCycles.label(Locale.ENGLISH, "custom", 3, "week")).isEqualTo("Every 3 weeks");
+        assertThat(BillingCycles.label(Locale.ENGLISH, "custom", 1, "month")).isEqualTo("Every 1 month");
+        assertThat(BillingCycles.label(Locale.ENGLISH, "custom", 2, "month")).isEqualTo("Every 2 months");
+        assertThat(BillingCycles.label(Locale.ENGLISH, "custom", 45, "day")).isEqualTo("Every 45 days");
+        assertThat(BillingCycles.label(Locale.ENGLISH, "unknown")).isEqualTo("unknown");
+    }
+
+    @Test
+    void customIntervalUnitsFollowRequestedLocale() {
+        assertThat(CustomIntervalUnits.label("week")).isEqualTo("周");
+        assertThat(CustomIntervalUnits.label(Locale.ENGLISH, "week", 1)).isEqualTo("week");
+        assertThat(CustomIntervalUnits.label(Locale.ENGLISH, "week", 3)).isEqualTo("weeks");
+        assertThat(CustomIntervalUnits.label(Locale.ENGLISH, "year", null)).isEqualTo("year");
+    }
+
+    @Test
     void monthlyCostSupportsFixedAndCustomCycles() {
         assertThat(BillingCycles.monthlyCost(30.0, "monthly", null, null)).isEqualTo(30.0);
         assertThat(BillingCycles.monthlyCost(30.0, "yearly", null, null)).isEqualTo(2.5);
@@ -32,12 +53,5 @@ class BillingCyclesTest {
         assertThat(BillingCycles.monthlyCost(30.0, "usage_based", null, null)).isZero();
         assertThat(BillingCycles.monthlyCost(30.0, "custom", null, "month")).isZero();
         assertThat(BillingCycles.monthlyCost(null, "monthly", null, null)).isZero();
-    }
-
-    @Test
-    void labelsAreReadOnly() {
-        assertThat(BillingCycles.labels()).containsEntry("monthly", "每月").containsEntry("yearly", "每年");
-        assertThatThrownBy(() -> BillingCycles.labels().put("x", "y"))
-                .isInstanceOf(UnsupportedOperationException.class);
     }
 }

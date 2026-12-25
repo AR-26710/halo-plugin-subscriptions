@@ -14,6 +14,8 @@ import i.firefly.subscriptions.model.EntitlementPeriod;
 import i.firefly.subscriptions.model.EntitlementPeriodSpec;
 import i.firefly.subscriptions.model.Model;
 import i.firefly.subscriptions.model.Plan;
+import i.firefly.subscriptions.model.PlanPrice;
+import i.firefly.subscriptions.model.PlanSpec;
 import i.firefly.subscriptions.model.Provider;
 import i.firefly.subscriptions.model.Subscription;
 import i.firefly.subscriptions.model.SubscriptionSpec;
@@ -21,8 +23,12 @@ import i.firefly.subscriptions.model.Tag;
 import i.firefly.subscriptions.model.Transaction;
 import i.firefly.subscriptions.vo.SubscriptionVo;
 import java.util.List;
+import java.util.Locale;
 import org.junit.jupiter.api.Test;
+import org.springframework.context.i18n.SimpleLocaleContext;
 import org.springframework.data.domain.Sort;
+import org.springframework.web.filter.reactive.ServerWebExchangeContextFilter;
+import org.springframework.web.server.ServerWebExchange;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import run.halo.app.extension.ListOptions;
@@ -85,7 +91,36 @@ class SubscriptionFinderImplTest {
         assertThat(finder.count().block()).isEqualTo(1);
     }
 
+    @Test
+    void listAllLocalizesReferencePriceLabelsForRequestedLocale() {
+        var subscription = subscription("with-period");
+        subscription.getSpec().setPlanId("plan-standard");
+        var period = entitlement("with-period", "active");
+        period.getSpec().setPlanId("plan-standard");
+        stubResources(List.of(subscription), List.of(period), List.of(plan()));
+
+        var exchange = mock(ServerWebExchange.class);
+        when(exchange.getLocaleContext()).thenReturn(new SimpleLocaleContext(Locale.ENGLISH));
+
+        var result = finder.listAll()
+                .contextWrite(
+                        context -> context.put(ServerWebExchangeContextFilter.EXCHANGE_CONTEXT_ATTRIBUTE, exchange))
+                .collectList()
+                .block();
+
+        assertThat(result).isNotNull();
+        assertThat(result.get(0).getPrices()).hasSize(1);
+        assertThat(result.get(0).getPrices().get(0).getBillingCycleLabel()).isEqualTo("Every 3 weeks");
+        assertThat(result.get(0).getPrices().get(0).getCustomIntervalUnitLabel())
+                .isEqualTo("weeks");
+        assertThat(result.get(0).getCurrencyLabel()).isEqualTo("US Dollar");
+    }
+
     private void stubResources(List<Subscription> subscriptions, List<EntitlementPeriod> periods) {
+        stubResources(subscriptions, periods, List.of());
+    }
+
+    private void stubResources(List<Subscription> subscriptions, List<EntitlementPeriod> periods, List<Plan> plans) {
         when(client.listAll(eq(Subscription.class), any(ListOptions.class), any(Sort.class)))
                 .thenReturn(Flux.fromIterable(subscriptions));
         when(client.listAll(eq(Provider.class), any(ListOptions.class), any(Sort.class)))
@@ -93,7 +128,7 @@ class SubscriptionFinderImplTest {
         when(client.listAll(eq(Account.class), any(ListOptions.class), any(Sort.class)))
                 .thenReturn(Flux.empty());
         when(client.listAll(eq(Plan.class), any(ListOptions.class), any(Sort.class)))
-                .thenReturn(Flux.empty());
+                .thenReturn(Flux.fromIterable(plans));
         when(client.listAll(eq(Category.class), any(ListOptions.class), any(Sort.class)))
                 .thenReturn(Flux.empty());
         when(client.listAll(eq(Model.class), any(ListOptions.class), any(Sort.class)))
@@ -106,6 +141,24 @@ class SubscriptionFinderImplTest {
                 .thenReturn(Flux.fromIterable(periods));
         when(client.listAll(eq(Transaction.class), any(ListOptions.class), any(Sort.class)))
                 .thenReturn(Flux.empty());
+    }
+
+    private static Plan plan() {
+        var plan = new Plan();
+        var metadata = new Metadata();
+        metadata.setName("plan-standard");
+        plan.setMetadata(metadata);
+        var spec = new PlanSpec();
+        spec.setName("Standard");
+        spec.setCurrency("usd");
+        var price = new PlanPrice();
+        price.setBillingCycle("custom");
+        price.setCustomInterval(3);
+        price.setCustomIntervalUnit("week");
+        price.setStandardPrice(9.99);
+        spec.setPrices(List.of(price));
+        plan.setSpec(spec);
+        return plan;
     }
 
     private static Subscription subscription(String name) {

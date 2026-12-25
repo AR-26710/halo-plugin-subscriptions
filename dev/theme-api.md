@@ -374,7 +374,7 @@ Halo 2.26.0 起，主题模板可调用布局契约复用页头、页脚：
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | `currency` | `String` | 币种 ISO 4217 代码（已规范化，未知值回退 `CNY`） |
-| `currencyLabel` | `String` | 币种中文标签，例如「人民币」 |
+| `currencyLabel` | `String` | 币种本地化标签，例如简体中文「人民币」、英文「Chinese Yuan」 |
 | `currencySymbol` | `String` | 币种符号，例如「¥」 |
 | `prices` | `List<PlanPriceVo>` | 套餐参考价格列表，无数据时为空列表 |
 | `currentPrice` | `PlanPriceVo` | 当前计费周期对应的套餐参考价格，无法确定时为 `null` |
@@ -402,11 +402,13 @@ Halo 2.26.0 起，主题模板可调用布局契约复用页头、页脚：
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | `billingCycle` | `String` | 计费周期，例如 `monthly`、`yearly`、`custom`、`one_time` |
-| `billingCycleLabel` | `String` | 计费周期中文标签，自定义周期形如「每 3 周」 |
+| `billingCycleLabel` | `String` | 计费周期本地化标签，随主题当前语言变化，例如「每月」/「Monthly」，自定义周期形如「每 3 周」/「Every 3 weeks」 |
 | `customInterval` | `Integer` | 自定义周期数值，仅 `billingCycle = custom` 时有意义 |
 | `customIntervalUnit` | `String` | 自定义周期单位：`day` / `week` / `month` / `year` |
-| `customIntervalUnitLabel` | `String` | 自定义周期单位中文标签 |
+| `customIntervalUnitLabel` | `String` | 自定义周期单位本地化标签，英文按数值区分单复数（`week` / `weeks`） |
 | `standardPrice` | `Double` | 参考价格（每周期）；`currentPrice` 中优先为实际支付金额，缺失时回退标准价格 |
+
+> 标签字段（`billingCycleLabel`、`customIntervalUnitLabel`、`currencyLabel` 等）按 Halo 解析出的主题当前语言输出，解析顺序与主题模板的 `${#locale}` 一致：`language` 查询参数、`language` Cookie、已登录用户的语言偏好、`Accept-Language` 请求头。目前提供简体中文（源语言，默认回退）与英文；未匹配到语言时保持源语言，不要在前端再次拼接或翻译这些字段。原始代码字段（`billingCycle`、`customIntervalUnit`、`currency`）不随语言变化，需要自定义文案时可基于代码自行映射。
 
 ### 7.8 `EntitlementPeriodVo`（当前权益周期）
 
@@ -424,7 +426,7 @@ Halo 2.26.0 起，主题模板可调用布局契约复用页头、页脚：
 | `nextBillingDate` | `OffsetDateTime` | 下次扣费时间 |
 | `estimatedNextBillingAmount` | `Double` | 预计下次扣费金额 |
 | `estimatedNextBillingCurrency` | `String` | 预计下次扣费币种代码 |
-| `estimatedNextBillingCurrencyLabel` | `String` | 预计下次扣费币种标签 |
+| `estimatedNextBillingCurrencyLabel` | `String` | 预计下次扣费币种本地化标签 |
 | `membershipTier` | `String` | 所属会员档位 |
 
 ### 7.9 `TransactionVo`（实际支付交易）
@@ -441,7 +443,7 @@ Halo 2.26.0 起，主题模板可调用布局契约复用页头、页脚：
 | `discountAmount` | `Double` | 折扣金额 |
 | `discountDescription` | `String` | 折扣或优惠说明 |
 | `currency` | `String` | 交易币种 ISO 4217 代码 |
-| `currencyLabel` | `String` | 币种中文标签 |
+| `currencyLabel` | `String` | 币种本地化标签 |
 | `currencySymbol` | `String` | 币种符号 |
 | `transactionTime` | `OffsetDateTime` | 实际交易时间 |
 | `status` | `String` | 交易状态，仅 `completed`、`refunded`、`partially_refunded` 会出现在列表中 |
