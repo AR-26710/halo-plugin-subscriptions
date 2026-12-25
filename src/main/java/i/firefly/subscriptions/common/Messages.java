@@ -2,8 +2,10 @@ package i.firefly.subscriptions.common;
 
 import java.text.MessageFormat;
 import java.util.Locale;
+import java.util.Map;
 import java.util.MissingResourceException;
 import java.util.ResourceBundle;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * 主题端展示文案的本地化支持。
@@ -15,6 +17,16 @@ import java.util.ResourceBundle;
 public final class Messages {
 
     private static final String BASENAME = "i18n.messages";
+
+    /**
+     * 禁用 JVM 默认语言回退：目标语言没有对应文件时只回退到默认文件（源语言）。
+     *
+     * <p>否则运行环境的默认语言会影响结果，同一份数据在不同服务器上会得到不同语言的标签。
+     */
+    private static final ResourceBundle.Control CONTROL =
+            ResourceBundle.Control.getNoFallbackControl(ResourceBundle.Control.FORMAT_DEFAULT);
+
+    private static final Map<String, ResourceBundle> CACHE = new ConcurrentHashMap<>();
 
     private Messages() {}
 
@@ -62,7 +74,9 @@ public final class Messages {
     }
 
     private static ResourceBundle bundle(Locale locale) {
-        return ResourceBundle.getBundle(
-                BASENAME, locale == null ? Locale.ROOT : locale, Messages.class.getClassLoader());
+        var effective = locale == null ? Locale.ROOT : locale;
+        return CACHE.computeIfAbsent(
+                effective.toLanguageTag(),
+                tag -> ResourceBundle.getBundle(BASENAME, effective, Messages.class.getClassLoader(), CONTROL));
     }
 }
