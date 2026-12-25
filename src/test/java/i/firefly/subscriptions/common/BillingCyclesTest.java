@@ -32,6 +32,8 @@ class BillingCyclesTest {
         assertThat(BillingCycles.label(Locale.ENGLISH, "custom", 2, "month")).isEqualTo("Every 2 months");
         assertThat(BillingCycles.label(Locale.ENGLISH, "custom", 45, "day")).isEqualTo("Every 45 days");
         assertThat(BillingCycles.label(Locale.ENGLISH, "unknown")).isEqualTo("unknown");
+        // 未提供文案的语言回退到源语言，不受运行环境默认语言影响
+        assertThat(BillingCycles.label(Locale.FRENCH, "monthly")).isEqualTo("每月");
     }
 
     @Test

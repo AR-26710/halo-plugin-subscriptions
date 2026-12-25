@@ -33,5 +33,7 @@ class CurrenciesTest {
         assertThat(Currencies.label(Locale.ENGLISH, "CNY")).isEqualTo("Chinese Yuan");
         assertThat(Currencies.label(Locale.ENGLISH, "usd")).isEqualTo("US Dollar");
         assertThat(Currencies.label(Locale.ENGLISH, "XYZ")).isEqualTo("Chinese Yuan");
+        // 未提供文案的语言回退到源语言，不受运行环境默认语言影响
+        assertThat(Currencies.label(Locale.FRENCH, "usd")).isEqualTo("美元");
     }
 }
