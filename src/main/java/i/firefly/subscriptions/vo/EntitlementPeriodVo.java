@@ -1,6 +1,7 @@
 package i.firefly.subscriptions.vo;
 
 import i.firefly.subscriptions.common.Currencies;
+import i.firefly.subscriptions.common.LocalTimes;
 import i.firefly.subscriptions.model.EntitlementPeriod;
 import i.firefly.subscriptions.model.EntitlementPeriodSpec;
 import java.time.OffsetDateTime;
@@ -97,10 +98,10 @@ public class EntitlementPeriodVo {
                 .periodType(spec.getPeriodType())
                 .source(spec.getSource())
                 .included(StringUtils.hasText(spec.getParentPeriodId()))
-                .startDate(spec.getStartDate())
-                .endDate(spec.getEndDate())
+                .startDate(LocalTimes.local(spec.getStartDate()))
+                .endDate(LocalTimes.local(spec.getEndDate()))
                 .autoRenew(spec.getAutoRenew())
-                .nextBillingDate(spec.getNextBillingDate())
+                .nextBillingDate(LocalTimes.local(spec.getNextBillingDate()))
                 .estimatedNextBillingAmount(spec.getEstimatedNextBillingAmount())
                 .estimatedNextBillingCurrency(currency)
                 .estimatedNextBillingCurrencyLabel(

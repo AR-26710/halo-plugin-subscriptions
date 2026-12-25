@@ -190,7 +190,8 @@ class SubscriptionVoTest {
         assertThat(vo.getEntitlement().getId()).isEqualTo("sub-netflix-period");
         assertThat(vo.getEntitlement().getStatus()).isEqualTo("active");
         assertThat(vo.getEntitlement().getIncluded()).isFalse();
-        assertThat(vo.getEntitlement().getNextBillingDate()).isEqualTo(OffsetDateTime.parse("2026-06-01T00:00:00Z"));
+        assertThat(vo.getEntitlement().getNextBillingDate().toInstant())
+                .isEqualTo(Instant.parse("2026-06-01T00:00:00Z"));
         assertThat(vo.getEntitlement().getEstimatedNextBillingAmount()).isEqualTo(9.99);
         assertThat(vo.getEntitlement().getEstimatedNextBillingCurrencyLabel()).isEqualTo("美元");
 
