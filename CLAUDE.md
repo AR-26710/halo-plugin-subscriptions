@@ -76,4 +76,4 @@ The frontend lives in `console/` and is bundled with Vite using `@halo-dev/ui-pl
 
 - Grouped OpenAPI output: `api-docs/openapi/v3_0/subscriptionApi.json`.
 - Covers `/apis/subscription.plugin.firefly.i/v1alpha1/**` and `/apis/console.api.subscription.plugin.firefly.i/v1alpha1/**`.
-- Developer docs live in `dev/`: `development.md`, `rest-api.md`, `theme-api.md`.
+- Developer docs live in `dev/`: `development.md`, `rest-api.md`, `theme-api.md`, `mcp-tools.md`.
