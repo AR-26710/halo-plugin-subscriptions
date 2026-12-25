@@ -2,6 +2,7 @@ package i.firefly.subscriptions.common;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.Locale;
 import org.junit.jupiter.api.Test;
 
 class CurrenciesTest {
@@ -24,5 +25,13 @@ class CurrenciesTest {
         assertThat(Currencies.order("CNY")).isZero();
         assertThat(Currencies.order("USD")).isGreaterThan(Currencies.order("CNY"));
         assertThat(Currencies.codes()).startsWith("CNY", "USD").contains("TWD");
+    }
+
+    @Test
+    void labelsFollowRequestedLocale() {
+        assertThat(Currencies.label(Locale.SIMPLIFIED_CHINESE, "usd")).isEqualTo("美元");
+        assertThat(Currencies.label(Locale.ENGLISH, "CNY")).isEqualTo("Chinese Yuan");
+        assertThat(Currencies.label(Locale.ENGLISH, "usd")).isEqualTo("US Dollar");
+        assertThat(Currencies.label(Locale.ENGLISH, "XYZ")).isEqualTo("Chinese Yuan");
     }
 }

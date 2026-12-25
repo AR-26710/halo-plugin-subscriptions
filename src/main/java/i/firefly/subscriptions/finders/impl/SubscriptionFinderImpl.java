@@ -22,12 +22,15 @@ import i.firefly.subscriptions.vo.TransactionVo;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import org.springframework.data.domain.Sort;
+import org.springframework.web.filter.reactive.ServerWebExchangeContextFilter;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
+import reactor.util.context.ContextView;
 import run.halo.app.extension.AbstractExtension;
 import run.halo.app.extension.ListOptions;
 import run.halo.app.extension.ListResult;
@@ -63,12 +66,15 @@ public class SubscriptionFinderImpl implements SubscriptionFinder {
 
     @Override
     public Flux<SubscriptionVo> listAll() {
-        return loadReferences()
-                .flatMapMany(references -> reactiveExtensionClient
-                        .listAll(Subscription.class, ACTIVE_RESOURCES, Sort.unsorted())
-                        .sort(Subscription.displayOrder())
-                        .map(subscription -> SubscriptionVo.from(subscription, references))
-                        .filter(SubscriptionFinderImpl::hasEntitlementPeriod));
+        return Flux.deferContextual(contextView -> {
+            var locale = resolveLocale(contextView);
+            return loadReferences()
+                    .flatMapMany(references -> reactiveExtensionClient
+                            .listAll(Subscription.class, ACTIVE_RESOURCES, Sort.unsorted())
+                            .sort(Subscription.displayOrder())
+                            .map(subscription -> SubscriptionVo.from(subscription, references, locale))
+                            .filter(SubscriptionFinderImpl::hasEntitlementPeriod));
+        });
     }
 
     @Override
@@ -85,12 +91,15 @@ public class SubscriptionFinderImpl implements SubscriptionFinder {
 
     @Override
     public Mono<SubscriptionVo> get(String name) {
-        return loadReferences()
-                .flatMap(references -> reactiveExtensionClient
-                        .fetch(Subscription.class, name)
-                        .filter(SubscriptionFinderImpl::isActive)
-                        .map(subscription -> SubscriptionVo.from(subscription, references))
-                        .filter(SubscriptionFinderImpl::hasEntitlementPeriod));
+        return Mono.deferContextual(contextView -> {
+            var locale = resolveLocale(contextView);
+            return loadReferences()
+                    .flatMap(references -> reactiveExtensionClient
+                            .fetch(Subscription.class, name)
+                            .filter(SubscriptionFinderImpl::isActive)
+                            .map(subscription -> SubscriptionVo.from(subscription, references, locale))
+                            .filter(SubscriptionFinderImpl::hasEntitlementPeriod));
+        });
     }
 
     @Override
@@ -102,12 +111,15 @@ public class SubscriptionFinderImpl implements SubscriptionFinder {
                 .andQuery(equal("spec.subscriptionId", subscriptionId))
                 .andQuery(isNull("metadata.deletionTimestamp"))
                 .build();
-        return reactiveExtensionClient
-                .listAll(Transaction.class, options, TRANSACTION_TIME_DESC)
-                .filter(transaction -> transaction.getSpec() != null
-                        && SETTLED_STATUSES.contains(transaction.getSpec().getStatus()))
-                .map(TransactionVo::from)
-                .filter(Objects::nonNull);
+        return Flux.deferContextual(contextView -> {
+            var locale = resolveLocale(contextView);
+            return reactiveExtensionClient
+                    .listAll(Transaction.class, options, TRANSACTION_TIME_DESC)
+                    .filter(transaction -> transaction.getSpec() != null
+                            && SETTLED_STATUSES.contains(transaction.getSpec().getStatus()))
+                    .map(transaction -> TransactionVo.from(transaction, locale))
+                    .filter(Objects::nonNull);
+        });
     }
 
     @Override
@@ -117,6 +129,20 @@ public class SubscriptionFinderImpl implements SubscriptionFinder {
 
     private static boolean hasEntitlementPeriod(SubscriptionVo subscription) {
         return subscription.getEntitlement() != null;
+    }
+
+    /**
+     * 解析当前主题请求的语言；没有请求上下文时返回 {@code null}，由视图回退到源语言。
+     *
+     * <p>语言解析规则与 Halo 主题模板的 {@code #locale} 一致：{@code language} 查询参数、语言 Cookie、 用户语言偏好，最后是 {@code Accept-Language} 请求头。
+     *
+     * @param contextView 当前订阅的 Reactor 上下文
+     * @return 目标语言，无法解析时为 {@code null}
+     */
+    private static Locale resolveLocale(ContextView contextView) {
+        return ServerWebExchangeContextFilter.getExchange(contextView)
+                .map(exchange -> exchange.getLocaleContext().getLocale())
+                .orElse(null);
     }
 
     private Mono<SubscriptionReferences> loadReferences() {

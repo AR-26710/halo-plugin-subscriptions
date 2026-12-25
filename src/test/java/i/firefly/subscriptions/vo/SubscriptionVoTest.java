@@ -19,6 +19,7 @@ import i.firefly.subscriptions.model.TransactionSpec;
 import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 import run.halo.app.extension.Metadata;
@@ -192,6 +193,14 @@ class SubscriptionVoTest {
         assertThat(vo.getEntitlement().getNextBillingDate()).isEqualTo(OffsetDateTime.parse("2026-06-01T00:00:00Z"));
         assertThat(vo.getEntitlement().getEstimatedNextBillingAmount()).isEqualTo(9.99);
         assertThat(vo.getEntitlement().getEstimatedNextBillingCurrencyLabel()).isEqualTo("美元");
+
+        var english = SubscriptionVo.from(subscription, references, Locale.ENGLISH);
+        assertThat(english.getCurrencyLabel()).isEqualTo("US Dollar");
+        assertThat(english.getPrices().get(0).getBillingCycleLabel()).isEqualTo("Monthly");
+        assertThat(english.getPrices().get(1).getBillingCycleLabel()).isEqualTo("Yearly");
+        assertThat(english.getCurrentPrice().getBillingCycleLabel()).isEqualTo("Monthly");
+        assertThat(english.getEntitlement().getEstimatedNextBillingCurrencyLabel())
+                .isEqualTo("US Dollar");
     }
 
     @Test

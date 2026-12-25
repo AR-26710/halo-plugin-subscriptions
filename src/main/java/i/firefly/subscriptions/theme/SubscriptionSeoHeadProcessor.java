@@ -1,6 +1,8 @@
 package i.firefly.subscriptions.theme;
 
+import i.firefly.subscriptions.common.Messages;
 import i.firefly.subscriptions.vo.SubscriptionVo;
+import java.util.Locale;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -54,6 +56,8 @@ public class SubscriptionSeoHeadProcessor implements TemplateHeadProcessor {
             return Mono.empty();
         }
 
+        var locale = context.getLocale();
+
         return settingFetcher
                 .fetch(SETTING_GROUP, ThemeSeoSetting.class)
                 .defaultIfEmpty(ThemeSeoSetting.defaults())
@@ -67,7 +71,7 @@ public class SubscriptionSeoHeadProcessor implements TemplateHeadProcessor {
                             .defaultIfEmpty(sourceUrl)
                             .doOnNext(currentUrl -> {
                                 try {
-                                    injectSeoTags(context, model, templateId, currentUrl);
+                                    injectSeoTags(context, model, templateId, currentUrl, locale);
                                 } catch (Exception e) {
                                     log.warn("Failed to inject SEO tags for template: {}", templateId, e);
                                 }
@@ -76,25 +80,27 @@ public class SubscriptionSeoHeadProcessor implements TemplateHeadProcessor {
                 });
     }
 
-    private void injectSeoTags(ITemplateContext context, IModel model, String templateId, String currentUrl) {
+    private void injectSeoTags(
+            ITemplateContext context, IModel model, String templateId, String currentUrl, Locale locale) {
         IModelFactory factory = context.getModelFactory();
         var siteTitle = getSiteTitle(context);
 
         if (LIST_TEMPLATE_ID.equals(templateId)) {
-            injectListPageSeo(factory, model, currentUrl, siteTitle);
+            injectListPageSeo(factory, model, currentUrl, siteTitle, locale);
         } else if (DETAIL_TEMPLATE_ID.equals(templateId)) {
             var subscription = getSubscriptionFromContext(context);
             if (subscription != null) {
-                injectDetailPageSeo(factory, model, currentUrl, siteTitle, subscription);
+                injectDetailPageSeo(factory, model, currentUrl, siteTitle, subscription, locale);
             } else {
-                injectListPageSeo(factory, model, currentUrl, siteTitle);
+                injectListPageSeo(factory, model, currentUrl, siteTitle, locale);
             }
         }
     }
 
-    private void injectListPageSeo(IModelFactory factory, IModel model, String currentUrl, String siteTitle) {
-        var title = "订阅" + (siteTitle != null ? " - " + siteTitle : "");
-        var description = "记录和管理周期性付费服务的订阅列表";
+    private void injectListPageSeo(
+            IModelFactory factory, IModel model, String currentUrl, String siteTitle, Locale locale) {
+        var title = Messages.get(locale, "seo.list.title") + (siteTitle != null ? " - " + siteTitle : "");
+        var description = Messages.get(locale, "seo.list.description");
 
         addTag(
                 model,
@@ -119,7 +125,12 @@ public class SubscriptionSeoHeadProcessor implements TemplateHeadProcessor {
     }
 
     private void injectDetailPageSeo(
-            IModelFactory factory, IModel model, String currentUrl, String siteTitle, SubscriptionVo subscription) {
+            IModelFactory factory,
+            IModel model,
+            String currentUrl,
+            String siteTitle,
+            SubscriptionVo subscription,
+            Locale locale) {
         var provider = subscription.getProvider();
         var planName = subscription.getPlanName();
         var title = provider != null && planName != null
@@ -127,7 +138,7 @@ public class SubscriptionSeoHeadProcessor implements TemplateHeadProcessor {
                 : (subscription.getAccountName() != null
                         ? subscription.getAccountName() + (siteTitle != null ? " - " + siteTitle : "")
                         : siteTitle);
-        var description = buildDescription(subscription);
+        var description = buildDescription(subscription, locale);
         var image = resolveImageUrl(subscription);
 
         addTag(
@@ -272,28 +283,30 @@ public class SubscriptionSeoHeadProcessor implements TemplateHeadProcessor {
         model.add(tag);
     }
 
-    private String buildDescription(SubscriptionVo subscription) {
+    String buildDescription(SubscriptionVo subscription, Locale locale) {
         var provider = subscription.getProvider();
         var planName = subscription.getPlanName();
         var builder = new StringBuilder();
         if (provider != null) {
-            builder.append("订阅于 ").append(provider);
+            builder.append(Messages.get(locale, "seo.detail.provider", provider));
         }
         if (planName != null) {
-            if (!builder.isEmpty()) {
-                builder.append("，");
+            if (builder.isEmpty()) {
+                builder.append(Messages.get(locale, "seo.detail.planOnly", planName));
+            } else {
+                builder.append(Messages.get(locale, "seo.detail.separator"))
+                        .append(Messages.get(locale, "seo.detail.plan", planName));
             }
-            builder.append("套餐：").append(planName);
         }
-        if (subscription.getPlanDescription() != null
-                && !subscription.getPlanDescription().isEmpty()) {
+        var planDescription = subscription.getPlanDescription();
+        if (planDescription != null && !planDescription.isEmpty()) {
             if (!builder.isEmpty()) {
-                builder.append("。");
+                builder.append(Messages.get(locale, "seo.detail.planDescriptionSeparator"));
             }
-            builder.append(truncate(subscription.getPlanDescription(), 160));
+            builder.append(planDescription);
         }
         if (builder.isEmpty()) {
-            builder.append("订阅记录详情");
+            builder.append(Messages.get(locale, "seo.detail.empty"));
         }
         return truncate(builder.toString(), 160);
     }
