@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { SpendRankEntry } from '@/domain/statistics'
+import { getLocale, t } from '@/locales'
 import { computed } from 'vue'
 import { formatAmount } from '@/utils/amount'
 import type { StatMetric } from './types'
@@ -34,7 +35,7 @@ function colorOf(key: string): string {
 function valueOf(entry: SpendRankEntry): string {
   return props.metric === 'amount'
     ? formatAmount(entry.amount, props.currency)
-    : `${entry.transactionCount.toLocaleString()} 笔`
+    : t('statistics.rank.count', { count: entry.transactionCount.toLocaleString(getLocale()) })
 }
 
 function barWidth(entry: SpendRankEntry): string {
@@ -51,7 +52,7 @@ function onHighlight(entry: SpendRankEntry, key: string | null) {
 </script>
 
 <template>
-  <div class="stat-rank flex flex-col min-w-0" role="list" aria-label="维度排行">
+  <div class="stat-rank flex flex-col min-w-0" role="list" :aria-label="t('statistics.rank.title')">
     <button
       v-for="entry in props.entries"
       :key="entry.key || '__unknown__'"
@@ -78,11 +79,15 @@ function onHighlight(entry: SpendRankEntry, key: string | null) {
         <i :style="{ width: barWidth(entry), background: colorOf(entry.key) }"></i>
       </span>
       <span class="stat-rank-sub">
-        {{ entry.transactionCount.toLocaleString() }} 笔交易 · 占比
-        {{ Math.round(entry.share * 100) }}%
+        {{
+          t('statistics.rank.item_tooltip', {
+            count: entry.transactionCount.toLocaleString(getLocale()),
+            share: Math.round(entry.share * 100),
+          })
+        }}
       </span>
     </button>
-    <p v-if="!props.entries.length" class="stat-rank-empty">当前筛选条件下暂无数据</p>
+    <p v-if="!props.entries.length" class="stat-rank-empty">{{ t('statistics.empty.no_data') }}</p>
   </div>
 </template>
 

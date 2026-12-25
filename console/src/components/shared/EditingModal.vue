@@ -1,4 +1,5 @@
 ﻿<script setup lang="ts">
+import { t } from '@/locales'
 import { VButton, VModal, VSpace } from '@halo-dev/components'
 import { useTemplateRef } from 'vue'
 
@@ -44,12 +45,12 @@ defineExpose({ close })
       <div class="editing-modal-footer flex items-center justify-between w-full">
         <VSpace>
           <VButton color="neutral" variant="solid" :loading="saving" :disabled="saving" @click="emit('submit')">
-            保存
+            {{ t('common.actions.save') }}
           </VButton>
-          <VButton :disabled="saving" @click="close">取消</VButton>
+          <VButton :disabled="saving" @click="close">{{ t('common.actions.cancel') }}</VButton>
         </VSpace>
         <VButton v-if="isEditing" color="danger" variant="ghost" :disabled="saving" @click="emit('delete')">
-          删除
+          {{ t('common.actions.delete') }}
         </VButton>
       </div>
     </template>

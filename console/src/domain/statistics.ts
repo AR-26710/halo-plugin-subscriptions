@@ -13,6 +13,7 @@ import { normalizeCurrency } from '@/domain/currency'
 import { providerLabel } from '@/domain/references'
 import type { ReferenceNameMaps } from '@/domain/references'
 import { effectiveEntitlementStatus, entitlementStatusLabel } from '@/domain/transaction'
+import { getLocale, t } from '@/locales'
 
 /**
  * 订阅统计口径。
@@ -65,6 +66,15 @@ function recentMonthKeys(months: number, now: Date): string[] {
 
 function windowSize(months: number): number {
   return Math.max(1, Math.trunc(months))
+}
+
+/** 月份短标签：中文为「11月」，英文为「Nov」。 */
+function monthLabel(month: number): string {
+  if (getLocale() === 'zh-CN') {
+    return `${month}月`
+  }
+  const date = new Date(2024, month - 1, 1)
+  return new Intl.DateTimeFormat('en', { month: 'short' }).format(date)
 }
 
 export interface CurrencySpend {
@@ -159,7 +169,7 @@ export function monthlySpendTrend(
 
   return keys.map((key) => ({
     key,
-    label: `${Number(key.slice(5))}月`,
+    label: monthLabel(Number(key.slice(5))),
     totals: [...(buckets.get(key) ?? new Map<string, number>()).entries()]
       .map(([currency, amount]) => ({ currency, amount }))
       .sort((a, b) => a.currency.localeCompare(b.currency)),
@@ -207,7 +217,7 @@ export function spendByProvider(
     const providerId = spec.providerId ?? fallback?.id
     const legacy = fallback?.legacy
     const key = providerId || legacy || '__unset__'
-    const label = providerLabel(names.providers, providerId, legacy, '未设置')
+    const label = providerLabel(names.providers, providerId, legacy, t('common.not_set'))
     const currency = normalizeCurrency(spec.currency)
 
     const currencyGroup = groups.get(currency) ?? new Map<string, ProviderSpend>()
@@ -264,7 +274,7 @@ export function subscriptionsByCategory(
       latestPlanBySubscription.get(subscription.metadata.name) ?? subscription.spec.planId
     const categoryId = planId ? categoryByPlan.get(planId) : undefined
     const key = categoryId || '__uncategorized__'
-    const label = categoryId ? (names.categories.get(categoryId) ?? categoryId) : '未分类'
+    const label = categoryId ? (names.categories.get(categoryId) ?? categoryId) : t('statistics.unlabeled.uncategorized')
     const group = groups.get(key) ?? { key, label, count: 0 }
     group.count += 1
     groups.set(key, group)
@@ -488,20 +498,20 @@ function dimensionOf(
     const legacy = linked?.legacyProvider
     return {
       key: providerId || legacy || '__unset__',
-      label: providerLabel(names.providers, providerId, legacy, '未设置'),
+      label: providerLabel(names.providers, providerId, legacy, t('common.not_set')),
     }
   }
   if (dimension === 'category') {
     const categoryId = linked?.categoryId
     return {
       key: categoryId || '__uncategorized__',
-      label: categoryId ? (names.categories.get(categoryId) ?? categoryId) : '未分类',
+      label: categoryId ? (names.categories.get(categoryId) ?? categoryId) : t('statistics.unlabeled.uncategorized'),
     }
   }
   const planId = linked?.planId
   return {
     key: planId || '__unset__',
-    label: planId ? linked?.name || planId : '未关联套餐',
+    label: planId ? linked?.name || planId : t('statistics.unlabeled.no_plan'),
   }
 }
 
@@ -550,7 +560,7 @@ export function spendTrendByDimension(
     const segments = bucket ? [...bucket.values()].sort((a, b) => b.amount - a.amount) : []
     return {
       key,
-      label: `${Number(key.slice(5))}月`,
+      label: monthLabel(Number(key.slice(5))),
       total: segments.reduce((sum, segment) => sum + segment.amount, 0),
       transactionCount: segments.reduce((sum, segment) => sum + segment.transactionCount, 0),
       segments,
@@ -598,7 +608,7 @@ export function rankSpendByDimension(points: SpendTrendPoint[], topN = 6): Spend
   const amount = rest.reduce((sum, item) => sum + item.amount, 0)
   top.push({
     key: '__other__',
-    label: `其他 (${rest.length})`,
+    label: t('statistics.other_with_count', { count: rest.length }),
     amount,
     transactionCount: rest.reduce((sum, item) => sum + item.transactionCount, 0),
     share: shareOf(amount),

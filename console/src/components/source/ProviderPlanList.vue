@@ -4,6 +4,7 @@ import { listPlans } from '@/api/console'
 import type { Plan, Provider } from '@/api/generated'
 import SettingsEditingModal from '@/components/settings/SettingsEditingModal.vue'
 import { billingCycleLabel } from '@/domain/billing'
+import { t } from '@/locales'
 import {
   Dialog,
   IconAddCircle,
@@ -43,12 +44,12 @@ let latestRequest = 0
 function planPrices(plan: Plan): string[] {
   const prices = plan.spec.prices || []
   if (prices.length === 0) {
-    return ['价格未记录']
+    return [t('plan.fields.no_price')]
   }
   const currency = plan.spec.currency || 'CNY'
   return prices.map(
     (price) =>
-      `${currency} ${price.standardPrice ?? '未记录'} · ${billingCycleLabel(
+      `${currency} ${price.standardPrice ?? t('common.state.not_recorded')} · ${billingCycleLabel(
         price.billingCycle,
         price.customInterval,
         price.customIntervalUnit,
@@ -78,7 +79,7 @@ async function fetchPlans() {
     if (request === latestRequest) {
       plans.value = []
       total.value = 0
-      loadError.value = '当前供应商的套餐模板加载失败，请重试。'
+      loadError.value = t('plan.error.load_failed_retry')
     }
   } finally {
     if (request === latestRequest) loading.value = false
@@ -126,32 +127,35 @@ async function handleDelete(plan: Plan) {
     })
     referenceCount = Math.max(data.total || 0, data.items?.length || 0)
   } catch {
-    Toast.error('权益周期引用检查失败，未执行删除，请稍后重试。')
+    Toast.error(t('plan.error.entitlement_reference_check_failed'))
     return
   }
 
   if (referenceCount > 0) {
     Toast.error(
-      `套餐模板「${plan.spec.name}」仍被 ${referenceCount} 个权益周期引用，无法删除。请先调整相关权益周期。`,
+      t('plan.error.delete_blocked', {
+        name: plan.spec.name,
+        count: referenceCount,
+      }),
     )
     return
   }
 
   Dialog.warning({
-    title: '确认删除套餐模板？',
-    description: `删除「${plan.spec.name}」后将无法恢复。`,
+    title: t('plan.confirm.delete'),
+    description: t('common.confirm.delete_irreversible', { name: plan.spec.name }),
     confirmType: 'danger',
     onConfirm: async () => {
       try {
         await planApiClient.deletePlan({ name: plan.metadata.name })
-        Toast.success('套餐模板已删除')
+        Toast.success(t('plan.toast.deleted'))
         if (editing.value?.metadata.name === plan.metadata.name) {
           closeModal()
         }
         emit('reload-references')
         await fetchPlans()
       } catch {
-        Toast.error('套餐模板删除失败，请重试。')
+        Toast.error(t('plan.error.delete_failed'))
       }
     },
   })
@@ -179,29 +183,29 @@ onBeforeUnmount(() => {
     <template #header>
       <div class="plans-header flex flex-wrap items-center justify-between gap-3 w-full">
         <div>
-          <h3>套餐模板</h3>
-          <p>当前供应商下共 {{ total }} 个套餐模板</p>
+          <h3>{{ t('plan.noun') }}</h3>
+          <p>{{ t('plan.list.count', { count: total }) }}</p>
         </div>
         <VButton size="sm" color="neutral" variant="solid" @click="openCreate">
           <template #icon>
             <IconAddCircle />
           </template>
-          新增套餐模板
+          {{ t('plan.action.create') }}
         </VButton>
       </div>
     </template>
 
     <VLoading v-if="loading" />
 
-    <VEmpty v-else-if="loadError" title="套餐模板加载失败" :message="loadError">
+    <VEmpty v-else-if="loadError" :title="t('plan.error.load_failed')" :message="loadError">
       <template #actions>
-        <VButton @click="fetchPlans">重试</VButton>
+        <VButton @click="fetchPlans">{{ t('common.actions.retry') }}</VButton>
       </template>
     </VEmpty>
 
-    <VEmpty v-else-if="total === 0" title="暂无套餐模板" message="为该供应商新增第一个套餐模板。">
+    <VEmpty v-else-if="total === 0" :title="t('plan.empty.title')" :message="t('plan.empty.description')">
       <template #actions>
-        <VButton color="neutral" variant="solid" @click="openCreate">新增套餐模板</VButton>
+        <VButton color="neutral" variant="solid" @click="openCreate">{{ t('plan.action.create') }}</VButton>
       </template>
     </VEmpty>
 
@@ -219,31 +223,31 @@ onBeforeUnmount(() => {
                 <VTag v-for="(price, index) in planPrices(plan)" :key="index" class="plan-price">
                   {{ price }}
                 </VTag>
-                <VTag v-if="plan.spec.isMembershipTier" class="plan-tier">会员等级</VTag>
-                <VTag v-if="plan.spec.isActive === false" class="plan-inactive">已停用</VTag>
+                <VTag v-if="plan.spec.isMembershipTier" class="plan-tier">{{ t('entitlement.fields.membership_tier') }}</VTag>
+                <VTag v-if="plan.spec.isActive === false" class="plan-inactive">{{ t('common.state.inactive') }}</VTag>
               </div>
             </template>
           </VEntityField>
         </template>
 
         <template #dropdownItems>
-          <VDropdownItem @click="openEdit(plan)">编辑</VDropdownItem>
+          <VDropdownItem @click="openEdit(plan)">{{ t('common.actions.edit') }}</VDropdownItem>
           <VDropdownDivider />
-          <VDropdownItem color="danger" @click="handleDelete(plan)">删除</VDropdownItem>
+          <VDropdownItem color="danger" @click="handleDelete(plan)">{{ t('common.actions.delete') }}</VDropdownItem>
         </template>
       </VEntity>
     </VEntityContainer>
 
     <template #footer>
       <div class="list-footer flex items-center justify-between gap-3">
-        <span>共 {{ total }} 个套餐模板</span>
+        <span>{{ t('plan.list.total', { count: total }) }}</span>
         <VPagination
           :page="page"
           :size="size"
           :total="total"
           :size-options="[10, 20, 50]"
           :show-total="false"
-          size-label="个 / 页"
+          :size-label="t('common.pagination.count_per_page')"
           @update:page="handlePageChange"
           @update:size="handleSizeChange"
         />

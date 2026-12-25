@@ -8,6 +8,7 @@ import {
 } from '@/domain/transaction'
 import { planLabel } from '@/domain/references'
 import type { ReferenceNameMaps } from '@/domain/references'
+import { t } from '@/locales'
 import { VEntity, VEntityContainer, VEntityField, VDropdownItem } from '@halo-dev/components'
 import type { EntitlementPeriod } from '@/api/generated'
 import { formatDate } from '@/utils/date'
@@ -24,8 +25,10 @@ const props = withDefaults(
     loading?: boolean
     emptyMessage?: string
   }>(),
-  { loading: false, emptyMessage: '暂无权益周期' },
+  { loading: false },
 )
+
+const resolvedEmptyMessage = computed(() => props.emptyMessage ?? t('entitlement.empty.title'))
 
 const planNames = computed(() => props.names?.plans ?? new Map<string, string>())
 
@@ -65,13 +68,13 @@ function planTitle(period: EntitlementPeriod): string {
 /** 会员等级并入套餐列描述，减少行内字段数量。 */
 function planDescription(period: EntitlementPeriod): string {
   const tier = period.spec.membershipTier
-  return tier ? `套餐 · ${tier}` : '套餐'
+  return tier ? t('entitlement.fields.plan_with_tier', { tier }) : t('entitlement.fields.plan')
 }
 
 /** 时长并入有效期列描述。 */
 function rangeDescription(period: EntitlementPeriod): string {
   const days = calcDays(period.spec.startDate, period.spec.endDate)
-  return days !== null ? `有效期 · ${days} 天` : '有效期'
+  return days !== null ? t('entitlement.fields.validity_with_days', { days }) : t('entitlement.fields.validity')
 }
 
 /**
@@ -100,14 +103,14 @@ function statusClass(status?: string): string {
 
 <template>
   <ListCardShell
-    title="权益周期"
+    :title="t('entitlement.noun')"
     :items="periods"
     :total="total"
     :page="page"
     :size="size"
     :loading="loading"
-    :empty-message="emptyMessage"
-    unit="个"
+    :empty-message="resolvedEmptyMessage"
+    :unit="t('common.units.count')"
     @update:page="emit('update:page', $event)"
     @update:size="emit('update:size', $event)"
   >
@@ -126,8 +129,12 @@ function statusClass(status?: string): string {
                 :description="periodSourceLabel(ep.spec.source)"
                 max-width="20rem"
               />
-              <span v-if="ep.spec.parentPeriodId" class="mini-badge shrink-0">随附</span>
-              <span v-if="ep.spec.autoRenew" class="mini-badge shrink-0 mini-badge--info">自动续费</span>
+              <span v-if="ep.spec.parentPeriodId" class="mini-badge shrink-0">
+                {{ t('entitlement.badge.included') }}
+              </span>
+              <span v-if="ep.spec.autoRenew" class="mini-badge shrink-0 mini-badge--info">
+                {{ t('enum.auto_renewal') }}
+              </span>
             </div>
           </template>
           <template #end>
@@ -139,20 +146,20 @@ function statusClass(status?: string): string {
               />
               <VEntityField
                 :title="entitlementStatusLabel(displayStatus(ep))"
-                description="状态"
+                :description="t('common.fields.status')"
                 :class="statusClass(displayStatus(ep))"
               />
             </div>
           </template>
 
           <template #dropdownItems>
-            <VDropdownItem @click="emit('edit', ep)">编辑</VDropdownItem>
+            <VDropdownItem @click="emit('edit', ep)">{{ t('common.actions.edit') }}</VDropdownItem>
             <VDropdownItem
               v-if="!ep.spec.parentPeriodId"
               color="danger"
               @click="emit('delete', ep)"
             >
-              删除
+              {{ t('common.actions.delete') }}
             </VDropdownItem>
           </template>
         </VEntity>

@@ -3,6 +3,7 @@ import { providerApiClient } from '@/api'
 import type { Provider, ProviderSpec } from '@/api/generated'
 import EditingModal from '@/components/shared/EditingModal.vue'
 import IconField from '@/components/shared/IconField.vue'
+import { t } from '@/locales'
 import { Toast } from '@halo-dev/components'
 import { computed, ref, useTemplateRef } from 'vue'
 
@@ -19,7 +20,7 @@ const modal = useTemplateRef<InstanceType<typeof EditingModal> | null>('modal')
 const form = useTemplateRef<{ node?: { submit: () => void } } | null>('form')
 const saving = ref(false)
 const isEditing = computed(() => Boolean(props.provider))
-const title = computed(() => (isEditing.value ? '编辑供应商' : '新增供应商'))
+const title = computed(() => (isEditing.value ? t('provider.action.edit') : t('provider.action.create')))
 const formData = ref<ProviderSpec>({
   displayName: props.provider?.spec.displayName || '',
   website: props.provider?.spec.website || '',
@@ -36,7 +37,7 @@ async function handleSubmit() {
 
   const displayName = formData.value.displayName.trim()
   if (!displayName) {
-    Toast.error('请填写显示名称')
+    Toast.error(t('common.validation.display_name_required'))
     return
   }
 
@@ -69,12 +70,12 @@ async function handleSubmit() {
           },
         })
 
-    Toast.success(isEditing.value ? '供应商已更新' : '供应商已创建')
+    Toast.success(isEditing.value ? t('provider.toast.updated') : t('provider.toast.created'))
     emit('saved', data, !isEditing.value)
     modal.value?.close()
     emit('close')
   } catch {
-    Toast.error(isEditing.value ? '供应商更新失败，请重试。' : '供应商创建失败，请重试。')
+    Toast.error(isEditing.value ? t('provider.error.update_failed') : t('provider.error.create_failed'))
   } finally {
     saving.value = false
   }
@@ -100,28 +101,28 @@ async function handleSubmit() {
         v-model="formData.displayName"
         type="text"
         name="displayName"
-        label="显示名称"
-        placeholder="例如：Netflix"
+        :label="t('common.fields.display_name')"
+        :placeholder="t('provider.form.name_placeholder')"
         validation="required"
-        :validation-messages="{ required: '请填写显示名称' }"
+        :validation-messages="{ required: t('common.validation.display_name_required') }"
       />
       <FormKit
         v-model="formData.website"
         type="url"
         name="website"
-        label="官方网站"
+        :label="t('provider.fields.website')"
         placeholder="https://example.com"
       />
       <IconField
         :image-value="formData.iconImage || ''"
-        label="供应商图标"
+        :label="t('provider.fields.icon')"
         @update:image-value="formData.iconImage = $event"
       />
       <FormKit
         v-model="formData.description"
         type="textarea"
         name="description"
-        label="描述"
+        :label="t('common.fields.description')"
         rows="4"
         auto-height
       />

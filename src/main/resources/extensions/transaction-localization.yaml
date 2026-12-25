@@ -1,0 +1,25 @@
+apiVersion: v1alpha1
+kind: ConfigMap
+metadata:
+  name: subscription-transaction-localization
+  labels:
+    multilingual.halo.run/resource-manifest: "true"
+    plugin.halo.run/plugin-name: plugin-subscriptions
+data:
+  transaction.yaml: |
+    apiVersion: subscription.plugin.firefly.i/v1alpha1
+    kind: Transaction
+    titleField: name
+    summaryField: discountDescription
+    fields:
+      - key: name
+        pointer: /spec/name
+        type: TEXT
+        label: 交易名称
+        required: true
+      - key: discountDescription
+        pointer: /spec/discountDescription
+        type: TEXT
+        label: 优惠说明
+    visibility:
+      publiclyVisible: true

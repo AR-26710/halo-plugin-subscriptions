@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { transactionStatusLabel } from '@/domain/transaction'
+import { t } from '@/locales'
 import { VButton, VEmpty, VPagination } from '@halo-dev/components'
 import { formatAmount } from '@/utils/amount'
 import type { TransactionRow } from './types'
@@ -55,26 +56,26 @@ function statusClass(status?: string): string {
 <template>
   <div class="stat-table-wrap min-w-0">
     <div v-if="error" class="stat-table-error flex items-center justify-center gap-3">
-      <span>扣费明细加载失败</span>
-      <VButton size="sm" @click="emit('retry')">重试</VButton>
+      <span>{{ t('statistics.table.error.load_failed') }}</span>
+      <VButton size="sm" @click="emit('retry')">{{ t('common.actions.retry') }}</VButton>
     </div>
     <VEmpty
       v-else-if="!loading && !rows.length"
-      title="暂无扣费记录"
-      message="当前筛选条件下没有交易记录。"
+      :title="t('statistics.table.empty')"
+      :message="t('statistics.table.empty.description')"
     />
     <template v-else>
       <div class="stat-table-scroll">
         <table class="stat-table w-full">
           <thead>
             <tr>
-              <th>时间</th>
-              <th>交易</th>
-              <th class="col-subscription">订阅</th>
-              <th class="col-provider">供应商</th>
-              <th class="col-type">类型</th>
-              <th class="numeric">金额</th>
-              <th>状态</th>
+              <th>{{ t('common.fields.time') }}</th>
+              <th>{{ t('statistics.table.column.transaction') }}</th>
+              <th class="col-subscription">{{ t('subscription.noun') }}</th>
+              <th class="col-provider">{{ t('provider.noun') }}</th>
+              <th class="col-type">{{ t('common.fields.type') }}</th>
+              <th class="numeric">{{ t('common.fields.amount') }}</th>
+              <th>{{ t('common.fields.status') }}</th>
             </tr>
           </thead>
           <tbody v-if="loading">
@@ -104,7 +105,7 @@ function statusClass(status?: string): string {
         </table>
       </div>
       <div v-if="!loading" class="stat-table-footer flex items-center justify-between gap-3">
-        <span>共 {{ total }} 条</span>
+        <span>{{ t('common.list.total_items', { count: total }) }}</span>
         <VPagination
           v-if="total > 0"
           :page="page"
@@ -112,7 +113,7 @@ function statusClass(status?: string): string {
           :total="total"
           :size-options="sizeOptions"
           :show-total="false"
-          size-label="条 / 页"
+          :size-label="t('common.pagination.items_per_page')"
           @update:page="handlePageChange"
           @update:size="handleSizeChange"
         />

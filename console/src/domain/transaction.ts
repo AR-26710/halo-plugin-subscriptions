@@ -14,94 +14,105 @@ import type {
   EntitlementPeriodSpecSourceEnum as EpSource,
   EntitlementPeriodSpecStatusEnum as EpStatus,
 } from '@/api/generated'
+import { localizedOptions, t } from '@/locales'
 
 // ============ 交易类型 ============
-export const TRANSACTION_TYPE_OPTIONS: Array<{ label: string; value: TxnType }> = [
-  { label: '正常扣费', value: TransactionSpecTransactionTypeEnum.Charge },
-  { label: '全额退款', value: TransactionSpecTransactionTypeEnum.Refund },
-  { label: '部分退款', value: TransactionSpecTransactionTypeEnum.PartialRefund },
-  { label: '赠送权益', value: TransactionSpecTransactionTypeEnum.Gift },
-  { label: '人工调整', value: TransactionSpecTransactionTypeEnum.ManualAdjustment },
-  { label: '试用转正式', value: TransactionSpecTransactionTypeEnum.TrialConversion },
-  { label: '按量补扣', value: TransactionSpecTransactionTypeEnum.UsageCredit },
-]
+export const TRANSACTION_TYPE_OPTIONS: Array<{ label: string; value: TxnType }> = localizedOptions([
+  { key: 'transaction.type.charge', value: TransactionSpecTransactionTypeEnum.Charge },
+  { key: 'transaction.type.refund', value: TransactionSpecTransactionTypeEnum.Refund },
+  { key: 'enum.partial_refund', value: TransactionSpecTransactionTypeEnum.PartialRefund },
+  { key: 'transaction.type.gift_entitlement', value: TransactionSpecTransactionTypeEnum.Gift },
+  { key: 'enum.manual_adjustment', value: TransactionSpecTransactionTypeEnum.ManualAdjustment },
+  { key: 'transaction.type.trial_conversion', value: TransactionSpecTransactionTypeEnum.TrialConversion },
+  { key: 'transaction.type.usage_credit', value: TransactionSpecTransactionTypeEnum.UsageCredit },
+])
 
 export function transactionTypeLabel(type?: string): string {
-  return TRANSACTION_TYPE_OPTIONS.find((item) => item.value === type)?.label ?? type ?? '未知'
+  return (
+    TRANSACTION_TYPE_OPTIONS.find((item) => item.value === type)?.label ?? type ?? t('common.unknown')
+  )
 }
 
 // ============ 价格类型 ============
-export const PRICE_TYPE_OPTIONS: Array<{ label: string; value: PriceType }> = [
-  { label: '标准价格', value: TransactionSpecPriceTypeEnum.Standard },
-  { label: '促销价格', value: TransactionSpecPriceTypeEnum.Promotional },
-  { label: '折扣价格', value: TransactionSpecPriceTypeEnum.Discounted },
-  { label: '体验价格', value: TransactionSpecPriceTypeEnum.Trial },
-  { label: '免费', value: TransactionSpecPriceTypeEnum.Free },
-  { label: '自定义', value: TransactionSpecPriceTypeEnum.Custom },
-]
+export const PRICE_TYPE_OPTIONS: Array<{ label: string; value: PriceType }> = localizedOptions([
+  { key: 'transaction.price_type.standard', value: TransactionSpecPriceTypeEnum.Standard },
+  { key: 'transaction.price_type.promotional', value: TransactionSpecPriceTypeEnum.Promotional },
+  { key: 'transaction.price_type.discounted', value: TransactionSpecPriceTypeEnum.Discounted },
+  { key: 'transaction.price_type.trial', value: TransactionSpecPriceTypeEnum.Trial },
+  { key: 'enum.free', value: TransactionSpecPriceTypeEnum.Free },
+  { key: 'transaction.price_type.custom', value: TransactionSpecPriceTypeEnum.Custom },
+])
 
 export function priceTypeLabel(type?: string): string {
-  return PRICE_TYPE_OPTIONS.find((item) => item.value === type)?.label ?? type ?? '未知'
+  return PRICE_TYPE_OPTIONS.find((item) => item.value === type)?.label ?? type ?? t('common.unknown')
 }
 
 // ============ 交易状态 ============
-export const TRANSACTION_STATUS_OPTIONS: Array<{ label: string; value: TxnStatus }> = [
-  { label: '待处理', value: TransactionSpecStatusEnum.Pending },
-  { label: '已完成', value: TransactionSpecStatusEnum.Completed },
-  { label: '处理中', value: TransactionSpecStatusEnum.Processing },
-  { label: '失败', value: TransactionSpecStatusEnum.Failed },
-  { label: '已取消', value: TransactionSpecStatusEnum.Cancelled },
-  { label: '已退款', value: TransactionSpecStatusEnum.Refunded },
-  { label: '部分退款', value: TransactionSpecStatusEnum.PartiallyRefunded },
-]
+export const TRANSACTION_STATUS_OPTIONS: Array<{ label: string; value: TxnStatus }> =
+  localizedOptions([
+    { key: 'transaction.status.pending', value: TransactionSpecStatusEnum.Pending },
+    { key: 'transaction.status.completed', value: TransactionSpecStatusEnum.Completed },
+    { key: 'transaction.status.processing', value: TransactionSpecStatusEnum.Processing },
+    { key: 'transaction.status.failed', value: TransactionSpecStatusEnum.Failed },
+    { key: 'transaction.status.cancelled', value: TransactionSpecStatusEnum.Cancelled },
+    { key: 'transaction.status.refunded', value: TransactionSpecStatusEnum.Refunded },
+    { key: 'enum.partial_refund', value: TransactionSpecStatusEnum.PartiallyRefunded },
+  ])
 
 export function transactionStatusLabel(status?: string): string {
-  return TRANSACTION_STATUS_OPTIONS.find((item) => item.value === status)?.label ?? status ?? '未知'
+  return (
+    TRANSACTION_STATUS_OPTIONS.find((item) => item.value === status)?.label ??
+    status ??
+    t('common.unknown')
+  )
 }
 
 // ============ 权益周期类型 ============
-export const PERIOD_TYPE_OPTIONS: Array<{ label: string; value: EpPeriodType }> = [
-  { label: '试用期', value: EntitlementPeriodSpecPeriodTypeEnum.Trial },
-  { label: '促销期', value: EntitlementPeriodSpecPeriodTypeEnum.Promotional },
-  { label: '常规期', value: EntitlementPeriodSpecPeriodTypeEnum.Regular },
-  { label: '延期', value: EntitlementPeriodSpecPeriodTypeEnum.Extension },
-  { label: '人工调整', value: EntitlementPeriodSpecPeriodTypeEnum.ManualAdjustment },
-  { label: '赠送', value: EntitlementPeriodSpecPeriodTypeEnum.Gift },
-  { label: '补偿', value: EntitlementPeriodSpecPeriodTypeEnum.Compensation },
-]
+export const PERIOD_TYPE_OPTIONS: Array<{ label: string; value: EpPeriodType }> =
+  localizedOptions([
+    { key: 'entitlement.period_type.trial', value: EntitlementPeriodSpecPeriodTypeEnum.Trial },
+    { key: 'entitlement.period_type.promotional', value: EntitlementPeriodSpecPeriodTypeEnum.Promotional },
+    { key: 'entitlement.period_type.regular', value: EntitlementPeriodSpecPeriodTypeEnum.Regular },
+    { key: 'entitlement.period_type.extension', value: EntitlementPeriodSpecPeriodTypeEnum.Extension },
+    { key: 'enum.manual_adjustment', value: EntitlementPeriodSpecPeriodTypeEnum.ManualAdjustment },
+    { key: 'enum.gift', value: EntitlementPeriodSpecPeriodTypeEnum.Gift },
+    { key: 'enum.compensation', value: EntitlementPeriodSpecPeriodTypeEnum.Compensation },
+  ])
 
 export function periodTypeLabel(type?: string): string {
-  return PERIOD_TYPE_OPTIONS.find((item) => item.value === type)?.label ?? type ?? '未知'
+  return PERIOD_TYPE_OPTIONS.find((item) => item.value === type)?.label ?? type ?? t('common.unknown')
 }
 
 // ============ 权益来源 ============
-export const PERIOD_SOURCE_OPTIONS: Array<{ label: string; value: EpSource }> = [
-  { label: '购买', value: EntitlementPeriodSpecSourceEnum.Purchase },
-  { label: '注册试用', value: EntitlementPeriodSpecSourceEnum.TrialSignup },
-  { label: '自动续费', value: EntitlementPeriodSpecSourceEnum.AutoRenewal },
-  { label: '手动续费', value: EntitlementPeriodSpecSourceEnum.ManualRenewal },
-  { label: '赠送', value: EntitlementPeriodSpecSourceEnum.Gift },
-  { label: '促销活动', value: EntitlementPeriodSpecSourceEnum.Promotion },
-  { label: '人工调整', value: EntitlementPeriodSpecSourceEnum.ManualAdjustment },
-  { label: '补偿', value: EntitlementPeriodSpecSourceEnum.Compensation },
-  { label: '退款补偿', value: EntitlementPeriodSpecSourceEnum.Refund },
-]
+export const PERIOD_SOURCE_OPTIONS: Array<{ label: string; value: EpSource }> =
+  localizedOptions([
+    { key: 'entitlement.source.purchase', value: EntitlementPeriodSpecSourceEnum.Purchase },
+    { key: 'entitlement.source.trial_signup', value: EntitlementPeriodSpecSourceEnum.TrialSignup },
+    { key: 'enum.auto_renewal', value: EntitlementPeriodSpecSourceEnum.AutoRenewal },
+    { key: 'enum.manual_renewal', value: EntitlementPeriodSpecSourceEnum.ManualRenewal },
+    { key: 'enum.gift', value: EntitlementPeriodSpecSourceEnum.Gift },
+    { key: 'entitlement.source.promotion', value: EntitlementPeriodSpecSourceEnum.Promotion },
+    { key: 'enum.manual_adjustment', value: EntitlementPeriodSpecSourceEnum.ManualAdjustment },
+    { key: 'enum.compensation', value: EntitlementPeriodSpecSourceEnum.Compensation },
+    { key: 'entitlement.source.refund_compensation', value: EntitlementPeriodSpecSourceEnum.Refund },
+  ])
 
 export function periodSourceLabel(source?: string): string {
-  return PERIOD_SOURCE_OPTIONS.find((item) => item.value === source)?.label ?? source ?? '未知'
+  return PERIOD_SOURCE_OPTIONS.find((item) => item.value === source)?.label ?? source ?? t('common.unknown')
 }
 
 // ============ 权益状态 ============
-export const ENTITLEMENT_STATUS_OPTIONS: Array<{ label: string; value: EpStatus }> = [
-  { label: '待生效', value: EntitlementPeriodSpecStatusEnum.Pending },
-  { label: '生效中', value: EntitlementPeriodSpecStatusEnum.Active },
-  { label: '已过期', value: EntitlementPeriodSpecStatusEnum.Expired },
-  { label: '已撤销', value: EntitlementPeriodSpecStatusEnum.Revoked },
-  { label: '已暂停', value: EntitlementPeriodSpecStatusEnum.Paused },
-]
+export const ENTITLEMENT_STATUS_OPTIONS: Array<{ label: string; value: EpStatus }> =
+  localizedOptions([
+    { key: 'entitlement.status.pending', value: EntitlementPeriodSpecStatusEnum.Pending },
+    { key: 'entitlement.status.active', value: EntitlementPeriodSpecStatusEnum.Active },
+    { key: 'entitlement.status.expired', value: EntitlementPeriodSpecStatusEnum.Expired },
+    { key: 'entitlement.status.revoked', value: EntitlementPeriodSpecStatusEnum.Revoked },
+    { key: 'entitlement.status.paused', value: EntitlementPeriodSpecStatusEnum.Paused },
+  ])
 
 export function entitlementStatusLabel(status?: string): string {
-  return ENTITLEMENT_STATUS_OPTIONS.find((item) => item.value === status)?.label ?? status ?? '未知'
+  return ENTITLEMENT_STATUS_OPTIONS.find((item) => item.value === status)?.label ?? status ?? t('common.unknown')
 }
 
 /**

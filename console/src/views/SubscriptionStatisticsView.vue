@@ -11,6 +11,7 @@ import StatKpiStrip from '@/components/statistics/StatKpiStrip.vue'
 import StatSegmented from '@/components/statistics/StatSegmented.vue'
 import type { KpiItem, StatMetric, TransactionRow } from '@/components/statistics/types'
 import { useSubscriptionReferences } from '@/composables/use-subscription-references'
+import { t } from '@/locales'
 import { currencyLabel } from '@/domain/currency'
 import { excludeDeletingResources, providerLabel } from '@/domain/references'
 import type { SpendDimension } from '@/domain/statistics'
@@ -43,19 +44,19 @@ const {
   loadReferences,
 } = useSubscriptionReferences()
 
-const RANGE_OPTIONS = [
-  { label: '近 6 个月', value: '6' },
-  { label: '近 12 个月', value: '12' },
-]
-const METRIC_OPTIONS = [
-  { label: '金额', value: 'amount' },
-  { label: '笔数', value: 'count' },
-]
-const DIMENSION_OPTIONS = [
-  { label: '供应商', value: 'provider' },
-  { label: '业务分类', value: 'category' },
-  { label: '套餐', value: 'plan' },
-]
+const RANGE_OPTIONS = computed(() => [
+  { label: t('statistics.range.last_6_months'), value: '6' },
+  { label: t('statistics.range.last_12_months'), value: '12' },
+])
+const METRIC_OPTIONS = computed(() => [
+  { label: t('common.fields.amount'), value: 'amount' },
+  { label: t('statistics.trend.metric_count'), value: 'count' },
+])
+const DIMENSION_OPTIONS = computed(() => [
+  { label: t('provider.noun'), value: 'provider' },
+  { label: t('resource.category'), value: 'category' },
+  { label: t('entitlement.fields.plan'), value: 'plan' },
+])
 
 const range = ref('12')
 const selectedCurrency = ref('')
@@ -87,7 +88,7 @@ const subscriptionNames = computed(() => statistics.value?.subscriptionNames ?? 
 
 const providerOptions = computed(() => {
   const options: Array<{ label: string; value: string }> = [
-    { label: '全部供应商', value: '' },
+    { label: t('statistics.filter.all_providers'), value: '' },
     ...references.value.providers.map((item) => ({
       label: item.spec.displayName || item.metadata.name,
       value: item.metadata.name,
@@ -108,7 +109,7 @@ const providerOptions = computed(() => {
   return options
 })
 const statusOptions = computed(() => [
-  { label: '全部状态', value: '' },
+  { label: t('statistics.filter.all_statuses'), value: '' },
   ...TRANSACTION_STATUS_OPTIONS.map((item) => ({ label: item.label, value: String(item.value) })),
 ])
 
@@ -119,7 +120,7 @@ function toTransactionRow(item: Transaction): TransactionRow {
     time: formatDateTime(spec.transactionTime),
     name: spec.name || item.metadata.name,
     subscription: subscriptionName(spec.subscriptionId),
-    provider: providerLabel(names.value.providers, spec.providerId, undefined, '未设置'),
+    provider: providerLabel(names.value.providers, spec.providerId, undefined, t('common.not_set')),
     type: transactionTypeLabel(spec.transactionType),
     amount: spec.actualAmount ?? spec.originalAmount,
     currency: spec.currency,
@@ -143,30 +144,36 @@ const kpiItems = computed<KpiItem[]>(() => {
   const spend = currencySpends.value.find((group) => group.currency === activeCurrency.value)
   return [
     {
-      label: '累计实付',
+      label: t('subscription.detail.total_paid'),
       value: formatAmount(spend?.total ?? 0, activeCurrency.value),
-      sub: `${spend?.transactionCount ?? 0} 笔已结算交易`,
+      sub: t('statistics.summary.settled_count', { count: spend?.transactionCount ?? 0 }),
     },
     {
-      label: '本月实付',
+      label: t('statistics.kpi.month_paid'),
       value: formatAmount(spend?.currentMonth ?? 0, activeCurrency.value),
-      sub: `${activeCurrency.value || '—'} · 当前自然月`,
+      sub: t('statistics.kpi.month_paid_hint', { currency: activeCurrency.value || '—' }),
     },
     {
-      label: '月均支出',
+      label: t('statistics.kpi.monthly_average'),
       value: formatAmount(spend?.monthlyAverage ?? 0, activeCurrency.value),
-      sub: `近 ${range.value} 个自然月`,
+      sub: t('statistics.kpi.monthly_average_hint', { count: range.value }),
     },
     {
-      label: '订阅总数',
+      label: t('statistics.kpi.subscription_total'),
       value: String(subscriptionTotal.value),
-      sub: `${providerTotal.value} 个供应商 · ${activeEntitlements.value} 个生效中权益`,
+      sub: t('statistics.kpi.subscription_total_hint', {
+        providers: providerTotal.value,
+        active: activeEntitlements.value,
+      }),
       meter: periodTotal.value ? activeEntitlements.value / periodTotal.value : 0,
     },
     {
-      label: '30 天内待处理',
+      label: t('subscription.detail.pending_30_days'),
       value: String(upcoming.value.length),
-      sub: `${renewalCount.value} 笔预计扣费 · ${expiryCount.value} 个权益到期`,
+      sub: t('statistics.kpi.upcoming_hint', {
+        renewals: renewalCount.value,
+        expiries: expiryCount.value,
+      }),
       tone: upcoming.value.length ? 'warning' : undefined,
     },
   ]
@@ -206,7 +213,7 @@ function selectCategory(key: string) {
 }
 
 function subscriptionName(id?: string): string {
-  if (!id) return '未关联订阅'
+  if (!id) return t('statistics.table.no_subscription')
   return subscriptionNames.value[id] ?? id
 }
 
@@ -291,7 +298,7 @@ async function fetchStatistics() {
   } catch {
     if (request === latestRequest) {
       statistics.value = null
-      loadError.value = '订阅统计加载失败，请重试。'
+      loadError.value = t('statistics.error.load_failed')
     }
   } finally {
     if (request === latestRequest) loading.value = false
@@ -314,35 +321,40 @@ onMounted(refresh)
     <VAlert
       v-if="referencesError"
       color="warning"
-      title="订阅配置加载失败"
+      :title="t('subscription.error.settings_load_failed')"
       :description="referencesError"
       :closable="false"
       role="alert"
     >
       <template #actions>
-        <VButton size="sm" @click="loadReferences">重试</VButton>
+        <VButton size="sm" @click="loadReferences">{{ t('common.actions.retry') }}</VButton>
       </template>
     </VAlert>
-    <VAlert v-else-if="referencesLoading" color="info" title="正在加载订阅配置" :closable="false" />
+    <VAlert
+      v-else-if="referencesLoading"
+      color="info"
+      :title="t('subscription.form.settings_loading')"
+      :closable="false"
+    />
 
     <VCard :body-class="['stat-card-body']">
       <div class="stat-toolbar">
         <div class="stat-heading">
-          <h2 class="stat-title">订阅统计</h2>
-          <span class="stat-subtitle">汇总订阅、扣费记录与权益周期</span>
+          <h2 class="stat-title">{{ t('nav.statistics') }}</h2>
+          <span class="stat-subtitle">{{ t('statistics.description') }}</span>
         </div>
         <div class="stat-toolbar-actions">
           <StatSegmented
             :model-value="range"
             :options="RANGE_OPTIONS"
-            aria-label="时间范围"
+            :aria-label="t('statistics.filter.range')"
             @update:model-value="range = $event"
           />
           <button
             type="button"
             class="stat-icon-button"
-            aria-label="刷新订阅统计"
-            title="刷新"
+            :aria-label="t('statistics.action.refresh')"
+            :title="t('common.actions.refresh')"
             @click="refresh"
           >
             <IconRefreshLine :class="{ 'is-refreshing': loading }" />
@@ -351,33 +363,33 @@ onMounted(refresh)
       </div>
 
       <div class="stat-filterbar">
-        <span class="stat-filter-label">统计币种</span>
+        <span class="stat-filter-label">{{ t('statistics.filter.currency') }}</span>
         <select
           :value="activeCurrency"
           class="stat-select"
-          aria-label="统计币种"
+          :aria-label="t('statistics.filter.currency')"
           @change="setCurrency"
         >
-          <option v-if="!currencyTabs.length" value="">暂无扣费记录</option>
+          <option v-if="!currencyTabs.length" value="">{{ t('statistics.table.empty') }}</option>
           <option v-for="option in currencyTabs" :key="option.value" :value="option.value">
             {{ option.label }} ({{ option.value }})
           </option>
         </select>
         <span class="stat-filter-divider"></span>
-        <span class="stat-filter-label">拆分维度</span>
+        <span class="stat-filter-label">{{ t('statistics.filter.dimension') }}</span>
         <StatSegmented
           :model-value="dimension"
           :options="DIMENSION_OPTIONS"
-          aria-label="拆分维度"
+          :aria-label="t('statistics.filter.dimension')"
           @update:model-value="setDimension"
         />
-        <span class="stat-filter-note">按币种分别统计，不做汇率换算</span>
+        <span class="stat-filter-note">{{ t('statistics.filter.currency_help') }}</span>
       </div>
 
       <div class="stat-kpi-area">
         <div v-if="loadError" class="stat-error">
           <span>{{ loadError }}</span>
-          <VButton size="sm" @click="refresh">重试</VButton>
+          <VButton size="sm" @click="refresh">{{ t('common.actions.retry') }}</VButton>
         </div>
         <StatKpiStrip v-else :items="kpiItems" />
       </div>
@@ -386,20 +398,22 @@ onMounted(refresh)
     <VCard :body-class="['stat-card-body']" class="stat-min-width">
       <div class="stat-toolbar">
         <div class="stat-heading">
-          <h3 class="stat-title">支出趋势</h3>
-          <span class="stat-subtitle">近 {{ range }} 个月 · {{ activeCurrency || '—' }}</span>
+          <h3 class="stat-title">{{ t('statistics.trend.title') }}</h3>
+          <span class="stat-subtitle">
+            {{ t('statistics.trend.range', { count: range, currency: activeCurrency || '—' }) }}
+          </span>
         </div>
         <StatSegmented
           :model-value="metric"
           :options="METRIC_OPTIONS"
-          aria-label="趋势指标"
+          :aria-label="t('statistics.trend.metric')"
           @update:model-value="setMetric"
         />
       </div>
       <div class="stat-section-body">
         <div v-if="loadError" class="stat-error">
-          <span>趋势数据加载失败</span>
-          <VButton size="sm" @click="refresh">重试</VButton>
+          <span>{{ t('statistics.trend.error.load_failed') }}</span>
+          <VButton size="sm" @click="refresh">{{ t('common.actions.retry') }}</VButton>
         </div>
         <div v-else class="stat-trend-grid">
           <SpendTrendChart
@@ -426,17 +440,23 @@ onMounted(refresh)
     <VCard :body-class="['stat-card-body']">
       <div class="stat-toolbar">
         <div class="stat-heading">
-          <h3 class="stat-title">支出热力图</h3>
-          <span class="stat-subtitle">最近一年每日实付 · {{ activeCurrency || '—' }}</span>
+          <h3 class="stat-title">{{ t('statistics.heatmap.title') }}</h3>
+          <span class="stat-subtitle">
+            {{ t('statistics.heatmap.range', { currency: activeCurrency || '—' }) }}
+          </span>
         </div>
         <span class="stat-toolbar-note">
-          单日最高 {{ formatAmount(heatmap.maxAmount, activeCurrency) }}
+          {{
+            t('statistics.heatmap.max_day', {
+              amount: formatAmount(heatmap.maxAmount, activeCurrency),
+            })
+          }}
         </span>
       </div>
       <div class="stat-section-body">
         <div v-if="loadError" class="stat-error">
-          <span>热力图数据加载失败</span>
-          <VButton size="sm" @click="refresh">重试</VButton>
+          <span>{{ t('statistics.heatmap.error.load_failed') }}</span>
+          <VButton size="sm" @click="refresh">{{ t('common.actions.retry') }}</VButton>
         </div>
         <SpendHeatmap v-else :data="heatmap" :currency="activeCurrency" />
       </div>
@@ -445,16 +465,16 @@ onMounted(refresh)
     <VCard :body-class="['stat-card-body']">
       <div class="stat-toolbar">
         <div class="stat-heading">
-          <h3 class="stat-title">扣费明细</h3>
-          <span class="stat-subtitle">共 {{ tableTotal }} 条交易</span>
+          <h3 class="stat-title">{{ t('statistics.table.title') }}</h3>
+          <span class="stat-subtitle">{{ t('statistics.table.count', { count: tableTotal }) }}</span>
         </div>
         <div class="stat-toolbar-actions">
-          <select v-model="providerFilter" class="stat-select" aria-label="按供应商筛选">
+          <select v-model="providerFilter" class="stat-select" :aria-label="t('statistics.filter.by_provider')">
             <option v-for="option in providerOptions" :key="option.value" :value="option.value">
               {{ option.label }}
             </option>
           </select>
-          <select v-model="statusFilter" class="stat-select" aria-label="按状态筛选">
+          <select v-model="statusFilter" class="stat-select" :aria-label="t('statistics.filter.by_status')">
             <option v-for="option in statusOptions" :key="option.value" :value="option.value">
               {{ option.label }}
             </option>
@@ -465,7 +485,7 @@ onMounted(refresh)
             class="stat-text-button"
             @click="clearDimensionFilters"
           >
-            清除筛选
+            {{ t('common.list.clear_filters') }}
           </button>
         </div>
       </div>
@@ -485,28 +505,30 @@ onMounted(refresh)
     <VCard :body-class="['stat-card-body']">
       <div class="stat-toolbar">
         <div class="stat-heading">
-          <h3 class="stat-title">即将续费与到期</h3>
-          <span class="stat-subtitle">未来 30 天内的预计扣费与权益到期</span>
+          <h3 class="stat-title">{{ t('statistics.upcoming.title') }}</h3>
+          <span class="stat-subtitle">{{ t('statistics.upcoming.description') }}</span>
         </div>
-        <span class="stat-count-chip">{{ upcoming.length }} 项待处理</span>
+        <span class="stat-count-chip">
+          {{ t('statistics.upcoming.count', { count: upcoming.length }) }}
+        </span>
       </div>
       <div v-if="loadError" class="stat-error">
-        <span>待处理事项加载失败</span>
-        <VButton size="sm" @click="refresh">重试</VButton>
+        <span>{{ t('statistics.upcoming.error.load_failed') }}</span>
+        <VButton size="sm" @click="refresh">{{ t('common.actions.retry') }}</VButton>
       </div>
       <div v-else-if="!upcoming.length" class="stat-section-body">
-        <VEmpty title="暂无待处理事项" message="未来 30 天没有预计扣费或权益到期。" />
+        <VEmpty :title="t('statistics.upcoming.empty')" :message="t('statistics.upcoming.empty.description')" />
       </div>
       <div v-else class="stat-upcoming-scroll">
         <table class="stat-upcoming-table">
           <thead>
             <tr>
-              <th>权益周期</th>
-              <th>订阅</th>
-              <th>类型</th>
-              <th>日期</th>
-              <th class="numeric">预计金额</th>
-              <th class="numeric">剩余</th>
+              <th>{{ t('entitlement.noun') }}</th>
+              <th>{{ t('subscription.noun') }}</th>
+              <th>{{ t('common.fields.type') }}</th>
+              <th>{{ t('common.fields.date') }}</th>
+              <th class="numeric">{{ t('statistics.upcoming.amount') }}</th>
+              <th class="numeric">{{ t('statistics.upcoming.remaining') }}</th>
             </tr>
           </thead>
           <tbody>
@@ -528,14 +550,14 @@ onMounted(refresh)
                   class="stat-kind"
                   :class="item.kind === 'renewal' ? 'is-renewal' : 'is-expiry'"
                 >
-                  {{ item.kind === 'renewal' ? '预计扣费' : '权益到期' }}
+                  {{ item.kind === 'renewal' ? t('statistics.upcoming.charge') : t('statistics.upcoming.expiry') }}
                 </span>
               </td>
               <td class="stat-muted">{{ formatDate(item.date) }}</td>
               <td class="numeric">
                 {{ item.amount !== undefined ? formatAmount(item.amount, item.currency) : '—' }}
               </td>
-              <td class="numeric stat-muted">{{ item.daysLeft }} 天</td>
+              <td class="numeric stat-muted">{{ t('statistics.upcoming.days_left', { count: item.daysLeft }) }}</td>
             </tr>
           </tbody>
         </table>

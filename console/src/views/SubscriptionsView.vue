@@ -4,6 +4,7 @@ import type { Subscription } from '@/api/generated'
 import SubscriptionItem from '@/components/subscription/SubscriptionItem.vue'
 import SubscriptionSortModal from '@/components/subscription/SubscriptionSortModal.vue'
 import { useSubscriptionReferences } from '@/composables/use-subscription-references'
+import { t } from '@/locales'
 import {
   IconRefreshLine,
   VAlert,
@@ -40,7 +41,9 @@ const {
 const hasActiveFilters = computed(() => Boolean(keyword.value.trim()))
 
 const resultText = computed(() =>
-  hasActiveFilters.value ? `找到 ${total.value} 条订阅` : `共 ${total.value} 条订阅`,
+  hasActiveFilters.value
+    ? t('subscription.list.found', { count: total.value })
+    : t('subscription.list.count', { count: total.value }),
 )
 
 async function fetchSubscriptions() {
@@ -64,7 +67,7 @@ async function fetchSubscriptions() {
     if (request === latestRequest) {
       subscriptions.value = []
       total.value = 0
-      loadError.value = '订阅记录加载失败，请重试。'
+      loadError.value = t('subscription.list.error.load_failed')
     }
   } finally {
     if (request === latestRequest) loading.value = false
@@ -115,21 +118,24 @@ onMounted(() => {
       <template #header>
         <div class="list-header w-full">
           <div class="list-heading flex flex-col gap-1 min-w-0 mb-3">
-            <span class="list-title">订阅列表</span>
+            <span class="list-title">{{ t('nav.list') }}</span>
             <span class="result-count">{{ resultText }}</span>
           </div>
           <div class="toolbar flex flex-col items-stretch gap-3">
             <div class="search-field flex-1 min-w-0">
-              <SearchInput v-model="keyword" placeholder="搜索名称、提供商或账户" />
+              <SearchInput
+                v-model="keyword"
+                :placeholder="t('subscription.list.search_placeholder')"
+              />
             </div>
             <VSpace class="filter-actions flex-wrap">
-              <VButton size="sm" @click="sortModalVisible = true">调整排序</VButton>
+              <VButton size="sm" @click="sortModalVisible = true">{{ t('subscription.list.adjust_sort') }}</VButton>
               <FilterCleanButton v-if="hasActiveFilters" @click="resetFilters" />
               <button
                 type="button"
                 class="refresh-button inline-flex items-center justify-center p-1"
-                aria-label="刷新订阅列表"
-                title="刷新"
+                :aria-label="t('subscription.list.refresh')"
+                :title="t('common.actions.refresh')"
                 @click="fetchSubscriptions"
               >
                 <IconRefreshLine :class="{ 'is-refreshing': loading }" />
@@ -140,40 +146,47 @@ onMounted(() => {
       </template>
 
       <div v-if="referencesLoading || referencesError" class="reference-alert">
-        <VAlert v-if="referencesLoading" color="info" title="正在加载订阅配置" :closable="false" />
+        <VAlert
+          v-if="referencesLoading"
+          color="info"
+          :title="t('subscription.form.settings_loading')"
+          :closable="false"
+        />
         <VAlert
           v-else
           color="danger"
-          title="订阅配置加载失败"
+          :title="t('subscription.error.settings_load_failed')"
           :description="referencesError"
           :closable="false"
         >
           <template #actions>
-            <VButton size="sm" @click="loadReferences">重试</VButton>
+            <VButton size="sm" @click="loadReferences">{{ t('common.actions.retry') }}</VButton>
           </template>
         </VAlert>
       </div>
 
       <VLoading v-if="loading" />
 
-      <VEmpty v-else-if="loadError" title="订阅加载失败" :message="loadError">
+      <VEmpty v-else-if="loadError" :title="t('subscription.error.load_failed')" :message="loadError">
         <template #actions>
-          <VButton @click="fetchSubscriptions">重试</VButton>
+          <VButton @click="fetchSubscriptions">{{ t('common.actions.retry') }}</VButton>
         </template>
       </VEmpty>
 
       <VEmpty
         v-else-if="subscriptions.length === 0"
-        :title="hasActiveFilters ? '没有符合条件的订阅' : '暂无订阅记录'"
+        :title="hasActiveFilters ? t('subscription.list.empty.no_match') : t('subscription.list.empty.title')"
         :message="
           hasActiveFilters
-            ? '请调整搜索关键字。'
-            : '请前往来源配置，先选择供应商，再进入平台账户新增订阅。'
+            ? t('subscription.list.empty.no_match_help')
+            : t('subscription.list.empty.description')
         "
       >
         <template #actions>
-          <VButton v-if="hasActiveFilters" @click="resetFilters">清除筛选</VButton>
-          <VButton v-else color="neutral" variant="solid" @click="openSources">前往来源配置</VButton>
+          <VButton v-if="hasActiveFilters" @click="resetFilters">{{ t('common.list.clear_filters') }}</VButton>
+          <VButton v-else color="neutral" variant="solid" @click="openSources">
+            {{ t('subscription.list.go_to_sources') }}
+          </VButton>
         </template>
       </VEmpty>
 
@@ -200,7 +213,7 @@ onMounted(() => {
             :total="total"
             :size-options="[10, 20, 50]"
             :show-total="false"
-            size-label="条 / 页"
+            :size-label="t('common.pagination.items_per_page')"
             @update:page="handlePageChange"
             @update:size="handleSizeChange"
           />

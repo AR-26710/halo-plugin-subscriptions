@@ -1,0 +1,19 @@
+apiVersion: v1alpha1
+kind: ConfigMap
+metadata:
+  name: subscription-subscription-localization
+  labels:
+    multilingual.halo.run/resource-manifest: "true"
+    plugin.halo.run/plugin-name: plugin-subscriptions
+data:
+  subscription.yaml: |
+    apiVersion: subscription.plugin.firefly.i/v1alpha1
+    kind: Subscription
+    titleField: provider
+    fields:
+      - key: provider
+        pointer: /spec/provider
+        type: TEXT
+        label: 供应商（历史文本）
+    visibility:
+      publiclyVisible: true

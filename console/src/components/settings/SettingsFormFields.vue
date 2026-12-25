@@ -2,6 +2,7 @@
 import IconField from '@/components/shared/IconField.vue'
 import { SETTINGS_FIELD_VISIBILITY } from '@/domain/settings'
 import type { SettingsFormData, SettingsKind } from '@/domain/settings'
+import { t } from '@/locales'
 import { computed } from 'vue'
 
 const props = defineProps<{
@@ -20,18 +21,18 @@ const visibility = computed(() => SETTINGS_FIELD_VISIBILITY[props.kind])
       v-model="data.name"
       type="text"
       name="name"
-      label="名称"
+      :label="t('common.fields.name')"
       validation="required"
-      :validation-messages="{ required: '请填写名称' }"
+      :validation-messages="{ required: t('common.validation.name_required') }"
     />
     <FormKit
       v-if="visibility.displayName"
       v-model="data.displayName"
       type="text"
       name="displayName"
-      label="显示名称"
+      :label="t('common.fields.display_name')"
       validation="required"
-      :validation-messages="{ required: '请填写显示名称' }"
+      :validation-messages="{ required: t('common.validation.display_name_required') }"
     />
   </div>
 
@@ -40,7 +41,7 @@ const visibility = computed(() => SETTINGS_FIELD_VISIBILITY[props.kind])
     v-model="data.description"
     type="textarea"
     name="description"
-    label="描述"
+    :label="t('common.fields.description')"
     rows="3"
   />
 
@@ -55,8 +56,8 @@ const visibility = computed(() => SETTINGS_FIELD_VISIBILITY[props.kind])
     v-model="data.hidden"
     type="checkbox"
     name="hidden"
-    label="在选择列表中隐藏"
-    help="隐藏后仍可在此页面编辑，已有订阅引用不会被清除。"
+    :label="t('common.fields.hidden')"
+    :help="t('common.form.hidden_help')"
   />
 </template>
 

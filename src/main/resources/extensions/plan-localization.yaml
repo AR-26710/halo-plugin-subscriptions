@@ -1,0 +1,25 @@
+apiVersion: v1alpha1
+kind: ConfigMap
+metadata:
+  name: subscription-plan-localization
+  labels:
+    multilingual.halo.run/resource-manifest: "true"
+    plugin.halo.run/plugin-name: plugin-subscriptions
+data:
+  plan.yaml: |
+    apiVersion: subscription.plugin.firefly.i/v1alpha1
+    kind: Plan
+    titleField: name
+    summaryField: description
+    fields:
+      - key: name
+        pointer: /spec/name
+        type: TEXT
+        label: 套餐名称
+        required: true
+      - key: description
+        pointer: /spec/description
+        type: TEXT
+        label: 套餐描述
+    visibility:
+      publiclyVisible: true

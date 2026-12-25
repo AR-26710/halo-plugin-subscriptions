@@ -1,0 +1,25 @@
+apiVersion: v1alpha1
+kind: ConfigMap
+metadata:
+  name: subscription-model-localization
+  labels:
+    multilingual.halo.run/resource-manifest: "true"
+    plugin.halo.run/plugin-name: plugin-subscriptions
+data:
+  model.yaml: |
+    apiVersion: subscription.plugin.firefly.i/v1alpha1
+    kind: Model
+    titleField: displayName
+    summaryField: description
+    fields:
+      - key: displayName
+        pointer: /spec/displayName
+        type: TEXT
+        label: 商业模式名称
+        required: true
+      - key: description
+        pointer: /spec/description
+        type: TEXT
+        label: 商业模式描述
+    visibility:
+      publiclyVisible: true

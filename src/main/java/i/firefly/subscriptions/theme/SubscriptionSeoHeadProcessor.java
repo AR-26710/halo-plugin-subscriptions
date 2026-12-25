@@ -16,6 +16,7 @@ import org.thymeleaf.processor.element.IElementModelStructureHandler;
 import org.thymeleaf.web.IWebExchange;
 import org.thymeleaf.web.IWebRequest;
 import reactor.core.publisher.Mono;
+import run.halo.app.localization.ResourcePresentationService;
 import run.halo.app.plugin.ReactiveSettingFetcher;
 import run.halo.app.theme.dialect.TemplateHeadProcessor;
 import run.halo.app.theme.router.ModelConst;
@@ -40,6 +41,8 @@ public class SubscriptionSeoHeadProcessor implements TemplateHeadProcessor {
 
     private final ReactiveSettingFetcher settingFetcher;
 
+    private final ResourcePresentationService presentationService;
+
     @Override
     public Mono<Void> process(ITemplateContext context, IModel model, IElementModelStructureHandler structureHandler) {
         var templateId = getTemplateId(context);
@@ -58,18 +61,23 @@ public class SubscriptionSeoHeadProcessor implements TemplateHeadProcessor {
                     if (!setting.isEnabled()) {
                         return Mono.empty();
                     }
-                    try {
-                        injectSeoTags(context, model, templateId);
-                    } catch (Exception e) {
-                        log.warn("Failed to inject SEO tags for template: {}", templateId, e);
-                    }
-                    return Mono.empty();
+                    var sourceUrl = buildCurrentUrl(context);
+                    return presentationService
+                            .presentUrl(sourceUrl)
+                            .defaultIfEmpty(sourceUrl)
+                            .doOnNext(currentUrl -> {
+                                try {
+                                    injectSeoTags(context, model, templateId, currentUrl);
+                                } catch (Exception e) {
+                                    log.warn("Failed to inject SEO tags for template: {}", templateId, e);
+                                }
+                            })
+                            .then();
                 });
     }
 
-    private void injectSeoTags(ITemplateContext context, IModel model, String templateId) {
+    private void injectSeoTags(ITemplateContext context, IModel model, String templateId, String currentUrl) {
         IModelFactory factory = context.getModelFactory();
-        var currentUrl = buildCurrentUrl(context);
         var siteTitle = getSiteTitle(context);
 
         if (LIST_TEMPLATE_ID.equals(templateId)) {

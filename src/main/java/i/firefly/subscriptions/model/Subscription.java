@@ -6,6 +6,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import run.halo.app.extension.AbstractExtension;
 import run.halo.app.extension.GVK;
+import run.halo.app.extension.GroupVersionKind;
 
 /**
  * 订阅记录。
@@ -21,6 +22,9 @@ import run.halo.app.extension.GVK;
         plural = "subscriptions",
         singular = "subscription")
 public class Subscription extends AbstractExtension {
+
+    public static final GroupVersionKind GVK =
+            new GroupVersionKind("subscription.plugin.firefly.i", "v1alpha1", "Subscription");
 
     @Schema(requiredMode = Schema.RequiredMode.REQUIRED)
     private SubscriptionSpec spec;

@@ -7,6 +7,7 @@ import { PAYMENT_TYPE_OPTIONS, RENEWAL_TYPE_OPTIONS } from '@/domain/subscriptio
 import { createEmptyPlanPrice } from '@/domain/settings'
 import type { PlanFormData } from '@/domain/settings'
 import type { Provider } from '@/api/generated'
+import { t } from '@/locales'
 import { VAlert, VButton } from '@halo-dev/components'
 import { computed, onMounted } from 'vue'
 
@@ -25,7 +26,7 @@ const {
 } = useSubscriptionReferences()
 
 const providerOptions = computed(() => [
-  { label: '未设置', value: '' },
+  { label: t('common.not_set'), value: '' },
   ...toNameReferenceOptions(
     references.value.providers,
     data.value.providerId,
@@ -34,7 +35,7 @@ const providerOptions = computed(() => [
 ])
 
 const categoryOptions = computed(() => [
-  { label: '未设置', value: '' },
+  { label: t('common.not_set'), value: '' },
   ...toReferenceOptions(
     references.value.categories,
     data.value.categoryId,
@@ -43,7 +44,7 @@ const categoryOptions = computed(() => [
 ])
 
 const modelOptions = computed(() => [
-  { label: '未设置', value: '' },
+  { label: t('common.not_set'), value: '' },
   ...toReferenceOptions(
     references.value.models,
     data.value.modelId,
@@ -100,16 +101,16 @@ onMounted(() => {
 </script>
 
 <template>
-  <VAlert v-if="referencesLoading" color="info" title="正在加载套餐配置" :closable="false" />
+  <VAlert v-if="referencesLoading" color="info" :title="t('plan.form.settings_loading')" :closable="false" />
   <VAlert
     v-else-if="referencesError"
     color="danger"
-    title="套餐配置加载失败"
+    :title="t('plan.error.settings_load_failed')"
     :description="referencesError"
     :closable="false"
   >
     <template #actions>
-      <VButton size="sm" @click="retryReferences">重试</VButton>
+      <VButton size="sm" @click="retryReferences">{{ t('common.actions.retry') }}</VButton>
     </template>
   </VAlert>
 
@@ -118,19 +119,19 @@ onMounted(() => {
       v-model="data.name"
       type="text"
       name="planName"
-      label="套餐名称"
+      :label="t('plan.fields.name')"
       validation="required"
       maxlength="100"
-      :validation-messages="{ required: '请填写套餐名称' }"
+      :validation-messages="{ required: t('plan.validation.name_required') }"
     />
     <FormKit
       v-if="!props.provider"
       v-model="data.providerId"
       type="select"
       name="planProviderId"
-      label="供应商"
+      :label="t('provider.noun')"
       :options="providerOptions"
-      help="对应订阅来源，用于在订阅表单中按来源筛选套餐"
+      :help="t('plan.form.provider_help')"
     />
   </div>
 
@@ -138,7 +139,7 @@ onMounted(() => {
     v-model="data.description"
     type="textarea"
     name="planDescription"
-    label="套餐描述"
+    :label="t('plan.fields.description')"
     rows="3"
     maxlength="1000"
   />
@@ -148,14 +149,14 @@ onMounted(() => {
       v-model="data.categoryId"
       type="select"
       name="planCategoryId"
-      label="业务分类"
+      :label="t('resource.category')"
       :options="categoryOptions"
     />
     <FormKit
       v-model="data.modelId"
       type="select"
       name="planModelId"
-      label="商业模式"
+      :label="t('resource.model')"
       :options="modelOptions"
     />
   </div>
@@ -165,20 +166,20 @@ onMounted(() => {
       v-model="data.benefitTypes"
       type="select"
       name="planBenefitTypes"
-      label="权益类型"
+      :label="t('resource.benefit_type')"
       :options="benefitTypeOptions"
       multiple
-      help="可多选"
+      :help="t('common.form.multi_select')"
     />
 
     <FormKit
       v-model="data.tags"
       type="select"
       name="planTags"
-      label="套餐标签"
+      :label="t('plan.fields.tags')"
       :options="tagOptions"
       multiple
-      help="可多选"
+      :help="t('common.form.multi_select')"
     />
   </div>
 
@@ -187,14 +188,14 @@ onMounted(() => {
       v-model="data.currency"
       type="select"
       name="planCurrency"
-      label="币种"
+      :label="t('common.fields.currency')"
       :options="CURRENCY_OPTIONS"
     />
     <FormKit
       v-model="data.renewalType"
       type="select"
       name="planRenewalType"
-      label="续费机制"
+      :label="t('plan.fields.renewal_type')"
       :options="RENEWAL_TYPE_OPTIONS"
     />
   </div>
@@ -202,16 +203,16 @@ onMounted(() => {
   <section class="price-section">
     <div class="price-section__header flex flex-wrap items-start justify-between gap-3">
       <div>
-        <span class="price-section__title">计费周期与价格</span>
+        <span class="price-section__title">{{ t('plan.section.billing') }}</span>
         <p class="price-section__hint">
-          同一套餐可配置多个计费周期，添加权益周期时按周期选用，无需为每个周期单独创建模板。
+          {{ t('plan.form.billing_cycles_help') }}
         </p>
       </div>
-      <VButton size="sm" color="neutral" variant="solid" @click="addPrice">添加计费周期</VButton>
+      <VButton size="sm" color="neutral" variant="solid" @click="addPrice">{{ t('plan.action.add_billing_cycle') }}</VButton>
     </div>
 
     <p v-if="data.prices.length === 0" class="price-section__empty">
-      还没有计费周期，请至少添加一个。
+      {{ t('plan.form.billing_cycles_empty') }}
     </p>
 
     <div v-for="(price, index) in data.prices" :key="index" class="price-row">
@@ -220,15 +221,15 @@ onMounted(() => {
           v-model="price.billingCycle"
           type="select"
           :name="`planPriceCycle-${index}`"
-          label="计费周期"
+          :label="t('plan.fields.billing_cycle')"
           :options="BILLING_CYCLE_OPTIONS"
         />
         <FormKit
           v-model="price.standardPrice"
           type="number"
           :name="`planPriceAmount-${index}`"
-          label="标准价格（参考）"
-          placeholder="未记录"
+          :label="t('plan.fields.standard_price')"
+          :placeholder="t('common.state.not_recorded')"
           min="0"
           step="0.01"
         />
@@ -238,7 +239,7 @@ onMounted(() => {
           v-model="price.customInterval"
           type="number"
           :name="`planPriceInterval-${index}`"
-          label="自定义周期数值"
+          :label="t('plan.fields.custom_interval')"
           min="1"
           step="1"
         />
@@ -246,12 +247,12 @@ onMounted(() => {
           v-model="price.customIntervalUnit"
           type="select"
           :name="`planPriceIntervalUnit-${index}`"
-          label="自定义周期单位"
+          :label="t('plan.fields.custom_interval_unit')"
           :options="CUSTOM_INTERVAL_UNIT_OPTIONS"
         />
       </div>
       <VButton size="sm" color="neutral" variant="solid" class="price-row__remove" @click="removePrice(index)">
-        移除
+        {{ t('common.actions.remove') }}
       </VButton>
     </div>
   </section>
@@ -261,17 +262,17 @@ onMounted(() => {
       v-model="data.paymentType"
       type="select"
       name="planPaymentType"
-      label="付款机制"
+      :label="t('plan.fields.payment_type')"
       :options="PAYMENT_TYPE_OPTIONS"
     />
     <FormKit
       v-model="data.tierOrder"
       type="text"
       name="planTierOrder"
-      label="会员等级顺序"
+      :label="t('plan.fields.tier_order')"
       maxlength="50"
-      placeholder="例如：1"
-      help="用于会员等级排序，数字越小越靠前"
+      :placeholder="t('plan.form.tier_order_placeholder')"
+      :help="t('plan.form.tier_order_help')"
     />
   </div>
 
@@ -279,11 +280,11 @@ onMounted(() => {
     v-model="data.includedPlanIds"
     type="select"
     name="planIncludedPlanIds"
-    label="随附会员"
+    :label="t('entitlement.fields.included_memberships')"
     :options="includedPlanOptions"
     multiple
     :disabled="includedPlanOptions.length === 0"
-    help="开通该套餐时会自动生成这些会员的权益周期，例如大会员随附超级会员与豪华黄钻"
+    :help="t('plan.form.included_memberships_help')"
   />
 
   <div class="plan-switches flex flex-wrap items-center py-4">
@@ -291,9 +292,9 @@ onMounted(() => {
       v-model="data.isMembershipTier"
       type="checkbox"
       name="planIsMembershipTier"
-      label="作为会员等级"
+      :label="t('plan.fields.is_membership_tier')"
     />
-    <FormKit v-model="data.isActive" type="checkbox" name="planIsActive" label="当前有效" />
+    <FormKit v-model="data.isActive" type="checkbox" name="planIsActive" :label="t('common.state.active')" />
   </div>
 </template>
 

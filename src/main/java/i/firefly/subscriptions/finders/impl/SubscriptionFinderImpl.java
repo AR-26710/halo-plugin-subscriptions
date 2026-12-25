@@ -31,7 +31,7 @@ import reactor.core.publisher.Mono;
 import run.halo.app.extension.AbstractExtension;
 import run.halo.app.extension.ListOptions;
 import run.halo.app.extension.ListResult;
-import run.halo.app.extension.ReactiveExtensionClient;
+import run.halo.app.extension.ReactivePresentationExtensionClient;
 import run.halo.app.theme.finders.Finder;
 
 /**
@@ -54,9 +54,10 @@ public class SubscriptionFinderImpl implements SubscriptionFinder {
 
     private static final Set<String> SETTLED_STATUSES = Set.of("completed", "refunded", "partially_refunded");
 
-    private final ReactiveExtensionClient reactiveExtensionClient;
+    /** 公开读取边界：在本地化上下文中返回当前语言的展示投影。 */
+    private final ReactivePresentationExtensionClient reactiveExtensionClient;
 
-    public SubscriptionFinderImpl(ReactiveExtensionClient reactiveExtensionClient) {
+    public SubscriptionFinderImpl(ReactivePresentationExtensionClient reactiveExtensionClient) {
         this.reactiveExtensionClient = reactiveExtensionClient;
     }
 

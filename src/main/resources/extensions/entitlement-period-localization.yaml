@@ -1,0 +1,20 @@
+apiVersion: v1alpha1
+kind: ConfigMap
+metadata:
+  name: subscription-entitlement-period-localization
+  labels:
+    multilingual.halo.run/resource-manifest: "true"
+    plugin.halo.run/plugin-name: plugin-subscriptions
+data:
+  entitlement-period.yaml: |
+    apiVersion: subscription.plugin.firefly.i/v1alpha1
+    kind: EntitlementPeriod
+    titleField: name
+    fields:
+      - key: name
+        pointer: /spec/name
+        type: TEXT
+        label: 权益周期名称
+        required: true
+    visibility:
+      publiclyVisible: true

@@ -12,6 +12,7 @@ import {
 } from '@/domain/settings'
 import type { PlanFormData, Resource, SettingsFormData, SettingsKind } from '@/domain/settings'
 import type { Plan, Provider } from '@/api/generated'
+import { t } from '@/locales'
 import { Toast } from '@halo-dev/components'
 import { computed, ref, useTemplateRef } from 'vue'
 import PlanSettingsFields from './PlanSettingsFields.vue'
@@ -36,7 +37,11 @@ const saving = ref(false)
 const isEditing = computed(() => Boolean(props.resource))
 const currentPlanName = computed(() => (props.resource as Plan | undefined)?.metadata.name)
 const config = computed(() => RESOURCE_CONFIGS[props.kind])
-const title = computed(() => `${isEditing.value ? '编辑' : '新增'}${config.value.label}`)
+const title = computed(() =>
+  isEditing.value
+    ? t('settings.action.edit', { label: config.value.label })
+    : t('settings.action.create', { label: config.value.label }),
+)
 
 const formData = ref<SettingsFormData>(
   props.kind !== 'Plan' && props.resource
@@ -57,23 +62,23 @@ function validateForm(): boolean {
   if (props.kind === 'Plan') {
     const data = planForm.value
     if (!data.name.trim()) {
-      Toast.error('请填写套餐名称')
+      Toast.error(t('plan.validation.name_required'))
       return false
     }
     if (data.prices.length === 0) {
-      Toast.error('请至少添加一个计费周期')
+      Toast.error(t('plan.validation.billing_cycle_required'))
       return false
     }
     for (const price of data.prices) {
       const amount = normalizeAmount(price.standardPrice)
       if (amount !== undefined && amount < 0) {
-        Toast.error('标准价格不能小于 0')
+        Toast.error(t('plan.validation.standard_price_negative'))
         return false
       }
       if (price.billingCycle === 'custom') {
         const interval = normalizeAmount(price.customInterval)
         if (interval === undefined || !Number.isInteger(interval) || interval <= 0) {
-          Toast.error('自定义计费周期需填写大于 0 的整数')
+          Toast.error(t('plan.validation.custom_interval_invalid'))
           return false
         }
       }
@@ -84,11 +89,11 @@ function validateForm(): boolean {
   const visibility = SETTINGS_FIELD_VISIBILITY[props.kind]
   const data = formData.value
   if (visibility.name && !data.name.trim()) {
-    Toast.error('请填写名称')
+    Toast.error(t('common.validation.name_required'))
     return false
   }
   if (visibility.displayName && !data.displayName.trim()) {
-    Toast.error('请填写显示名称')
+    Toast.error(t('common.validation.display_name_required'))
     return false
   }
   return true
@@ -109,12 +114,16 @@ async function handleSubmit() {
         formData.value,
       )
     }
-    Toast.success(`${config.value.label}已${isEditing.value ? '更新' : '创建'}`)
+    Toast.success(
+      isEditing.value
+        ? t('settings.toast.updated', { label: config.value.label })
+        : t('settings.toast.created', { label: config.value.label }),
+    )
     emit('saved')
     modal.value?.close()
     emit('close')
   } catch {
-    Toast.error(`${config.value.label}保存失败，请稍后重试。`)
+    Toast.error(t('settings.error.save_failed', { label: config.value.label }))
   } finally {
     saving.value = false
   }

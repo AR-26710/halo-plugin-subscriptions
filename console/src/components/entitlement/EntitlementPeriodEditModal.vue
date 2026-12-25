@@ -9,6 +9,7 @@ import {
   PERIOD_TYPE_OPTIONS,
 } from '@/domain/transaction'
 import type { EntitlementPeriod, EntitlementPeriodSpec } from '@/api/generated'
+import { t } from '@/locales'
 import { Toast } from '@halo-dev/components'
 import { ref, useTemplateRef } from 'vue'
 
@@ -71,19 +72,19 @@ async function handleSubmit() {
 
   const name = data.value.name.trim()
   if (!name) {
-    Toast.error('请填写权益周期名称')
+    Toast.error(t('entitlement.validation.name_required'))
     return
   }
 
   const startDate = toIso(data.value.startDate)
   if (!startDate) {
-    Toast.error('请填写有效的开始时间')
+    Toast.error(t('entitlement.validation.start_invalid_short'))
     return
   }
 
   const endDate = toIso(data.value.endDate)
   if (endDate && new Date(endDate) <= new Date(startDate)) {
-    Toast.error('结束时间必须晚于开始时间')
+    Toast.error(t('entitlement.validation.end_after_start'))
     return
   }
 
@@ -121,16 +122,16 @@ async function handleSubmit() {
           source: updatedSpec.source,
         })
       } catch {
-        Toast.warning('主周期已更新，但随附会员同步失败，请稍后重试。')
+        Toast.warning(t('entitlement.error.included_sync_failed'))
       }
     }
 
-    Toast.success('权益周期已更新')
+    Toast.success(t('entitlement.toast.updated'))
     modal.value?.close()
     emit('saved')
     emit('close')
   } catch {
-    Toast.error('权益周期更新失败，请重试。')
+    Toast.error(t('entitlement.error.update_failed'))
   } finally {
     saving.value = false
   }
@@ -140,7 +141,7 @@ async function handleSubmit() {
 <template>
   <EditingModal
     ref="modal"
-    title="编辑权益周期"
+    :title="t('entitlement.action.edit')"
     :width="800"
     :is-editing="true"
     :saving="saving"
@@ -158,10 +159,10 @@ async function handleSubmit() {
         v-model="data.name"
         type="text"
         name="name"
-        label="权益周期名称"
-        placeholder="例如：11 月权益期"
+        :label="t('entitlement.fields.name')"
+        :placeholder="t('entitlement.form.name_placeholder')"
         validation="required"
-        :validation-messages="{ required: '请填写权益周期名称' }"
+        :validation-messages="{ required: t('entitlement.validation.name_required') }"
         maxlength="100"
       />
 
@@ -170,14 +171,14 @@ async function handleSubmit() {
           v-model="data.periodType"
           type="select"
           name="periodType"
-          label="周期类型"
+          :label="t('entitlement.fields.period_type')"
           :options="PERIOD_TYPE_OPTIONS"
         />
         <FormKit
           v-model="data.source"
           type="select"
           name="source"
-          label="权益来源"
+          :label="t('entitlement.fields.source')"
           :options="PERIOD_SOURCE_OPTIONS"
         />
       </div>
@@ -187,11 +188,16 @@ async function handleSubmit() {
           v-model="data.startDate"
           type="datetime-local"
           name="startDate"
-          label="开始时间"
+          :label="t('entitlement.fields.start_time')"
           validation="required"
-          :validation-messages="{ required: '请填写开始时间' }"
+          :validation-messages="{ required: t('entitlement.validation.start_required') }"
         />
-        <FormKit v-model="data.endDate" type="datetime-local" name="endDate" label="结束时间" />
+        <FormKit
+          v-model="data.endDate"
+          type="datetime-local"
+          name="endDate"
+          :label="t('entitlement.fields.end_time')"
+        />
       </div>
 
       <div class="form-grid form-grid--split">
@@ -199,15 +205,15 @@ async function handleSubmit() {
           v-model="data.status"
           type="select"
           name="status"
-          label="权益状态"
+          :label="t('entitlement.fields.status')"
           :options="ENTITLEMENT_STATUS_OPTIONS"
         />
         <FormKit
           v-model="data.membershipTier"
           type="text"
           name="membershipTier"
-          label="会员等级"
-          placeholder="例如：高级会员"
+          :label="t('entitlement.fields.membership_tier')"
+          :placeholder="t('entitlement.form.membership_tier_placeholder')"
           maxlength="50"
         />
       </div>
@@ -217,17 +223,22 @@ async function handleSubmit() {
           v-model="data.nextBillingDate"
           type="date"
           name="nextBillingDate"
-          label="预计下次扣费"
-          help="选填，仅作为预测参考"
+          :label="t('entitlement.fields.next_charge')"
+          :help="t('entitlement.form.next_charge_help')"
         />
-        <FormKit v-model="data.autoRenew" type="checkbox" name="autoRenew" label="到期后自动续费" />
+        <FormKit
+          v-model="data.autoRenew"
+          type="checkbox"
+          name="autoRenew"
+          :label="t('entitlement.fields.auto_renew')"
+        />
       </div>
 
       <FormKit
         v-model="data.description"
         type="textarea"
         name="description"
-        label="描述"
+        :label="t('common.fields.description')"
         auto-height
         maxlength="1000"
       />

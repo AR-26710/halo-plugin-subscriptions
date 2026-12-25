@@ -26,8 +26,10 @@ import org.springframework.util.StringUtils;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import run.halo.app.extension.AbstractExtension;
+import run.halo.app.extension.ExtensionUtil;
 import run.halo.app.extension.ListOptions;
 import run.halo.app.extension.ReactiveExtensionClient;
+import run.halo.app.extension.Ref;
 import run.halo.app.search.HaloDocument;
 import run.halo.app.search.HaloDocumentsProvider;
 
@@ -56,6 +58,33 @@ public class SubscriptionHaloDocumentsProvider implements HaloDocumentsProvider 
 
     @Override
     public Flux<HaloDocument> fetchAll() {
+        return loadReferenceMaps()
+                .flatMapMany(maps -> reactiveExtensionClient
+                        .listAll(Subscription.class, ACTIVE_RESOURCES, Sort.unsorted())
+                        .map(subscription -> convert(subscription, maps)));
+    }
+
+    @Override
+    public Mono<HaloDocument> fetchByRef(Ref ref) {
+        if (ref == null || !Ref.groupKindEquals(ref, Subscription.GVK)) {
+            return Mono.empty();
+        }
+        var name = ref.getName();
+        if (!StringUtils.hasText(name)) {
+            return Mono.empty();
+        }
+        return reactiveExtensionClient
+                .fetch(Subscription.class, name)
+                .filter(subscription -> !ExtensionUtil.isDeleted(subscription))
+                .flatMap(subscription -> loadReferenceMaps().map(maps -> convert(subscription, maps)));
+    }
+
+    @Override
+    public String getType() {
+        return DOCUMENT_TYPE;
+    }
+
+    private Mono<ReferenceMaps> loadReferenceMaps() {
         return Mono.zip(
                         extensionsByName(Provider.class),
                         extensionsByName(Plan.class),
@@ -68,22 +97,28 @@ public class SubscriptionHaloDocumentsProvider implements HaloDocumentsProvider 
                                 BenefitTypeSpec::getId,
                                 BenefitTypeSpec::getDisplayName),
                         displayNamesBy(Tag.class, Tag::getSpec, TagSpec::getId, TagSpec::getName))
-                .flatMapMany(tuple -> reactiveExtensionClient
-                        .listAll(Subscription.class, ACTIVE_RESOURCES, Sort.unsorted())
-                        .map(subscription -> convert(
-                                subscription,
-                                tuple.getT1(),
-                                tuple.getT2(),
-                                tuple.getT3(),
-                                tuple.getT4(),
-                                tuple.getT5(),
-                                tuple.getT6())));
+                .map(tuple -> new ReferenceMaps(
+                        tuple.getT1(), tuple.getT2(), tuple.getT3(), tuple.getT4(), tuple.getT5(), tuple.getT6()));
     }
 
-    @Override
-    public String getType() {
-        return DOCUMENT_TYPE;
+    private HaloDocument convert(Subscription subscription, ReferenceMaps maps) {
+        return convert(
+                subscription,
+                maps.providers(),
+                maps.plans(),
+                maps.categoryNames(),
+                maps.modelNames(),
+                maps.benefitTypeNames(),
+                maps.tagNames());
     }
+
+    private record ReferenceMaps(
+            Map<String, Provider> providers,
+            Map<String, Plan> plans,
+            Map<String, String> categoryNames,
+            Map<String, String> modelNames,
+            Map<String, String> benefitTypeNames,
+            Map<String, String> tagNames) {}
 
     /** 将订阅资源转换为搜索文档。 */
     HaloDocument convert(
@@ -100,6 +135,7 @@ public class SubscriptionHaloDocumentsProvider implements HaloDocumentsProvider 
         var metadataName = metadata == null ? null : metadata.getName();
 
         haloDoc.setMetadataName(metadataName);
+        haloDoc.setResourceRef(Ref.of(subscription));
         haloDoc.setType(DOCUMENT_TYPE);
         haloDoc.setId(DOCUMENT_TYPE + (metadataName == null ? "" : "-" + metadataName));
 

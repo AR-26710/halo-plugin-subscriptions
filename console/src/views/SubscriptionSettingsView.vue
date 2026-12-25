@@ -13,6 +13,7 @@ import {
   resourceDisplayName,
 } from '@/domain/settings'
 import type { Resource, SettingsKind } from '@/domain/settings'
+import { t } from '@/locales'
 import { Dialog, Toast } from '@halo-dev/components'
 import { onMounted, ref, watch } from 'vue'
 
@@ -54,7 +55,9 @@ async function fetchResources() {
     if (requestId === loadRequestId) {
       resources.value = []
       total.value = 0
-      loadError.value = `${RESOURCE_CONFIGS[kind].label}加载失败，请检查网络后重试。`
+      loadError.value = t('settings.error.load_failed_retry', {
+        label: RESOURCE_CONFIGS[kind].label,
+      })
     }
   } finally {
     if (requestId === loadRequestId) {
@@ -108,26 +111,36 @@ async function handleDelete(resource: Resource) {
   try {
     referenceCount = await countSettingsReferences(kind, resourceBusinessId(resource))
   } catch {
-    Toast.error('引用检查失败，未执行删除，请稍后重试。')
+    Toast.error(t('settings.error.reference_check_failed'))
     return
   }
 
   if (referenceCount > 0) {
-    const referenceLabel = kind === 'Plan' ? '个权益周期' : '个套餐模板'
+    const name = resourceDisplayName(resource)
     Toast.error(
-      `${config.label}「${resourceDisplayName(resource)}」仍被 ${referenceCount} ${referenceLabel}引用，无法删除。`,
+      kind === 'Plan'
+        ? t('settings.error.delete_blocked_by_entitlements', {
+            label: config.label,
+            name,
+            count: referenceCount,
+          })
+        : t('settings.error.delete_blocked_by_plans', {
+            label: config.label,
+            name,
+            count: referenceCount,
+          }),
     )
     return
   }
 
   Dialog.warning({
-    title: `确认删除${config.label}？`,
-    description: `即将删除「${resourceDisplayName(resource)}」，此操作不可恢复。`,
+    title: t('settings.confirm.delete', { label: config.label }),
+    description: t('account.confirm.delete_message', { name: resourceDisplayName(resource) }),
     confirmType: 'danger',
     onConfirm: async () => {
       try {
         await deleteSettingsResource(kind, resource)
-        Toast.success(`${config.label}已删除`)
+        Toast.success(t('settings.toast.deleted', { label: config.label }))
         if (editing.value?.metadata.name === resource.metadata.name) {
           closeModal()
         }
@@ -135,7 +148,7 @@ async function handleDelete(resource: Resource) {
           await fetchResources()
         }
       } catch {
-        Toast.error(`${config.label}删除失败，请稍后重试。`)
+        Toast.error(t('settings.error.delete_failed', { label: config.label }))
       }
     },
   })

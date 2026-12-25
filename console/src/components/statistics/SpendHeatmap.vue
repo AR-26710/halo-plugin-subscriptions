@@ -1,18 +1,28 @@
 <script setup lang="ts">
 import type { SpendHeatmapCell, SpendHeatmapData } from '@/domain/statistics'
+import { getLocale, t } from '@/locales'
 import { formatAmount } from '@/utils/amount'
-import { nextTick, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 
 const props = withDefaults(defineProps<{ data: SpendHeatmapData; currency?: string }>(), {
   currency: 'CNY',
 })
 
-const weekdayLabels = ['周一', '', '周三', '', '周五', '', '周日']
+const weekdayLabels = computed(() => [t('statistics.weekday.mon'), '', t('statistics.weekday.wed'), '', t('statistics.weekday.fri'), '', t('statistics.weekday.sun')])
 const scroller = ref<HTMLElement>()
 
 function cellTitle(cell: SpendHeatmapCell): string {
-  if (cell.future) return `${cell.date} · 未来`
-  return `${cell.date} · ${formatAmount(cell.amount, props.currency)} · ${cell.transactionCount} 笔`
+  if (cell.future) return t('statistics.heatmap.future_day', { date: cell.date })
+  return t('statistics.heatmap.day_tooltip', {
+    date: cell.date,
+    amount: formatAmount(cell.amount, props.currency),
+    count: cell.transactionCount,
+  })
+}
+
+function monthText(month: string): string {
+  const date = new Date(2024, Number(month) - 1, 1)
+  return new Intl.DateTimeFormat(getLocale(), { month: 'short' }).format(date)
 }
 
 async function scrollToLatest() {
@@ -33,7 +43,7 @@ watch(
       class="stat-heat-grid grid w-full"
       :style="{ gridTemplateColumns: `auto repeat(${data.weeks}, minmax(0, 1fr))` }"
       role="img"
-      aria-label="最近一年每日实付热力图"
+      :aria-label="t('statistics.heatmap.description')"
     >
       <span></span>
       <span
@@ -42,7 +52,7 @@ watch(
         class="stat-heat-month"
         :style="{ gridColumn: label.week + 2, gridRow: 1 }"
       >
-        {{ label.label }}月
+        {{ monthText(label.label) }}
       </span>
       <span
         v-for="(day, index) in weekdayLabels"
@@ -63,10 +73,10 @@ watch(
       ></i>
     </div>
     <div class="stat-heat-legend flex items-center justify-end mt-2">
-      少
+      {{ t('statistics.heatmap.less') }}
       <i v-for="level in 5" :key="level" class="stat-heat-cell" :class="`l${level - 1}`"></i>
-      多
-      <span class="stat-heat-legend-note ml-2">未来日期以浅色显示</span>
+      {{ t('statistics.heatmap.more') }}
+      <span class="stat-heat-legend-note ml-2">{{ t('statistics.heatmap.future_hint') }}</span>
     </div>
   </div>
 </template>

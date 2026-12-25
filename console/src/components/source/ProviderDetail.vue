@@ -3,6 +3,7 @@ import type { Account, Provider } from '@/api/generated'
 import ProviderAccountList from '@/components/account/ProviderAccountList.vue'
 import PlatformIcon from '@/components/shared/PlatformIcon.vue'
 import SegmentedTabs, { type Tab } from '@/components/shared/SegmentedTabs.vue'
+import { t } from '@/locales'
 import { VButton, VCard } from '@halo-dev/components'
 import { ref } from 'vue'
 import ProviderPlanList from './ProviderPlanList.vue'
@@ -26,8 +27,8 @@ const emit = defineEmits<{
 }>()
 
 const tabs: Tab[] = [
-  { label: '平台账户', value: 'accounts' },
-  { label: '套餐模板', value: 'plans' },
+  { get label() { return t('account.noun') }, value: 'accounts' },
+  { get label() { return t('plan.noun') }, value: 'plans' },
 ]
 const activeTab = ref('accounts')
 </script>
@@ -37,10 +38,10 @@ const activeTab = ref('accounts')
     <template #header>
       <div class="provider-detail__header flex flex-wrap items-center justify-between gap-3 w-full">
         <div>
-          <h2>供应商详情</h2>
+          <h2>{{ t('provider.detail.title') }}</h2>
         </div>
         <div class="provider-detail__actions flex flex-wrap gap-2">
-          <VButton size="sm" :disabled="deleting" @click="emit('edit', provider)">编辑</VButton>
+          <VButton size="sm" :disabled="deleting" @click="emit('edit', provider)">{{ t('common.actions.edit') }}</VButton>
           <VButton
             size="sm"
             color="danger" variant="ghost"
@@ -48,7 +49,7 @@ const activeTab = ref('accounts')
             :disabled="deleting"
             @click="emit('delete', provider)"
           >
-            删除
+            {{ t('common.actions.delete') }}
           </VButton>
         </div>
       </div>
@@ -60,7 +61,7 @@ const activeTab = ref('accounts')
         <h3>{{ provider.spec.displayName }}</h3>
         <dl class="provider-summary__fields grid gap-3 m-0">
           <div>
-            <dt>官方网站</dt>
+            <dt>{{ t('provider.fields.website') }}</dt>
             <dd>
               <a
                 v-if="provider.spec.website"
@@ -70,13 +71,13 @@ const activeTab = ref('accounts')
               >
                 {{ provider.spec.website }}
               </a>
-              <span v-else>未设置</span>
+              <span v-else>{{ t('common.not_set') }}</span>
             </dd>
           </div>
           <div>
-            <dt>描述</dt>
+            <dt>{{ t('common.fields.description') }}</dt>
             <dd class="provider-summary__description">
-              {{ provider.spec.description || '未设置' }}
+              {{ provider.spec.description || t('common.not_set') }}
             </dd>
           </div>
         </dl>
@@ -85,7 +86,7 @@ const activeTab = ref('accounts')
   </VCard>
 
   <div class="provider-detail__tabs flex min-w-0">
-    <SegmentedTabs v-model="activeTab" :tabs="tabs" aria-label="供应商内容切换" />
+    <SegmentedTabs v-model="activeTab" :tabs="tabs" :aria-label="t('provider.tabs.label')" />
   </div>
 
   <ProviderAccountList

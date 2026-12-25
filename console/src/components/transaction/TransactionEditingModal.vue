@@ -9,6 +9,7 @@ import {
   TRANSACTION_STATUS_OPTIONS,
   TRANSACTION_TYPE_OPTIONS,
 } from '@/domain/transaction'
+import { t } from '@/locales'
 import type {
   Subscription,
   Transaction,
@@ -86,7 +87,7 @@ const data = ref({
 })
 
 const paymentMethodOptions = computed(() => [
-  { label: '未设置', value: '' },
+  { label: t('common.not_set'), value: '' },
   ...toReferenceOptions(
     props.references?.paymentMethods ?? [],
     undefined,
@@ -103,25 +104,25 @@ async function handleSubmit() {
 
   const name = data.value.name.trim()
   if (!name) {
-    Toast.error('请填写交易名称')
+    Toast.error(t('transaction.validation.name_required'))
     return
   }
 
   const originalAmount = normalizeAmount(data.value.originalAmount)
   if (originalAmount === undefined || originalAmount < 0) {
-    Toast.error('请填写有效的原价（优惠前）')
+    Toast.error(t('transaction.validation.original_amount_invalid'))
     return
   }
 
   const actualAmount = normalizeAmount(data.value.actualAmount)
   if (actualAmount !== undefined && actualAmount < 0) {
-    Toast.error('实付金额不能为负数')
+    Toast.error(t('transaction.validation.amount_negative'))
     return
   }
 
   const transactionTime = toIso(data.value.transactionTime)
   if (!transactionTime) {
-    Toast.error('请填写有效的交易时间')
+    Toast.error(t('transaction.validation.time_invalid'))
     return
   }
 
@@ -152,12 +153,12 @@ async function handleSubmit() {
       } as Transaction,
     })
 
-    Toast.success('交易记录已更新')
+    Toast.success(t('transaction.toast.updated'))
     modal.value?.close()
     emit('saved')
     emit('close')
   } catch {
-    Toast.error('交易记录更新失败，请重试。')
+    Toast.error(t('transaction.error.update_failed'))
   } finally {
     saving.value = false
   }
@@ -167,7 +168,7 @@ async function handleSubmit() {
 <template>
   <EditingModal
     ref="modal"
-    title="编辑交易记录"
+    :title="t('transaction.action.edit')"
     :width="800"
     :is-editing="true"
     :saving="saving"
@@ -185,10 +186,10 @@ async function handleSubmit() {
         v-model="data.name"
         type="text"
         name="name"
-        label="交易名称"
-        placeholder="例如：11 月自动续费"
+        :label="t('transaction.fields.name')"
+        :placeholder="t('transaction.form.name_placeholder')"
         validation="required"
-        :validation-messages="{ required: '请填写交易名称' }"
+        :validation-messages="{ required: t('transaction.validation.name_required') }"
         maxlength="100"
       />
 
@@ -197,14 +198,14 @@ async function handleSubmit() {
           v-model="data.transactionType"
           type="select"
           name="transactionType"
-          label="交易类型"
+          :label="t('transaction.fields.type')"
           :options="TRANSACTION_TYPE_OPTIONS"
         />
         <FormKit
           v-model="data.priceType"
           type="select"
           name="priceType"
-          label="价格类型"
+          :label="t('transaction.fields.price_type')"
           :options="PRICE_TYPE_OPTIONS"
         />
       </div>
@@ -214,20 +215,20 @@ async function handleSubmit() {
           v-model="data.originalAmount"
           type="number"
           name="originalAmount"
-          label="原价（优惠前）"
+          :label="t('transaction.fields.original_amount')"
           min="0"
           step="0.01"
           validation="required"
-          :validation-messages="{ required: '请填写原价（优惠前）' }"
+          :validation-messages="{ required: t('transaction.validation.original_amount_required') }"
         />
         <FormKit
           v-model="data.actualAmount"
           type="number"
           name="actualAmount"
-          label="实付金额"
+          :label="t('transaction.fields.amount')"
           min="0"
           step="0.01"
-          help="选填，免费权益填写 0"
+          :help="t('transaction.form.amount_help')"
         />
       </div>
 
@@ -236,16 +237,16 @@ async function handleSubmit() {
           v-model="data.currency"
           type="select"
           name="currency"
-          label="币种"
+          :label="t('common.fields.currency')"
           :options="CURRENCY_OPTIONS"
         />
         <FormKit
           v-model="data.transactionTime"
           type="datetime-local"
           name="transactionTime"
-          label="交易时间"
+          :label="t('transaction.fields.time')"
           validation="required"
-          :validation-messages="{ required: '请填写交易时间' }"
+          :validation-messages="{ required: t('transaction.validation.time_required') }"
         />
       </div>
 
@@ -253,7 +254,7 @@ async function handleSubmit() {
         v-model="data.status"
         type="select"
         name="status"
-        label="交易状态"
+        :label="t('transaction.fields.status')"
         :options="TRANSACTION_STATUS_OPTIONS"
       />
 
@@ -262,15 +263,15 @@ async function handleSubmit() {
           v-model="data.paymentMethod"
           type="select"
           name="paymentMethod"
-          label="付款方式"
+          :label="t('resource.payment_method')"
           :options="paymentMethodOptions"
         />
         <FormKit
           v-model="data.paymentAccount"
           type="text"
           name="paymentAccount"
-          label="付款账户备注"
-          placeholder="例如：招商信用卡"
+          :label="t('transaction.fields.payment_note')"
+          :placeholder="t('account.form.payment_note_placeholder')"
           maxlength="200"
         />
       </div>
@@ -280,16 +281,16 @@ async function handleSubmit() {
           v-model="data.transactionReference"
           type="text"
           name="transactionReference"
-          label="交易参考编号"
-          placeholder="例如：支付单号、订单号"
+          :label="t('transaction.fields.reference')"
+          :placeholder="t('transaction.form.reference_placeholder')"
           maxlength="200"
         />
         <FormKit
           v-model="data.externalTransactionId"
           type="text"
           name="externalTransactionId"
-          label="外部交易 ID"
-          placeholder="例如：PayPal 交易号、Stripe PaymentIntent ID"
+          :label="t('transaction.fields.external_id')"
+          :placeholder="t('transaction.form.external_id_placeholder')"
           maxlength="200"
         />
       </div>
@@ -298,7 +299,7 @@ async function handleSubmit() {
         v-model="data.description"
         type="textarea"
         name="description"
-        label="交易描述"
+        :label="t('transaction.fields.description')"
         auto-height
         maxlength="1000"
       />

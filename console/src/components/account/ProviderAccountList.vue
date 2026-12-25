@@ -2,6 +2,7 @@
 import { accountApiClient, subscriptionApiClient } from '@/api'
 import { getSubscriptionCounts } from '@/api/console'
 import type { Account, Provider } from '@/api/generated'
+import { getLocale, t } from '@/locales'
 import {
   Dialog,
   IconAddCircle,
@@ -47,7 +48,7 @@ let latestRequest = 0
 const providerAccounts = computed(() =>
   props.accounts
     .filter((account) => account.spec.providerId === props.provider.metadata.name)
-    .sort((a, b) => a.spec.name.localeCompare(b.spec.name, 'zh-CN')),
+    .sort((a, b) => a.spec.name.localeCompare(b.spec.name, getLocale())),
 )
 
 async function fetchSubscriptions() {
@@ -61,7 +62,7 @@ async function fetchSubscriptions() {
   } catch {
     if (request === latestRequest) {
       subscriptionCounts.value = new Map()
-      subscriptionsError.value = '账户订阅数量加载失败，请重试。'
+      subscriptionsError.value = t('account.subscriptions.error.count_load_failed')
     }
   } finally {
     if (request === latestRequest) loadingSubscriptions.value = false
@@ -105,7 +106,7 @@ async function handleDelete(account: Account) {
     })
     subscriptionCount = Math.max(data.total || 0, data.items?.length || 0)
   } catch {
-    Toast.error('账户引用检查失败，未执行删除，请稍后重试。')
+    Toast.error(t('account.error.reference_check_failed'))
     deletingName.value = ''
     return
   }
@@ -113,24 +114,27 @@ async function handleDelete(account: Account) {
 
   if (subscriptionCount > 0) {
     Toast.error(
-      `账户「${account.spec.name}」下仍有 ${subscriptionCount} 条订阅，无法删除。请先移除或迁移这些订阅。`,
+      t('account.error.delete_blocked', {
+        name: account.spec.name,
+        count: subscriptionCount,
+      }),
     )
     return
   }
 
   Dialog.warning({
-    title: '确认删除平台账户？',
-    description: `即将删除「${account.spec.name}」，此操作不可恢复。`,
+    title: t('account.confirm.delete'),
+    description: t('account.confirm.delete_message', { name: account.spec.name }),
     confirmType: 'danger',
     onConfirm: async () => {
       deletingName.value = account.metadata.name
       try {
         await accountApiClient.deleteAccount({ name: account.metadata.name })
-        Toast.success('账户已删除')
+        Toast.success(t('account.toast.deleted'))
         emit('reload-references')
         await fetchSubscriptions()
       } catch {
-        Toast.error('账户删除失败，请稍后重试。')
+        Toast.error(t('account.error.delete_failed'))
       } finally {
         deletingName.value = ''
       }
@@ -158,39 +162,49 @@ onBeforeUnmount(() => {
     <template #header>
       <div class="account-list-header flex flex-wrap items-center justify-between gap-3 w-full">
         <div>
-          <h3>平台账户</h3>
-          <p>同一平台账户下可管理多个订阅项目，共 {{ providerAccounts.length }} 个账户</p>
+          <h3>{{ t('account.noun') }}</h3>
+          <p>
+            {{
+              t('account.list.description', {
+                count: providerAccounts.length,
+              })
+            }}
+          </p>
         </div>
         <VButton size="sm" color="neutral" variant="solid" @click="openCreate">
           <template #icon>
             <IconAddCircle />
           </template>
-          新增账户
+          {{ t('account.action.add') }}
         </VButton>
       </div>
     </template>
 
     <VLoading v-if="loading || loadingSubscriptions" />
 
-    <VEmpty v-else-if="error" title="账户加载失败" :message="error">
+    <VEmpty v-else-if="error" :title="t('account.error.load_failed')" :message="error">
       <template #actions>
-        <VButton @click="emit('retry-references')">重试</VButton>
+        <VButton @click="emit('retry-references')">{{ t('common.actions.retry') }}</VButton>
       </template>
     </VEmpty>
 
-    <VEmpty v-else-if="subscriptionsError" title="订阅数量加载失败" :message="subscriptionsError">
+    <VEmpty
+      v-else-if="subscriptionsError"
+      :title="t('account.error.subscription_count_load_failed')"
+      :message="subscriptionsError"
+    >
       <template #actions>
-        <VButton @click="fetchSubscriptions">重试</VButton>
+        <VButton @click="fetchSubscriptions">{{ t('common.actions.retry') }}</VButton>
       </template>
     </VEmpty>
 
     <VEmpty
       v-else-if="providerAccounts.length === 0"
-      title="暂无平台账户"
-      message="先为该供应商创建平台账户，再在账户下新增订阅项目。"
+      :title="t('account.empty.title')"
+      :message="t('account.empty.description')"
     >
       <template #actions>
-        <VButton color="neutral" variant="solid" @click="openCreate">新增账户</VButton>
+        <VButton color="neutral" variant="solid" @click="openCreate">{{ t('account.action.add') }}</VButton>
       </template>
     </VEmpty>
 
@@ -211,26 +225,32 @@ onBeforeUnmount(() => {
           <div class="account-end flex flex-wrap justify-end">
             <VEntityField
               :title="String(subscriptionCounts.get(account.metadata.name) ?? 0)"
-              description="订阅数"
+              :description="t('account.fields.subscription_count')"
             />
-            <VEntityField :title="account.spec.defaultCurrency || 'CNY'" description="默认币种" />
+            <VEntityField
+              :title="account.spec.defaultCurrency || 'CNY'"
+              :description="t('account.fields.default_currency')"
+            />
             <VEntityField
               :title="account.spec.defaultPaymentAccount || '—'"
-              description="默认付款账户"
+              :description="t('account.fields.default_payment_account')"
             />
-            <VEntityField :title="account.spec.notes ? '已填写' : '—'" description="备注" />
+            <VEntityField
+              :title="account.spec.notes ? t('common.state.provided') : '—'"
+              :description="t('common.fields.notes')"
+            />
           </div>
         </template>
 
         <template #dropdownItems>
-          <VDropdownItem @click="openAccount(account)">查看账户</VDropdownItem>
-          <VDropdownItem @click="openEdit(account)">编辑</VDropdownItem>
+          <VDropdownItem @click="openAccount(account)">{{ t('account.action.view') }}</VDropdownItem>
+          <VDropdownItem @click="openEdit(account)">{{ t('common.actions.edit') }}</VDropdownItem>
           <VDropdownItem
             color="danger"
             :disabled="deletingName === account.metadata.name"
             @click="handleDelete(account)"
           >
-            删除
+            {{ t('common.actions.delete') }}
           </VDropdownItem>
         </template>
       </VEntity>

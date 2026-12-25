@@ -3,6 +3,7 @@ import type { Subscription } from '@/api/generated'
 import PlatformIcon from '@/components/shared/PlatformIcon.vue'
 import { accountLabel, planLabel, providerLabel } from '@/domain/references'
 import type { ReferenceNameMaps } from '@/domain/references'
+import { t } from '@/locales'
 import { VDropdownDivider, VDropdownItem, VEntity, VEntityField } from '@halo-dev/components'
 import { computed } from 'vue'
 
@@ -41,8 +42,10 @@ const planName = computed(() =>
   ),
 )
 const detailFields = computed(() => [
-  ...(props.showProvider ? [{ key: 'provider', label: '提供商', value: providerName.value }] : []),
-  ...(accountName.value ? [{ key: 'account', label: '账户', value: accountName.value }] : []),
+  ...(props.showProvider
+    ? [{ key: 'provider', label: t('subscription.fields.provider'), value: providerName.value }]
+    : []),
+  ...(accountName.value ? [{ key: 'account', label: t('common.fields.account'), value: accountName.value }] : []),
 ])
 </script>
 
@@ -77,10 +80,12 @@ const detailFields = computed(() => [
     </template>
 
     <template v-if="!readonly" #dropdownItems>
-      <VDropdownItem @click="emit('view-detail', subscription)">详情</VDropdownItem>
-      <VDropdownItem @click="emit('edit', subscription)">编辑</VDropdownItem>
+      <VDropdownItem @click="emit('view-detail', subscription)">{{ t('common.fields.details') }}</VDropdownItem>
+      <VDropdownItem @click="emit('edit', subscription)">{{ t('common.actions.edit') }}</VDropdownItem>
       <VDropdownDivider />
-      <VDropdownItem color="danger" @click="emit('delete', subscription)">删除</VDropdownItem>
+      <VDropdownItem color="danger" @click="emit('delete', subscription)">
+        {{ t('common.actions.delete') }}
+      </VDropdownItem>
     </template>
   </VEntity>
 </template>

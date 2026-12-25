@@ -1,6 +1,7 @@
 ﻿<script setup lang="ts">
 import ListCardShell from '@/components/shared/ListCardShell.vue'
 import { transactionStatusLabel, transactionTypeLabel, priceTypeLabel } from '@/domain/transaction'
+import { t } from '@/locales'
 import { formatAmount } from '@/utils/amount'
 import { formatDateTime } from '@/utils/date'
 import { VEntity, VEntityContainer, VEntityField, VDropdownItem } from '@halo-dev/components'
@@ -19,7 +20,7 @@ withDefaults(
     loading?: boolean
     emptyMessage?: string
   }>(),
-  { loading: false, emptyMessage: '暂无交易记录' },
+  { loading: false },
 )
 
 const emit = defineEmits<{
@@ -31,7 +32,7 @@ const emit = defineEmits<{
 
 /** 价格类型并入金额列描述，减少行内字段数量。 */
 function amountDescription(transaction: Transaction): string {
-  const base = transaction.spec.transactionType === 'charge' ? '实付' : '金额'
+  const base = transaction.spec.transactionType === 'charge' ? t('transaction.fields.paid') : t('common.fields.amount')
   return transaction.spec.priceType
     ? `${base} · ${priceTypeLabel(transaction.spec.priceType)}`
     : base
@@ -55,14 +56,14 @@ function statusClass(status?: string): string {
 
 <template>
   <ListCardShell
-    title="交易历史"
+    :title="t('subscription.detail.transaction_history')"
     :items="transactions"
     :total="total"
     :page="page"
     :size="size"
     :loading="loading"
-    :empty-message="emptyMessage"
-    unit="条"
+    :empty-message="emptyMessage ?? t('transaction.empty.title')"
+    :unit="t('common.units.items')"
     @update:page="emit('update:page', $event)"
     @update:size="emit('update:size', $event)"
   >
@@ -92,23 +93,23 @@ function statusClass(status?: string): string {
               />
               <VEntityField
                 :title="referenceLabel(names.paymentMethods, tx.spec.paymentMethod, '—')"
-                description="付款方式"
+                :description="t('resource.payment_method')"
               />
               <VEntityField
                 :title="formatDateTime(tx.spec.transactionTime)"
-                description="交易时间"
+                :description="t('transaction.fields.time')"
               />
               <VEntityField
                 :title="transactionStatusLabel(tx.spec.status)"
-                description="状态"
+                :description="t('common.fields.status')"
                 :class="statusClass(tx.spec.status)"
               />
             </div>
           </template>
 
           <template #dropdownItems>
-            <VDropdownItem @click="emit('edit', tx)">编辑</VDropdownItem>
-            <VDropdownItem color="danger" @click="emit('delete', tx)">删除</VDropdownItem>
+            <VDropdownItem @click="emit('edit', tx)">{{ t('common.actions.edit') }}</VDropdownItem>
+            <VDropdownItem color="danger" @click="emit('delete', tx)">{{ t('common.actions.delete') }}</VDropdownItem>
           </template>
         </VEntity>
       </VEntityContainer>

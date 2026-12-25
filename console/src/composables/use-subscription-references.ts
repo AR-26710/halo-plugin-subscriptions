@@ -1,6 +1,7 @@
 import { fetchReferences } from '@/api/console'
 import { createReferenceNameMaps, emptySubscriptionReferences } from '@/domain/references'
 import type { SubscriptionReferences } from '@/domain/references'
+import { t } from '@/locales'
 import { computed, ref } from 'vue'
 
 export function useSubscriptionReferences() {
@@ -31,7 +32,7 @@ export function useSubscriptionReferences() {
       }
     } catch {
       if (request === latestRequest) {
-        error.value = '订阅配置加载失败，请重试。'
+        error.value = t('settings.error.load_failed')
       }
     } finally {
       if (request === latestRequest) {
