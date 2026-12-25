@@ -5,6 +5,7 @@ import IconField from '@/components/shared/IconField.vue'
 import PlatformIcon from '@/components/shared/PlatformIcon.vue'
 import { toNameReferenceOptions } from '@/domain/references'
 import type { SubscriptionReferences } from '@/domain/references'
+import { t } from '@/locales'
 import { Toast, VAlert, VButton } from '@halo-dev/components'
 import { computed, ref } from 'vue'
 
@@ -37,7 +38,7 @@ const data = ref<SubscriptionSpec>({
 
 // Account 选项（基于 metadata.name）
 const accountOptions = computed(() => [
-  { label: '未设置', value: '' },
+  { label: t('common.not_set'), value: '' },
   ...toNameReferenceOptions(
     props.references.accounts.filter(
       (a) => !props.currentProvider || a.spec.providerId === props.currentProvider.metadata.name,
@@ -77,17 +78,17 @@ const availablePlans = computed(() => {
 })
 
 const planOptions = computed(() => [
-  { label: '请选择套餐模板', value: '' },
+  { label: t('subscription.form.plan_placeholder'), value: '' },
   ...toNameReferenceOptions(availablePlans.value, data.value.planId, (item) => item.spec.name),
 ])
 
 const planHelp = computed(() => {
-  if (planLocked.value) return '套餐模板在新增订阅时选择，保存后不可修改'
-  if (scopedPlans.value.length === 0) return '当前供应商下暂无套餐模板，请先前往来源配置创建'
+  if (planLocked.value) return t('subscription.form.plan_help')
+  if (scopedPlans.value.length === 0) return t('subscription.form.plan_empty')
   if (availablePlans.value.length === 0) {
-    return '该账户下可用套餐模板均已被其他订阅使用，请编辑已有订阅或创建新的套餐模板'
+    return t('subscription.form.plan_all_used')
   }
-  return '已隐藏该账户下其他订阅正在使用的套餐模板，保存后不可修改'
+  return t('subscription.form.plan_hidden_help')
 })
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -103,7 +104,7 @@ function handleSubmit() {
     iconImage: data.value.iconImage?.trim() || undefined,
   }
   if (!candidate.planId) {
-    Toast.error('请选择套餐模板')
+    Toast.error(t('subscription.form.plan_placeholder'))
     return
   }
   emit('submit', candidate)
@@ -121,49 +122,54 @@ defineExpose({ submit })
     @submit="handleSubmit"
   >
     <div v-if="referencesLoading || referencesError" class="reference-alert mb-3">
-      <VAlert v-if="referencesLoading" color="info" title="正在加载订阅配置" :closable="false" />
+      <VAlert
+        v-if="referencesLoading"
+        color="info"
+        :title="t('subscription.form.settings_loading')"
+        :closable="false"
+      />
       <VAlert
         v-else
         color="danger"
-        title="订阅配置加载失败"
+        :title="t('subscription.error.settings_load_failed')"
         :description="referencesError"
         :closable="false"
       >
         <template #actions>
-          <VButton size="sm" @click="emit('retry-references')">重试</VButton>
+          <VButton size="sm" @click="emit('retry-references')">{{ t('common.actions.retry') }}</VButton>
         </template>
       </VAlert>
     </div>
 
     <section class="form-section">
-      <h3>基本信息</h3>
+      <h3>{{ t('account.detail.basic_info') }}</h3>
       <IconField
         :image-value="data.iconImage || ''"
-        label="订阅图标"
+        :label="t('subscription.fields.icon')"
         @update:image-value="data.iconImage = $event"
       />
       <FormKit
         v-model="data.planId"
         type="select"
         name="planId"
-        label="套餐模板"
+        :label="t('plan.noun')"
         :options="planOptions"
         :disabled="planLocked"
         validation="required"
-        :validation-messages="{ required: '请选择套餐模板' }"
+        :validation-messages="{ required: t('subscription.form.plan_placeholder') }"
         :help="planHelp"
       />
       <div v-if="currentProvider" class="current-provider flex items-center gap-3 mb-4 p-3">
         <PlatformIcon :image="currentProvider.spec.iconImage" :size="36" />
         <div class="current-provider__content flex flex-col gap-0.5 min-w-0">
-          <span class="current-provider__label">服务提供商</span>
+          <span class="current-provider__label">{{ t('subscription.fields.provider_name') }}</span>
           <strong>{{ currentProvider.spec.displayName }}</strong>
         </div>
       </div>
       <div v-if="currentAccount" class="current-account flex items-center gap-3 mb-4 p-3">
         <AccountAvatar :image="currentAccount.spec.avatarImage" :size="36" />
         <div class="current-account__content flex flex-col gap-0.5 min-w-0">
-          <span class="current-account__label">所属平台账户</span>
+          <span class="current-account__label">{{ t('subscription.fields.account') }}</span>
           <strong>{{ currentAccount.spec.name }}</strong>
         </div>
       </div>
@@ -172,13 +178,13 @@ defineExpose({ submit })
         type="select"
         name="accountId"
         v-model="data.accountId"
-        label="关联账户"
+        :label="t('subscription.fields.linked_account')"
         :options="accountOptions"
         :disabled="accountOptions.length <= 1"
         :help="
           accountOptions.length <= 1
-            ? '暂无账户，请先在来源配置的供应商下创建平台账户。'
-            : '选择使用该订阅的平台账户'
+            ? t('subscription.form.account_empty')
+            : t('subscription.form.account_help')
         "
       />
     </section>

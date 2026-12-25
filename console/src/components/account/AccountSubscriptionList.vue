@@ -6,6 +6,7 @@ import SubscriptionEditingModal from '@/components/subscription/SubscriptionEdit
 import SubscriptionItem from '@/components/subscription/SubscriptionItem.vue'
 import { planLabel } from '@/domain/references'
 import type { ReferenceNameMaps, SubscriptionReferences } from '@/domain/references'
+import { t } from '@/locales'
 import {
   Dialog,
   IconAddCircle,
@@ -72,7 +73,7 @@ async function fetchSubscriptions() {
     if (request === latestRequest) {
       subscriptions.value = []
       total.value = 0
-      loadError.value = '当前账户下的订阅加载失败，请重试。'
+      loadError.value = t('account.subscriptions.error.load_failed')
     }
   } finally {
     if (request === latestRequest) loading.value = false
@@ -129,19 +130,21 @@ async function handleSaved() {
 
 function handleDelete(subscription: Subscription) {
   Dialog.warning({
-    title: '确认删除订阅？',
-    description: `删除「${planLabel(props.names.plans, subscription.spec.planId, subscription.metadata.name)}」后将无法恢复。`,
+    title: t('subscription.confirm.delete'),
+    description: t('common.confirm.delete_irreversible', {
+      name: planLabel(props.names.plans, subscription.spec.planId, subscription.metadata.name),
+    }),
     confirmType: 'danger',
     onConfirm: async () => {
       try {
         await subscriptionApiClient.deleteSubscription({
           name: subscription.metadata.name,
         })
-        Toast.success('订阅已删除')
+        Toast.success(t('subscription.toast.deleted'))
         emit('reload-references')
         await fetchSubscriptions()
       } catch {
-        Toast.error('订阅删除失败，请重试。')
+        Toast.error(t('subscription.error.delete_failed'))
       }
     },
   })
@@ -165,29 +168,33 @@ watch(
     <template #header>
       <div class="subscriptions-header flex flex-wrap items-center justify-between gap-3 w-full">
         <div>
-          <h3>订阅项目</h3>
-          <p>该账户下共 {{ total }} 条订阅</p>
+          <h3>{{ t('account.subscriptions.title') }}</h3>
+          <p>{{ t('account.subscriptions.count', { count: total }) }}</p>
         </div>
         <VButton size="sm" color="neutral" variant="solid" @click="openCreate">
           <template #icon>
             <IconAddCircle />
           </template>
-          新增订阅
+          {{ t('subscription.action.create') }}
         </VButton>
       </div>
     </template>
 
     <VLoading v-if="loading" />
 
-    <VEmpty v-else-if="loadError" title="订阅加载失败" :message="loadError">
+    <VEmpty v-else-if="loadError" :title="t('subscription.error.load_failed')" :message="loadError">
       <template #actions>
-        <VButton @click="fetchSubscriptions">重试</VButton>
+        <VButton @click="fetchSubscriptions">{{ t('common.actions.retry') }}</VButton>
       </template>
     </VEmpty>
 
-    <VEmpty v-else-if="total === 0" title="暂无订阅" message="为该平台账户新增第一条订阅项目。">
+    <VEmpty
+      v-else-if="total === 0"
+      :title="t('subscription.empty.title')"
+      :message="t('account.subscriptions.empty')"
+    >
       <template #actions>
-        <VButton color="neutral" variant="solid" @click="openCreate">新增订阅</VButton>
+        <VButton color="neutral" variant="solid" @click="openCreate">{{ t('subscription.action.create') }}</VButton>
       </template>
     </VEmpty>
 
@@ -206,14 +213,14 @@ watch(
 
     <template #footer>
       <div class="list-footer flex items-center justify-between gap-3">
-        <span>共 {{ total }} 条订阅</span>
+        <span>{{ t('subscription.list.count', { count: total }) }}</span>
         <VPagination
           :page="page"
           :size="size"
           :total="total"
           :size-options="[10, 20, 50]"
           :show-total="false"
-          size-label="条 / 页"
+          :size-label="t('common.pagination.items_per_page')"
           @update:page="handlePageChange"
           @update:size="handleSizeChange"
         />

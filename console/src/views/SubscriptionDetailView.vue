@@ -17,6 +17,7 @@ import {
   planLabel,
   providerLabel,
 } from '@/domain/references'
+import { t } from '@/locales'
 import { formatAmount } from '@/utils/amount'
 import { formatDateTime } from '@/utils/date'
 import {
@@ -69,10 +70,10 @@ let latestTransactionRequest = 0
 
 type DetailTab = 'periods' | 'transactions'
 
-const detailTabs: Array<Record<string, string>> = [
-  { id: 'periods', label: '权益周期' },
-  { id: 'transactions', label: '交易历史' },
-]
+const detailTabs = computed<Array<Record<string, string>>>(() => [
+  { id: 'periods', label: t('entitlement.noun') },
+  { id: 'transactions', label: t('subscription.detail.transaction_history') },
+])
 const activeTab = ref<DetailTab>('periods')
 
 function handleTabChange(value: string | number) {
@@ -98,16 +99,16 @@ const providerName = computed(() =>
     names.value.providers,
     subscriptionSpec.value?.providerId,
     subscriptionSpec.value?.provider,
-    '未设置',
+    t('common.not_set'),
   ),
 )
 
 const accountName = computed(() =>
-  accountLabel(names.value.accounts, subscriptionSpec.value?.accountId, '未设置'),
+  accountLabel(names.value.accounts, subscriptionSpec.value?.accountId, t('common.not_set')),
 )
 
 const planName = computed(() =>
-  planLabel(names.value.plans, subscriptionSpec.value?.planId, '未设置'),
+  planLabel(names.value.plans, subscriptionSpec.value?.planId, t('common.not_set')),
 )
 
 const createdAt = computed(() => formatDateTime(subscription.value?.metadata.creationTimestamp))
@@ -124,26 +125,26 @@ const upcomingCount = computed(() => summary.value?.upcomingCount ?? 0)
 const spendSummary = computed(() => {
   const groups = summary.value?.spendGroups ?? []
   if (groups.length === 0) {
-    return { value: '—', sub: '暂无已结算交易' }
+    return { value: '—', sub: t('subscription.detail.no_settled_transactions') }
   }
   const count = groups.reduce((sum, group) => sum + group.transactionCount, 0)
   return {
     value: groups.map((group) => formatAmount(group.total, group.currency)).join(' · '),
-    sub: `${count} 笔已结算 · ${groups.length} 种币种`,
+    sub: t('subscription.detail.settled_summary', { count, currencies: groups.length }),
   }
 })
 
 const statItems = computed(() => [
   {
-    label: '生效权益',
+    label: t('subscription.detail.active_entitlements'),
     value: String(activePeriodCount.value),
     suffix: ` / ${summaryPeriodTotal.value}`,
-    sub: '个权益周期',
+    sub: t('entitlement.units.periods'),
     small: false,
     tone: '',
   },
   {
-    label: '累计实付',
+    label: t('subscription.detail.total_paid'),
     value: spendSummary.value.value,
     suffix: '',
     sub: spendSummary.value.sub,
@@ -151,18 +152,18 @@ const statItems = computed(() => [
     tone: '',
   },
   {
-    label: '扣费记录',
+    label: t('subscription.detail.charge_records'),
     value: String(summary.value?.transactionCount ?? 0),
-    suffix: ' 笔',
-    sub: '已登记交易',
+    suffix: ` ${t('common.units.records')}`,
+    sub: t('subscription.detail.recorded_transactions'),
     small: false,
     tone: '',
   },
   {
-    label: '30 天内待处理',
+    label: t('subscription.detail.pending_30_days'),
     value: String(upcomingCount.value),
-    suffix: ' 项',
-    sub: '预计扣费与权益到期',
+    suffix: ` ${t('common.units.entries')}`,
+    sub: t('subscription.detail.upcoming'),
     small: false,
     tone: upcomingCount.value ? 'warning' : '',
   },
@@ -199,7 +200,7 @@ async function fetchPeriodPage() {
     if (request === latestPeriodRequest) {
       periods.value = []
       periodTotal.value = 0
-      error.value = '权益周期加载失败'
+      error.value = t('entitlement.error.load_failed')
     }
   } finally {
     if (request === latestPeriodRequest) periodLoading.value = false
@@ -231,7 +232,7 @@ async function fetchTransactionPage() {
     if (request === latestTransactionRequest) {
       transactions.value = []
       transactionTotal.value = 0
-      error.value = '交易记录加载失败'
+      error.value = t('transaction.error.load_failed')
     }
   } finally {
     if (request === latestTransactionRequest) transactionLoading.value = false
@@ -294,7 +295,7 @@ async function fetchData() {
         goBack()
         return
       }
-      error.value = '订阅详情加载失败'
+      error.value = t('subscription.detail.error.load_failed')
     }
   } finally {
     if (request === latestRequest) loading.value = false
@@ -324,17 +325,19 @@ function handleDeleteSubscription() {
   const target = subscription.value
   if (!target) return
   Dialog.warning({
-    title: '确认删除订阅？',
-    description: `删除「${planName.value}」后将无法恢复，已关联的权益周期与扣费记录会保留。`,
+    title: t('subscription.confirm.delete'),
+    description: t('subscription.confirm.delete_message_keep_related', {
+      plan: planName.value,
+    }),
     confirmType: 'danger',
     onConfirm: async () => {
       try {
         await subscriptionApiClient.deleteSubscription({ name: target.metadata.name })
-        Toast.success('订阅已删除')
+        Toast.success(t('subscription.toast.deleted'))
         subscriptionModalVisible.value = false
         goBack()
       } catch {
-        Toast.error('订阅删除失败，请重试。')
+        Toast.error(t('subscription.error.delete_failed'))
       }
     },
   })
@@ -342,16 +345,16 @@ function handleDeleteSubscription() {
 
 function handleDeleteTransaction(transaction: Transaction) {
   Dialog.warning({
-    title: '确认删除扣费记录？',
-    description: `删除「${transaction.spec.name}」后将无法恢复。`,
+    title: t('subscription.detail.confirm.delete_charge'),
+    description: t('common.confirm.delete_irreversible', { name: transaction.spec.name }),
     confirmType: 'danger',
     onConfirm: async () => {
       try {
         await transactionApiClient.deleteTransaction({ name: transaction.metadata.name })
-        Toast.success('扣费记录已删除')
+        Toast.success(t('subscription.detail.toast.charge_deleted'))
         await fetchData()
       } catch {
-        Toast.error('扣费记录删除失败，请重试。')
+        Toast.error(t('subscription.detail.error.charge_delete_failed'))
       }
     },
   })
@@ -359,18 +362,20 @@ function handleDeleteTransaction(transaction: Transaction) {
 
 function handleDeletePeriod(period: EntitlementPeriod) {
   Dialog.warning({
-    title: '确认删除权益周期？',
+    title: t('entitlement.confirm.delete'),
     description: period.spec.parentPeriodId
-      ? `删除「${period.spec.name}」及其关联的交易历史后将无法恢复。`
-      : `删除「${period.spec.name}」时将一并删除其随附会员的权益周期及关联交易历史，且无法恢复。`,
+      ? t('entitlement.confirm.delete_message', { name: period.spec.name })
+      : t('entitlement.confirm.delete_message_with_included', {
+          name: period.spec.name,
+        }),
     confirmType: 'danger',
     onConfirm: async () => {
       try {
         await deletePeriodCascade(period.metadata.name)
-        Toast.success('权益周期已删除')
+        Toast.success(t('entitlement.toast.deleted'))
         await fetchData()
       } catch {
-        Toast.error('权益周期删除失败，请重试。')
+        Toast.error(t('entitlement.error.delete_failed'))
       }
     },
   })
@@ -399,9 +404,9 @@ onMounted(() => {
           color="neutral" variant="solid"
           @click="periodModalVisible = true"
         >
-          添加权益周期
+          {{ t('entitlement.action.create') }}
         </VButton>
-        <VButton size="sm" color="neutral" variant="solid" @click="goSubscriptions">返回订阅列表</VButton>
+        <VButton size="sm" color="neutral" variant="solid" @click="goSubscriptions">{{ t('subscription.detail.back_to_list') }}</VButton>
       </template>
     </VPageHeader>
 
@@ -411,7 +416,7 @@ onMounted(() => {
 
     <VAlert v-else-if="error" color="danger" :title="error">
       <template #actions>
-        <VButton size="sm" @click="fetchData">重试</VButton>
+        <VButton size="sm" @click="fetchData">{{ t('common.actions.retry') }}</VButton>
       </template>
     </VAlert>
 
@@ -420,15 +425,15 @@ onMounted(() => {
         <VAlert
           v-if="referencesError"
           color="warning"
-          title="订阅配置加载失败"
+          :title="t('subscription.error.settings_load_failed')"
           :description="referencesError"
           :closable="false"
         >
           <template #actions>
-            <VButton size="sm" @click="loadReferences">重试</VButton>
+            <VButton size="sm" @click="loadReferences">{{ t('common.actions.retry') }}</VButton>
           </template>
         </VAlert>
-        <VAlert v-else color="info" title="正在加载订阅配置" :closable="false" />
+        <VAlert v-else color="info" :title="t('subscription.form.settings_loading')" :closable="false" />
       </div>
 
       <div class="detail-layout grid items-start gap-3">
@@ -448,47 +453,47 @@ onMounted(() => {
                 <h2>{{ planName }}</h2>
                 <span class="status-badge inline-flex items-center mt-2" :class="activePeriodCount ? 'is-active' : 'is-idle'">
                   <span class="status-badge__dot"></span>
-                  {{ activePeriodCount ? '有生效权益' : '暂无生效权益' }}
+                  {{ activePeriodCount ? t('subscription.detail.has_active_entitlements') : t('subscription.detail.no_active_entitlements') }}
                 </span>
               </div>
             </div>
 
             <div class="overview-actions flex flex-wrap gap-2 px-4 pb-4">
               <VButton size="sm" color="neutral" variant="solid" @click="subscriptionModalVisible = true">
-                编辑订阅
+                {{ t('subscription.action.edit') }}
               </VButton>
               <VButton v-if="subscription.spec.accountId" size="sm" @click="goAccount">
-                查看账户
+                {{ t('account.action.view') }}
               </VButton>
               <VButton size="sm" color="danger" variant="ghost" @click="handleDeleteSubscription">
-                删除
+                {{ t('common.actions.delete') }}
               </VButton>
             </div>
 
             <section class="overview-section">
-              <h3>订阅信息</h3>
+              <h3>{{ t('subscription.detail.section.info') }}</h3>
               <dl class="info-list grid m-0">
                 <div class="flex flex-col min-w-0">
-                  <dt>所属供应商</dt>
+                  <dt>{{ t('account.fields.provider') }}</dt>
                   <dd>{{ providerName }}</dd>
                 </div>
                 <div class="flex flex-col min-w-0">
-                  <dt>所属平台账户</dt>
+                  <dt>{{ t('subscription.fields.account') }}</dt>
                   <dd>{{ accountName }}</dd>
                 </div>
                 <div class="flex flex-col min-w-0">
-                  <dt>关联套餐</dt>
+                  <dt>{{ t('subscription.fields.plan') }}</dt>
                   <dd>{{ planName }}</dd>
                 </div>
                 <div class="flex flex-col min-w-0">
-                  <dt>创建时间</dt>
+                  <dt>{{ t('common.fields.created_at') }}</dt>
                   <dd>{{ createdAt }}</dd>
                 </div>
               </dl>
             </section>
 
             <section class="overview-section">
-              <h3>订阅概览</h3>
+              <h3>{{ t('subscription.detail.section.overview') }}</h3>
               <div class="stat-grid grid gap-2">
                 <div
                   v-for="item in statItems"

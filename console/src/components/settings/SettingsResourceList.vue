@@ -10,6 +10,7 @@ import {
   resourceInactive,
 } from '@/domain/settings'
 import type { Resource, SettingsKind } from '@/domain/settings'
+import { t } from '@/locales'
 import {
   IconRefreshLine,
   VAlert,
@@ -53,7 +54,9 @@ const emit = defineEmits<{
 const activeConfig = computed(() => RESOURCE_CONFIGS[props.kind])
 
 const resultText = computed(() =>
-  keyword.value.trim() ? `找到 ${props.total} 项` : `共 ${props.total} 项`,
+  keyword.value.trim()
+    ? t('settings.list.found', { count: props.total })
+    : t('settings.list.total', { count: props.total }),
 )
 
 function handleTabChange(value: string | number) {
@@ -82,17 +85,17 @@ function handleTabChange(value: string | number) {
             <div class="search-field flex-1 min-w-0">
               <SearchInput
                 v-model="keyword"
-                :placeholder="`搜索${activeConfig.label}名称或业务 ID`"
+                :placeholder="t('settings.list.search_placeholder', { label: activeConfig.label })"
               />
             </div>
             <VButton color="neutral" variant="solid" :disabled="loading || Boolean(error)" @click="emit('create')">
-              新增{{ activeConfig.label }}
+              {{ t('settings.action.create', { label: activeConfig.label }) }}
             </VButton>
             <button
               type="button"
               class="refresh-button inline-flex shrink-0 items-center justify-center p-1"
-              aria-label="刷新配置列表"
-              title="刷新"
+              :aria-label="t('settings.list.refresh')"
+              :title="t('common.actions.refresh')"
               @click="emit('refresh')"
             >
               <IconRefreshLine :class="{ 'is-refreshing': loading }" />
@@ -104,23 +107,23 @@ function handleTabChange(value: string | number) {
       <VLoading v-if="loading" />
 
       <div v-else-if="error" class="settings-alert">
-        <VAlert color="danger" title="配置加载失败" :description="error" :closable="false">
+        <VAlert color="danger" :title="t('settings.error.load_failed_generic')" :description="error" :closable="false">
           <template #actions>
-            <VButton size="sm" @click="emit('refresh')">重试</VButton>
+            <VButton size="sm" @click="emit('refresh')">{{ t('common.actions.retry') }}</VButton>
           </template>
         </VAlert>
       </div>
 
       <VEmpty
         v-else-if="resources.length === 0"
-        :title="total === 0 ? `暂无${activeConfig.label}` : '没有匹配的配置'"
-        :message="total === 0 ? activeConfig.emptyMessage : '请尝试更换关键词，或清空搜索条件。'"
+        :title="total === 0 ? t('settings.empty.title', { label: activeConfig.label }) : t('settings.empty.no_match')"
+        :message="total === 0 ? activeConfig.emptyMessage : t('settings.empty.no_match_help')"
       >
         <template #actions>
           <VButton v-if="total === 0" color="neutral" variant="solid" @click="emit('create')">
-            新增{{ activeConfig.label }}
+            {{ t('settings.action.create', { label: activeConfig.label }) }}
           </VButton>
-          <VButton v-else @click="keyword = ''">清空搜索</VButton>
+          <VButton v-else @click="keyword = ''">{{ t('settings.action.clear_search') }}</VButton>
         </template>
       </VEmpty>
 
@@ -139,8 +142,8 @@ function handleTabChange(value: string | number) {
               >
                 <template #extra>
                   <div class="resource-tags flex flex-wrap min-w-0">
-                    <VTag v-if="resourceHidden(resource)" class="hidden-badge">已隐藏</VTag>
-                    <VTag v-if="resourceInactive(resource)" class="inactive-badge">已停用</VTag>
+                    <VTag v-if="resourceHidden(resource)" class="hidden-badge">{{ t('common.state.hidden') }}</VTag>
+                    <VTag v-if="resourceInactive(resource)" class="inactive-badge">{{ t('common.state.inactive') }}</VTag>
                   </div>
                 </template>
               </VEntityField>
@@ -148,9 +151,9 @@ function handleTabChange(value: string | number) {
           </template>
 
           <template #dropdownItems>
-            <VDropdownItem @click="emit('edit', resource)">编辑</VDropdownItem>
+            <VDropdownItem @click="emit('edit', resource)">{{ t('common.actions.edit') }}</VDropdownItem>
             <VDropdownDivider />
-            <VDropdownItem color="danger" @click="emit('delete', resource)">删除</VDropdownItem>
+            <VDropdownItem color="danger" @click="emit('delete', resource)">{{ t('common.actions.delete') }}</VDropdownItem>
           </template>
         </VEntity>
       </VEntityContainer>
@@ -164,7 +167,7 @@ function handleTabChange(value: string | number) {
             :total="total"
             :size-options="[10, 20, 50]"
             :show-total="false"
-            size-label="项 / 页"
+            :size-label="t('common.pagination.entries_per_page')"
             @update:page="emit('update:page', $event)"
             @update:size="emit('update:size', $event)"
           />

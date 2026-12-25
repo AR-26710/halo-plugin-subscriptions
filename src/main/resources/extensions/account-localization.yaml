@@ -1,0 +1,20 @@
+apiVersion: v1alpha1
+kind: ConfigMap
+metadata:
+  name: subscription-account-localization
+  labels:
+    multilingual.halo.run/resource-manifest: "true"
+    plugin.halo.run/plugin-name: plugin-subscriptions
+data:
+  account.yaml: |
+    apiVersion: subscription.plugin.firefly.i/v1alpha1
+    kind: Account
+    titleField: name
+    fields:
+      - key: name
+        pointer: /spec/name
+        type: TEXT
+        label: 账户名称
+        required: true
+    visibility:
+      publiclyVisible: true

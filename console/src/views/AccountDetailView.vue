@@ -5,6 +5,7 @@ import AccountDetail from '@/components/account/AccountDetail.vue'
 import AccountEditingModal from '@/components/account/AccountEditingModal.vue'
 import AccountSubscriptionList from '@/components/account/AccountSubscriptionList.vue'
 import { useSubscriptionReferences } from '@/composables/use-subscription-references'
+import { t } from '@/locales'
 import { Dialog, Toast, VAlert, VButton, VEmpty, VLoading, VPageHeader } from '@halo-dev/components'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -74,7 +75,7 @@ async function handleDelete(target: Account) {
     })
     subscriptionCount = Math.max(data.total || 0, data.items?.length || 0)
   } catch {
-    Toast.error('订阅引用检查失败，未执行删除，请稍后重试。')
+    Toast.error(t('account.error.subscription_reference_check_failed'))
     deleting.value = false
     return
   }
@@ -82,23 +83,26 @@ async function handleDelete(target: Account) {
 
   if (subscriptionCount > 0) {
     Toast.error(
-      `账户「${target.spec.name}」下仍有 ${subscriptionCount} 条订阅，无法删除。请先移除或迁移这些订阅。`,
+      t('account.error.delete_blocked', {
+        name: target.spec.name,
+        count: subscriptionCount,
+      }),
     )
     return
   }
 
   Dialog.warning({
-    title: '确认删除平台账户？',
-    description: `即将删除「${target.spec.name}」，此操作不可恢复。`,
+    title: t('account.confirm.delete'),
+    description: t('account.confirm.delete_message', { name: target.spec.name }),
     confirmType: 'danger',
     onConfirm: async () => {
       deleting.value = true
       try {
         await accountApiClient.deleteAccount({ name: target.metadata.name })
-        Toast.success('账户已删除')
+        Toast.success(t('account.toast.deleted'))
         if (!disposed) goBack()
       } catch {
-        Toast.error('账户删除失败，请稍后重试。')
+        Toast.error(t('account.error.delete_failed'))
       } finally {
         if (!disposed) deleting.value = false
       }
@@ -119,25 +123,25 @@ onBeforeUnmount(() => {
   <div class="account-detail-page flex flex-col gap-3 p-2">
     <VPageHeader>
       <template #actions>
-        <VButton size="sm" color="neutral" variant="solid" @click="goBack">返回来源配置</VButton>
+        <VButton size="sm" color="neutral" variant="solid" @click="goBack">{{ t('account.detail.back_to_sources') }}</VButton>
       </template>
     </VPageHeader>
 
     <VLoading v-if="referencesLoading && !initialized" />
 
-    <VAlert v-else-if="referencesError && !account" color="danger" title="账户加载失败">
+    <VAlert v-else-if="referencesError && !account" color="danger" :title="t('account.error.load_failed')">
       <template #actions>
-        <VButton size="sm" @click="reloadReferences">重试</VButton>
+        <VButton size="sm" @click="reloadReferences">{{ t('common.actions.retry') }}</VButton>
       </template>
     </VAlert>
 
     <VEmpty
       v-else-if="initialized && !account"
-      title="账户不存在"
-      message="该平台账户可能已被删除。"
+      :title="t('account.error.not_found')"
+      :message="t('account.error.not_found_message')"
     >
       <template #actions>
-        <VButton @click="goBack">返回来源配置</VButton>
+        <VButton @click="goBack">{{ t('account.detail.back_to_sources') }}</VButton>
       </template>
     </VEmpty>
 

@@ -4,6 +4,7 @@ import type { Subscription } from '@/api/generated'
 import PlatformIcon from '@/components/shared/PlatformIcon.vue'
 import { planLabel } from '@/domain/references'
 import type { ReferenceNameMaps } from '@/domain/references'
+import { t } from '@/locales'
 import { Toast, VButton, VLoading, VModal, VSpace } from '@halo-dev/components'
 import { onMounted, ref } from 'vue'
 import RiDragMove2Line from '~icons/ri/drag-move-2-line'
@@ -40,7 +41,7 @@ async function fetchAllSubscriptions() {
     subscriptions.value = items
   } catch {
     subscriptions.value = []
-    loadError.value = '订阅加载失败，请重试。'
+    loadError.value = t('subscription.error.load_failed_retry')
   } finally {
     loading.value = false
   }
@@ -69,11 +70,11 @@ async function handleSave() {
   saving.value = true
   try {
     await sortSubscriptions(subscriptions.value.map((item) => item.metadata.name))
-    Toast.success('订阅排序已保存')
+    Toast.success(t('subscription.sort.saved'))
     emit('saved')
     modal.value?.close()
   } catch {
-    Toast.error('订阅排序保存失败，请重试。')
+    Toast.error(t('subscription.sort.error'))
   } finally {
     saving.value = false
   }
@@ -87,7 +88,7 @@ onMounted(() => {
 <template>
   <VModal
     ref="modal"
-    title="调整订阅排序"
+    :title="t('subscription.sort.title')"
     :centered="false"
     :mount-to-body="true"
     :width="560"
@@ -97,15 +98,17 @@ onMounted(() => {
 
     <div v-else-if="loadError" class="sort-feedback">
       <p>{{ loadError }}</p>
-      <VButton size="sm" @click="fetchAllSubscriptions">重试</VButton>
+      <VButton size="sm" @click="fetchAllSubscriptions">{{ t('common.actions.retry') }}</VButton>
     </div>
 
     <div v-else-if="subscriptions.length === 0" class="sort-feedback flex flex-col items-center gap-3 py-8">
-      <p>暂无可排序的订阅。</p>
+      <p>{{ t('subscription.sort.empty') }}</p>
     </div>
 
     <div v-else class="sort-list flex flex-col gap-2 max-h-[60vh] overflow-y-auto">
-      <p class="sort-hint">拖拽调整顺序，保存后控制台列表与主题端列表都会按此顺序展示。</p>
+      <p class="sort-hint">
+        {{ t('subscription.sort.help') }}
+      </p>
       <div
         v-for="(subscription, index) in subscriptions"
         :key="subscription.metadata.name"
@@ -136,9 +139,9 @@ onMounted(() => {
           :disabled="loading || Boolean(loadError) || subscriptions.length === 0"
           @click="handleSave"
         >
-          保存
+          {{ t('common.actions.save') }}
         </VButton>
-        <VButton :disabled="saving" @click="modal?.close()">关闭</VButton>
+        <VButton :disabled="saving" @click="modal?.close()">{{ t('common.actions.close') }}</VButton>
       </VSpace>
     </template>
   </VModal>

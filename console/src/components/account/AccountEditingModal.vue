@@ -6,6 +6,7 @@ import EditingModal from '@/components/shared/EditingModal.vue'
 import IconField from '@/components/shared/IconField.vue'
 import { CURRENCY_OPTIONS } from '@/domain/currency'
 import { excludeDeletingResources } from '@/domain/references'
+import { t } from '@/locales'
 import { VAlert } from '@halo-dev/components'
 import { Toast } from '@halo-dev/components'
 import { computed, onMounted, ref, useTemplateRef } from 'vue'
@@ -28,7 +29,7 @@ const loadError = ref('')
 const providers = ref<Provider[]>([])
 
 const isEditing = computed(() => Boolean(props.account))
-const title = computed(() => (isEditing.value ? '编辑平台账户' : '新增平台账户'))
+const title = computed(() => (isEditing.value ? t('account.action.edit') : t('account.action.create')))
 
 function defaultFormData(): AccountSpec {
   return {
@@ -52,7 +53,7 @@ const formData = ref<AccountSpec>({
 })
 
 const providerOptions = computed(() => [
-  { label: '请选择供应商', value: '' },
+  { label: t('account.form.provider_placeholder'), value: '' },
   ...providers.value.map((p) => ({
     label: p.spec.displayName,
     value: p.metadata.name,
@@ -66,7 +67,7 @@ async function loadProviders() {
     const payload = await fetchReferences()
     providers.value = excludeDeletingResources(payload.providers)
   } catch {
-    loadError.value = '供应商列表加载失败，请重试。'
+    loadError.value = t('account.error.providers_load_failed')
   } finally {
     loadingProviders.value = false
   }
@@ -81,11 +82,11 @@ async function handleSubmit() {
 
   const name = formData.value.name.trim()
   if (!name) {
-    Toast.error('请填写账户显示名称')
+    Toast.error(t('account.validation.display_name_required'))
     return
   }
   if (!formData.value.providerId) {
-    Toast.error('请选择所属供应商')
+    Toast.error(t('account.validation.provider_required'))
     return
   }
 
@@ -125,12 +126,12 @@ async function handleSubmit() {
           },
         })
 
-    Toast.success(isEditing.value ? '账户已更新' : '账户已创建')
+    Toast.success(isEditing.value ? t('account.toast.updated') : t('account.toast.created'))
     emit('saved', data, !isEditing.value)
     modal.value?.close()
     emit('close')
   } catch {
-    Toast.error(isEditing.value ? '账户更新失败，请重试。' : '账户创建失败，请重试。')
+    Toast.error(isEditing.value ? t('account.error.update_failed') : t('account.error.create_failed'))
   } finally {
     saving.value = false
   }
@@ -169,10 +170,10 @@ onMounted(() => {
         v-model="formData.name"
         type="text"
         name="name"
-        label="显示名称"
-        placeholder="例如：我的主账号"
+        :label="t('common.fields.display_name')"
+        :placeholder="t('account.form.display_name_placeholder')"
         validation="required"
-        :validation-messages="{ required: '请填写账户显示名称' }"
+        :validation-messages="{ required: t('account.validation.display_name_required') }"
         maxlength="100"
       />
 
@@ -180,33 +181,33 @@ onMounted(() => {
         v-model="formData.providerId"
         type="select"
         name="providerId"
-        label="所属供应商"
+        :label="t('account.fields.provider')"
         :options="providerOptions"
         :disabled="loadingProviders || providers.length === 0"
         :help="
           providers.length === 0 && !loadingProviders
-            ? '暂无供应商，请先在来源配置中创建。'
-            : '选择该账户所属的订阅服务供应商'
+            ? t('account.form.provider_empty')
+            : t('account.form.provider_help')
         "
         validation="required"
-        :validation-messages="{ required: '请选择所属供应商' }"
+        :validation-messages="{ required: t('account.validation.provider_required') }"
       />
 
       <FormKit
         v-model="formData.accountIdentifier"
         type="text"
         name="accountIdentifier"
-        label="账户标识"
-        placeholder="例如：user@example.com 或 13800000000"
-        help="平台账户标识，如邮箱、手机号、用户名或用户 ID"
+        :label="t('account.fields.identifier')"
+        :placeholder="t('account.form.identifier_placeholder')"
+        :help="t('account.form.identifier_help')"
         maxlength="200"
       />
 
       <IconField
         :image-value="formData.avatarImage || ''"
         name="avatarImage"
-        label="账户头像"
-        help="可上传或从附件库选择头像图片。"
+        :label="t('account.fields.avatar')"
+        :help="t('account.form.avatar_help')"
         @update:image-value="formData.avatarImage = $event"
       />
 
@@ -214,7 +215,7 @@ onMounted(() => {
         v-model="formData.profileUrl"
         type="url"
         name="profileUrl"
-        label="个人主页"
+        :label="t('account.fields.profile_url')"
         placeholder="https://platform.com/user/xxx"
         maxlength="500"
       />
@@ -223,7 +224,7 @@ onMounted(() => {
         v-model="formData.description"
         type="textarea"
         name="description"
-        label="描述"
+        :label="t('common.fields.description')"
         rows="3"
         auto-height
         maxlength="1000"
@@ -233,8 +234,8 @@ onMounted(() => {
         v-model="formData.defaultPaymentMethod"
         type="text"
         name="defaultPaymentMethod"
-        label="默认付款方式"
-        placeholder="例如：支付宝 / 微信支付"
+        :label="t('account.fields.default_payment_method')"
+        :placeholder="t('account.form.payment_account_placeholder')"
         maxlength="64"
       />
 
@@ -242,8 +243,8 @@ onMounted(() => {
         v-model="formData.defaultPaymentAccount"
         type="text"
         name="defaultPaymentAccount"
-        label="默认付款账户备注"
-        placeholder="例如：招商信用卡"
+        :label="t('account.fields.payment_account_note')"
+        :placeholder="t('account.form.payment_note_placeholder')"
         maxlength="200"
       />
 
@@ -251,7 +252,7 @@ onMounted(() => {
         v-model="formData.defaultCurrency"
         type="select"
         name="defaultCurrency"
-        label="默认币种"
+        :label="t('account.fields.default_currency')"
         :options="CURRENCY_OPTIONS"
       />
 
@@ -259,15 +260,15 @@ onMounted(() => {
         v-model="formData.tags"
         type="tags"
         name="tags"
-        label="标签"
-        placeholder="按回车添加标签"
+        :label="t('resource.tag')"
+        :placeholder="t('common.form.tags_placeholder')"
       />
 
       <FormKit
         v-model="formData.notes"
         type="textarea"
         name="notes"
-        label="备注"
+        :label="t('common.fields.notes')"
         rows="3"
         auto-height
         maxlength="2000"

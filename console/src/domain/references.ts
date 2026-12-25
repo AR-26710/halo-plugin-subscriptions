@@ -11,6 +11,7 @@ import type {
   Tag,
   Transaction,
 } from '@/api/generated'
+import { t } from '@/locales'
 
 export type ReferenceResourceKind = 'Category' | 'Model' | 'BenefitType' | 'PaymentMethod' | 'Tag'
 
@@ -115,7 +116,7 @@ export function createReferenceNameMaps(references: SubscriptionReferences): Ref
 export function referenceLabel(
   names: ReadonlyMap<string, string>,
   id?: string,
-  emptyLabel = '未设置',
+  emptyLabel: string = t('common.not_set'),
 ): string {
   if (!id) return emptyLabel
   return names.get(id) ?? id
@@ -125,7 +126,7 @@ export function providerLabel(
   names: ReadonlyMap<string, string>,
   providerId?: string,
   legacyProvider?: string,
-  emptyLabel = '未设置',
+  emptyLabel: string = t('common.not_set'),
 ): string {
   const displayName = providerId ? names.get(providerId) : undefined
   return displayName || legacyProvider || providerId || emptyLabel
@@ -134,7 +135,7 @@ export function providerLabel(
 export function accountLabel(
   names: ReadonlyMap<string, string>,
   accountId?: string,
-  emptyLabel: string | null = '未设置',
+  emptyLabel: string | null = t('common.not_set'),
 ): string {
   if (!accountId) return emptyLabel ?? ''
   return names.get(accountId) ?? accountId
@@ -143,7 +144,7 @@ export function accountLabel(
 export function planLabel(
   names: ReadonlyMap<string, string>,
   planId?: string,
-  emptyLabel: string | null = '未设置',
+  emptyLabel: string | null = t('common.not_set'),
 ): string {
   if (!planId) return emptyLabel ?? ''
   return names.get(planId) ?? planId

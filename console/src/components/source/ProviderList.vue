@@ -1,5 +1,6 @@
 ﻿<script setup lang="ts">
 import type { Provider } from '@/api/generated'
+import { t } from '@/locales'
 import { IconAddCircle, VAlert, VButton, VEmpty, VLoading } from '@halo-dev/components'
 import ProviderListItem from './ProviderListItem.vue'
 
@@ -18,17 +19,17 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <section class="provider-list flex flex-col" aria-label="供应商列表">
+  <section class="provider-list flex flex-col" :aria-label="t('provider.list.title')">
     <div class="provider-list__header flex shrink-0 items-center justify-between gap-3">
       <div>
-        <h2>供应商</h2>
-        <p>共 {{ providers.length }} 个</p>
+        <h2>{{ t('provider.noun') }}</h2>
+        <p>{{ t('common.list.total', { count: providers.length }) }}</p>
       </div>
       <VButton size="sm" color="neutral" variant="solid" @click="emit('create')">
         <template #icon>
           <IconAddCircle />
         </template>
-        新增
+        {{ t('common.actions.add') }}
       </VButton>
     </div>
 
@@ -39,22 +40,22 @@ const emit = defineEmits<{
         v-else-if="error"
         class="provider-list__alert"
         color="danger"
-        title="供应商加载失败"
+        :title="t('provider.error.load_failed')"
         :description="error"
         :closable="false"
       >
         <template #actions>
-          <VButton size="sm" @click="emit('retry')">重试</VButton>
+          <VButton size="sm" @click="emit('retry')">{{ t('common.actions.retry') }}</VButton>
         </template>
       </VAlert>
 
       <VEmpty
         v-else-if="providers.length === 0"
-        title="暂无供应商"
-        message="新增供应商后即可管理订阅。"
+        :title="t('provider.empty.title')"
+        :message="t('provider.empty.description')"
       >
         <template #actions>
-          <VButton color="neutral" variant="solid" @click="emit('create')">新增供应商</VButton>
+          <VButton color="neutral" variant="solid" @click="emit('create')">{{ t('provider.action.create') }}</VButton>
         </template>
       </VEmpty>
 

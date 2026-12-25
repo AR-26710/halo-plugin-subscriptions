@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { getDashboardUpcoming } from '@/api/console'
 import type { UpcomingItem } from '@/api/console'
+import { t } from '@/locales'
 import { formatDate } from '@/utils/date'
 import { formatAmount } from '@/utils/amount'
 import { computed, onMounted, ref, watch } from 'vue'
@@ -41,7 +42,7 @@ async function loadData() {
   try {
     items.value = await getDashboardUpcoming(days.value)
   } catch (e) {
-    error.value = e instanceof Error ? e.message : '加载失败'
+    error.value = e instanceof Error ? e.message : t('common.error.load_failed')
   } finally {
     loading.value = false
   }
@@ -60,13 +61,13 @@ function goSubscription(name: string | undefined) {
 }
 
 function kindLabel(kind: string): string {
-  return kind === 'renewal' ? '续费' : '到期'
+  return kind === 'renewal' ? t('dashboard.type.renewal') : t('dashboard.type.expiry')
 }
 
 function daysLeftText(daysLeft: number): string {
-  if (daysLeft === 0) return '今天'
-  if (daysLeft === 1) return '明天'
-  return `${daysLeft} 天后`
+  if (daysLeft === 0) return t('dashboard.time.today')
+  if (daysLeft === 1) return t('dashboard.time.tomorrow')
+  return t('dashboard.time.in_days', { count: daysLeft })
 }
 
 const renewalCount = computed(() =>
@@ -83,7 +84,7 @@ const expiryCount = computed(() =>
       <div class="inline-flex items-center gap-2">
         <RiAlarmWarningLine class="text-base" />
         <div class="text-base font-medium flex-1">
-          {{ config?.title || '即将到期与续费' }}
+          {{ config?.title || t('dashboard.upcoming.title') }}
         </div>
       </div>
     </template>
@@ -92,17 +93,17 @@ const expiryCount = computed(() =>
       <div v-if="items.length > 0" class="flex items-center gap-3 text-xs text-foreground-secondary">
         <span class="inline-flex items-center gap-1.5">
           <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
-          续费 {{ renewalCount }}
+          {{ t('dashboard.metric.renewals', { count: renewalCount }) }}
         </span>
         <span class="inline-flex items-center gap-1.5">
           <span class="w-1.5 h-1.5 rounded-full bg-warning"></span>
-          到期 {{ expiryCount }}
+          {{ t('dashboard.metric.expirations', { count: expiryCount }) }}
         </span>
       </div>
     </template>
 
     <div v-if="previewMode" class="flex items-center justify-center h-40 text-foreground-secondary text-sm">
-      预览模式 · 未来 {{ days }} 天内的订阅事项
+      {{ t('dashboard.mode.preview', { days }) }}
     </div>
 
     <div v-else class="widget-body">
@@ -116,7 +117,9 @@ const expiryCount = computed(() =>
 
       <div v-else-if="items.length === 0" class="flex flex-col items-center justify-center py-10 px-4 text-foreground-secondary text-sm">
         <RiTimeLine class="text-3xl mb-3 opacity-40" />
-        <div class="text-sm text-foreground-secondary">未来 {{ days }} 天内没有需要处理的订阅</div>
+        <div class="text-sm text-foreground-secondary">
+          {{ t('dashboard.empty.no_items', { days }) }}
+        </div>
       </div>
 
       <div v-else class="upcoming-list flex flex-col py-0.5">
@@ -177,7 +180,7 @@ const expiryCount = computed(() =>
           v-if="items.length > 8"
           class="list-footer px-4 py-2"
         >
-          还有 {{ items.length - 8 }} 项未显示
+          {{ t('dashboard.list.more_hidden', { count: items.length - 8 }) }}
         </div>
       </div>
     </div>

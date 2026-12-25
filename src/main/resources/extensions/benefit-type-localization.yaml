@@ -1,0 +1,25 @@
+apiVersion: v1alpha1
+kind: ConfigMap
+metadata:
+  name: subscription-benefit-type-localization
+  labels:
+    multilingual.halo.run/resource-manifest: "true"
+    plugin.halo.run/plugin-name: plugin-subscriptions
+data:
+  benefit-type.yaml: |
+    apiVersion: subscription.plugin.firefly.i/v1alpha1
+    kind: BenefitType
+    titleField: displayName
+    summaryField: description
+    fields:
+      - key: displayName
+        pointer: /spec/displayName
+        type: TEXT
+        label: 权益类型名称
+        required: true
+      - key: description
+        pointer: /spec/description
+        type: TEXT
+        label: 权益类型描述
+    visibility:
+      publiclyVisible: true

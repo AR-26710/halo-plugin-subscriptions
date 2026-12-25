@@ -1,0 +1,25 @@
+apiVersion: v1alpha1
+kind: ConfigMap
+metadata:
+  name: subscription-category-localization
+  labels:
+    multilingual.halo.run/resource-manifest: "true"
+    plugin.halo.run/plugin-name: plugin-subscriptions
+data:
+  category.yaml: |
+    apiVersion: subscription.plugin.firefly.i/v1alpha1
+    kind: Category
+    titleField: displayName
+    summaryField: description
+    fields:
+      - key: displayName
+        pointer: /spec/displayName
+        type: TEXT
+        label: 分类名称
+        required: true
+      - key: description
+        pointer: /spec/description
+        type: TEXT
+        label: 分类描述
+    visibility:
+      publiclyVisible: true

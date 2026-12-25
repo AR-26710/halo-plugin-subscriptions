@@ -3,6 +3,7 @@ import type { Account } from '@/api/generated'
 import type { Provider } from '@/api/generated'
 import AccountAvatar from './AccountAvatar.vue'
 import { providerLabel } from '@/domain/references'
+import { t } from '@/locales'
 import { VButton, VCard } from '@halo-dev/components'
 import { computed } from 'vue'
 
@@ -47,10 +48,12 @@ const hasBasicInfo = computed(
     <template #header>
       <div class="account-detail__header flex flex-wrap items-center justify-between gap-3 w-full">
         <div>
-          <h2>账户详情</h2>
+          <h2>{{ t('nav.account_detail') }}</h2>
         </div>
         <div class="account-detail__actions flex flex-wrap gap-2">
-          <VButton size="sm" :disabled="deleting" @click="emit('edit', account)">编辑</VButton>
+          <VButton size="sm" :disabled="deleting" @click="emit('edit', account)">
+            {{ t('common.actions.edit') }}
+          </VButton>
           <VButton
             size="sm"
             color="danger" variant="ghost"
@@ -58,7 +61,7 @@ const hasBasicInfo = computed(
             :disabled="deleting"
             @click="emit('delete', account)"
           >
-            删除
+            {{ t('common.actions.delete') }}
           </VButton>
         </div>
       </div>
@@ -69,7 +72,7 @@ const hasBasicInfo = computed(
       <div class="account-summary__content flex-1 min-w-0">
         <h3>{{ account.spec.name }}</h3>
         <span class="account-summary__provider" v-if="account.spec.providerId">
-          <span class="account-summary__provider-label">所属供应商：</span>
+          <span class="account-summary__provider-label">{{ t('account.detail.provider') }}</span>
           {{ providerDisplayName }}
         </span>
         <p v-if="account.spec.description" class="account-summary__description">
@@ -80,14 +83,14 @@ const hasBasicInfo = computed(
   </VCard>
 
   <VCard>
-    <h3 class="section-title">基本信息</h3>
+    <h3 class="section-title">{{ t('account.detail.basic_info') }}</h3>
     <dl class="info-grid grid gap-3 m-0">
       <div class="flex flex-col">
-        <dt>账户标识</dt>
-        <dd>{{ account.spec.accountIdentifier || '未设置' }}</dd>
+        <dt>{{ t('account.fields.identifier') }}</dt>
+        <dd>{{ account.spec.accountIdentifier || t('common.not_set') }}</dd>
       </div>
       <div class="flex flex-col">
-        <dt>个人主页</dt>
+        <dt>{{ t('account.fields.profile_url') }}</dt>
         <dd>
           <a
             v-if="account.spec.profileUrl"
@@ -97,34 +100,34 @@ const hasBasicInfo = computed(
           >
             {{ account.spec.profileUrl }}
           </a>
-          <span v-else>未设置</span>
+          <span v-else>{{ t('common.not_set') }}</span>
         </dd>
       </div>
       <div class="flex flex-col">
-        <dt>默认付款方式</dt>
-        <dd>{{ account.spec.defaultPaymentMethod || '未设置' }}</dd>
+        <dt>{{ t('account.fields.default_payment_method') }}</dt>
+        <dd>{{ account.spec.defaultPaymentMethod || t('common.not_set') }}</dd>
       </div>
       <div class="flex flex-col">
-        <dt>默认付款账户</dt>
-        <dd>{{ account.spec.defaultPaymentAccount || '未设置' }}</dd>
+        <dt>{{ t('account.fields.default_payment_account') }}</dt>
+        <dd>{{ account.spec.defaultPaymentAccount || t('common.not_set') }}</dd>
       </div>
       <div class="flex flex-col">
-        <dt>默认币种</dt>
+        <dt>{{ t('account.fields.default_currency') }}</dt>
         <dd>{{ account.spec.defaultCurrency || 'CNY' }}</dd>
       </div>
     </dl>
     <div v-if="tags.length > 0" class="tags-section">
-      <dt>标签</dt>
+      <dt>{{ t('resource.tag') }}</dt>
       <dd class="tags-list flex flex-wrap m-0">
         <span v-for="tag in tags" :key="tag" class="tag-chip">{{ tag }}</span>
       </dd>
     </div>
     <div v-if="account.spec.notes" class="notes-section">
-      <dt>备注</dt>
+      <dt>{{ t('common.fields.notes') }}</dt>
       <dd class="notes-content">{{ account.spec.notes }}</dd>
     </div>
     <p v-if="!hasBasicInfo && tags.length === 0 && !account.spec.notes" class="empty-hint">
-      暂无更多详细信息，可点击"编辑"按钮补充。
+      {{ t('account.detail.empty') }}
     </p>
   </VCard>
 </template>

@@ -1,5 +1,6 @@
 import type { BenefitType, Category, Model, PaymentMethod, Plan, Tag } from '@/api/generated'
 import type { ReferenceResourceKind } from '@/domain/references'
+import { t } from '@/locales'
 
 export type ResourceKind = ReferenceResourceKind
 export type SettingsKind = ResourceKind | 'Plan'
@@ -52,37 +53,37 @@ export interface SettingsFieldVisibility {
   hidden: boolean
 }
 
+function resourceConfig(
+  labelKey: string,
+  generateName: string,
+  emptyMessageKey: string,
+): ResourceConfig {
+  return {
+    get label() {
+      return t(labelKey)
+    },
+    get emptyMessage() {
+      return t(emptyMessageKey)
+    },
+    generateName,
+  }
+}
+
 export const RESOURCE_CONFIGS: Record<SettingsKind, ResourceConfig> = {
-  Category: {
-    label: '业务分类',
-    generateName: 'category-',
-    emptyMessage: '创建业务分类后，可在套餐模板中按分类归档。',
-  },
-  Model: {
-    label: '商业模式',
-    generateName: 'model-',
-    emptyMessage: '创建商业模式后，可在套餐模板中标记套餐方式。',
-  },
-  BenefitType: {
-    label: '权益类型',
-    generateName: 'benefit-type-',
-    emptyMessage: '创建权益类型后，可在套餐模板中记录包含的权益。',
-  },
-  PaymentMethod: {
-    label: '付款方式',
-    generateName: 'payment-method-',
-    emptyMessage: '暂无预置付款方式，请先创建常用的银行卡、支付宝或其他方式。',
-  },
-  Tag: {
-    label: '标签',
-    generateName: 'tag-',
-    emptyMessage: '暂无预置标签，请创建标签以便组织和查找套餐模板。',
-  },
-  Plan: {
-    label: '套餐模板',
-    generateName: 'plan-',
-    emptyMessage: '创建套餐模板后，可在新增订阅时选择并关联。',
-  },
+  Category: resourceConfig('resource.category', 'category-', 'resource.empty.category'),
+  Model: resourceConfig('resource.model', 'model-', 'resource.empty.model'),
+  BenefitType: resourceConfig(
+    'resource.benefit_type',
+    'benefit-type-',
+    'resource.empty.benefit_type',
+  ),
+  PaymentMethod: resourceConfig(
+    'resource.payment_method',
+    'payment-method-',
+    'resource.empty.payment_method',
+  ),
+  Tag: resourceConfig('resource.tag', 'tag-', 'resource.empty.tag'),
+  Plan: resourceConfig('plan.noun', 'plan-', 'resource.empty.plan'),
 }
 
 /** 各资源在套餐模板中的引用字段，用于删除前的引用检查。 */
@@ -94,11 +95,11 @@ export const PLAN_REFERENCE_FIELDS: Partial<Record<SettingsKind, string>> = {
 }
 
 export const RESOURCE_TABS: Array<{ id: SettingsKind; label: string }> = [
-  { id: 'Category', label: '业务分类' },
-  { id: 'Model', label: '商业模式' },
-  { id: 'BenefitType', label: '权益类型' },
-  { id: 'PaymentMethod', label: '付款方式' },
-  { id: 'Tag', label: '标签' },
+  { id: 'Category', get label() { return t('resource.category') } },
+  { id: 'Model', get label() { return t('resource.model') } },
+  { id: 'BenefitType', get label() { return t('resource.benefit_type') } },
+  { id: 'PaymentMethod', get label() { return t('resource.payment_method') } },
+  { id: 'Tag', get label() { return t('resource.tag') } },
 ]
 
 /** 各资源编辑表单中展示的字段。 */

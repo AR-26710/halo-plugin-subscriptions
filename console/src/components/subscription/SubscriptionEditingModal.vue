@@ -3,6 +3,7 @@ import { subscriptionApiClient } from '@/api'
 import type { Account, Provider, Subscription, SubscriptionSpec } from '@/api/generated'
 import EditingModal from '@/components/shared/EditingModal.vue'
 import type { SubscriptionReferences } from '@/domain/references'
+import { t } from '@/locales'
 import { Dialog, Toast } from '@halo-dev/components'
 import { computed, ref, useTemplateRef } from 'vue'
 import SubscriptionForm from './SubscriptionForm.vue'
@@ -32,7 +33,7 @@ const form = useTemplateRef<{ submit: () => void } | null>('form')
 const saving = ref(false)
 
 const isEditing = computed(() => Boolean(props.subscription))
-const title = computed(() => (isEditing.value ? '编辑订阅' : '新增订阅'))
+const title = computed(() => (isEditing.value ? t('subscription.action.edit') : t('subscription.action.create')))
 const planName = computed(() => {
   const subscription = props.subscription
   if (!subscription) return ''
@@ -79,7 +80,7 @@ async function handleSubmit(data: SubscriptionSpec) {
           spec,
         },
       })
-      Toast.success('订阅已更新')
+      Toast.success(t('subscription.toast.updated'))
     } else {
       await subscriptionApiClient.createSubscription({
         subscription: {
@@ -92,13 +93,13 @@ async function handleSubmit(data: SubscriptionSpec) {
           spec,
         },
       })
-      Toast.success('订阅已创建')
+      Toast.success(t('subscription.toast.created'))
     }
     modal.value?.close()
     emit('saved')
     emit('close')
   } catch {
-    Toast.error(isEditing.value ? '订阅更新失败，请重试。' : '订阅创建失败，请重试。')
+    Toast.error(isEditing.value ? t('subscription.error.update_failed') : t('subscription.error.create_failed'))
   } finally {
     saving.value = false
   }
@@ -108,20 +109,20 @@ function handleDelete() {
   const subscription = props.subscription
   if (!subscription) return
   Dialog.warning({
-    title: '确认删除订阅？',
-    description: `删除「${planName.value}」后将无法恢复。`,
+    title: t('subscription.confirm.delete'),
+    description: t('common.confirm.delete_irreversible', { name: planName.value }),
     confirmType: 'danger',
     onConfirm: async () => {
       try {
         await subscriptionApiClient.deleteSubscription({
           name: subscription.metadata.name,
         })
-        Toast.success('订阅已删除')
+        Toast.success(t('subscription.toast.deleted'))
         modal.value?.close()
         emit('saved')
         emit('close')
       } catch {
-        Toast.error('订阅删除失败，请重试。')
+        Toast.error(t('subscription.error.delete_failed'))
       }
     },
   })

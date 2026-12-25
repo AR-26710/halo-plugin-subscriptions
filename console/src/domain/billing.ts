@@ -7,32 +7,33 @@ import type {
   PlanPriceBillingCycleEnum,
   PlanPriceCustomIntervalUnitEnum,
 } from '@/api/generated'
+import { localizedOptions, t } from '@/locales'
 
 export type BillingCycle = PlanPriceBillingCycleEnum
 export type CustomIntervalUnit = PlanPriceCustomIntervalUnitEnum
 
-export const BILLING_CYCLE_OPTIONS: Array<{ label: string; value: BillingCycle }> = [
-  { label: '每周', value: BillingCycleValues.Weekly },
-  { label: '每月', value: BillingCycleValues.Monthly },
-  { label: '每季度', value: BillingCycleValues.Quarterly },
-  { label: '每半年', value: BillingCycleValues.SemiAnnual },
-  { label: '每年', value: BillingCycleValues.Yearly },
-  { label: '每日', value: BillingCycleValues.Daily },
-  { label: '自定义周期', value: BillingCycleValues.Custom },
-  { label: '一次性付款', value: BillingCycleValues.OneTime },
-  { label: '按使用量计费', value: BillingCycleValues.UsageBased },
-  { label: '不规则续费', value: BillingCycleValues.Irregular },
-]
+export const BILLING_CYCLE_OPTIONS: Array<{ label: string; value: BillingCycle }> = localizedOptions([
+  { key: 'billing.cycle.weekly', value: BillingCycleValues.Weekly },
+  { key: 'billing.cycle.monthly', value: BillingCycleValues.Monthly },
+  { key: 'billing.cycle.quarterly', value: BillingCycleValues.Quarterly },
+  { key: 'billing.cycle.semi_annual', value: BillingCycleValues.SemiAnnual },
+  { key: 'billing.cycle.yearly', value: BillingCycleValues.Yearly },
+  { key: 'billing.cycle.daily', value: BillingCycleValues.Daily },
+  { key: 'billing.cycle.custom', value: BillingCycleValues.Custom },
+  { key: 'billing.cycle.one_time', value: BillingCycleValues.OneTime },
+  { key: 'billing.cycle.usage_based', value: BillingCycleValues.UsageBased },
+  { key: 'billing.cycle.irregular', value: BillingCycleValues.Irregular },
+])
 
 export const CUSTOM_INTERVAL_UNIT_OPTIONS: Array<{
   label: string
   value: CustomIntervalUnit
-}> = [
-  { label: '天', value: CustomIntervalUnitValues.Day },
-  { label: '周', value: CustomIntervalUnitValues.Week },
-  { label: '个月', value: CustomIntervalUnitValues.Month },
-  { label: '年', value: CustomIntervalUnitValues.Year },
-]
+}> = localizedOptions([
+  { key: 'billing.unit.day', value: CustomIntervalUnitValues.Day },
+  { key: 'billing.unit.week', value: CustomIntervalUnitValues.Week },
+  { key: 'billing.unit.month', value: CustomIntervalUnitValues.Month },
+  { key: 'billing.unit.year', value: CustomIntervalUnitValues.Year },
+])
 
 export function billingCycleLabel(
   cycle?: string,
@@ -42,11 +43,11 @@ export function billingCycleLabel(
   if (cycle === BillingCycleValues.Custom) {
     const unit = CUSTOM_INTERVAL_UNIT_OPTIONS.find((item) => item.value === customIntervalUnit)
     if (unit && customInterval && customInterval > 0) {
-      return `每 ${customInterval} ${unit.label}`
+      return t('billing.cycle.every', { count: customInterval, unit: unit.label })
     }
-    return '自定义周期'
+    return t('billing.cycle.custom')
   }
-  return BILLING_CYCLE_OPTIONS.find((item) => item.value === cycle)?.label || '未设置'
+  return BILLING_CYCLE_OPTIONS.find((item) => item.value === cycle)?.label || t('common.not_set')
 }
 
 type BillingCyclePlan = Pick<PlanPrice, 'billingCycle' | 'customInterval' | 'customIntervalUnit'>

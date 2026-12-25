@@ -5,6 +5,7 @@ import ProviderDetail from '@/components/source/ProviderDetail.vue'
 import ProviderEditingModal from '@/components/source/ProviderEditingModal.vue'
 import ProviderList from '@/components/source/ProviderList.vue'
 import { useSubscriptionReferences } from '@/composables/use-subscription-references'
+import { t } from '@/locales'
 import { Dialog, Toast, VButton, VEmpty, VLoading } from '@halo-dev/components'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -133,7 +134,7 @@ async function handleDelete(provider: Provider) {
     )
     accountCount = Math.max(accountResult.data.total || 0, accountResult.data.items?.length || 0)
   } catch {
-    Toast.error('供应商引用检查失败，未执行删除，请稍后重试。')
+    Toast.error(t('provider.error.reference_check_failed'))
     deletingName.value = ''
     return
   }
@@ -146,20 +147,29 @@ async function handleDelete(provider: Provider) {
 
   if (referenceCount > 0 || accountCount > 0) {
     Toast.error(
-      `供应商「${provider.spec.displayName}」下仍有 ${accountCount} 个平台账户、${referenceCount} 条订阅，无法删除。请先清理该来源下的账户与订阅。`,
+      t(
+        'provider.error.delete_blocked',
+        {
+          name: provider.spec.displayName,
+          accounts: accountCount,
+          subscriptions: referenceCount,
+        },
+      ),
     )
     return
   }
 
   Dialog.warning({
-    title: '确认删除供应商？',
-    description: `即将删除「${provider.spec.displayName}」，此操作不可恢复，且不会级联删除订阅。`,
+    title: t('provider.confirm.delete'),
+    description: t('provider.confirm.delete_message', {
+      name: provider.spec.displayName,
+    }),
     confirmType: 'danger',
     onConfirm: async () => {
       deletingName.value = providerName
       try {
         await providerApiClient.deleteProvider({ name: providerName })
-        Toast.success('供应商已删除')
+        Toast.success(t('provider.toast.deleted'))
 
         if (!disposed && selectedProviderName.value === providerName) {
           const index = providers.value.findIndex((item) => item.metadata.name === providerName)
@@ -173,7 +183,7 @@ async function handleDelete(provider: Provider) {
         }
         await reloadReferences()
       } catch {
-        Toast.error('供应商删除失败，请稍后重试。')
+        Toast.error(t('provider.error.delete_failed'))
       } finally {
         if (!disposed) deletingName.value = ''
       }
@@ -210,21 +220,23 @@ onBeforeUnmount(() => {
 
       <VEmpty
         v-else-if="referencesError && !currentProvider"
-        title="来源配置加载失败"
+        :title="t('provider.error.sources_load_failed')"
         :message="referencesError"
       >
         <template #actions>
-          <VButton @click="reloadReferences">重试</VButton>
+          <VButton @click="reloadReferences">{{ t('common.actions.retry') }}</VButton>
         </template>
       </VEmpty>
 
       <VEmpty
         v-else-if="initialized && providers.length === 0"
-        title="暂无供应商"
-        message="请先新增供应商，再在供应商下创建平台账户与订阅。"
+        :title="t('provider.empty.title')"
+        :message="t('provider.empty.sources_description')"
       >
         <template #actions>
-          <VButton color="neutral" variant="solid" @click="openCreate">新增供应商</VButton>
+          <VButton color="neutral" variant="solid" @click="openCreate">
+            {{ t('provider.action.create') }}
+          </VButton>
         </template>
       </VEmpty>
 

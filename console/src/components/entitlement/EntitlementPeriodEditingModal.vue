@@ -37,6 +37,7 @@ import {
   PERIOD_SOURCE_OPTIONS,
   PERIOD_TYPE_OPTIONS,
 } from '@/domain/transaction'
+import { t } from '@/locales'
 import { Toast } from '@halo-dev/components'
 import { computed, ref, useTemplateRef, watch } from 'vue'
 
@@ -112,7 +113,7 @@ const initialPlanName =
   ''
 
 const data = ref<PeriodFormData>({
-  name: `${initialPlanName} 权益`,
+  name: t('entitlement.form.plan_entitlement_name', { plan: initialPlanName }),
   planId: props.subscription.spec.planId ?? '',
   planPriceIndex: '0',
   periodType: PeriodTypeEnum.Regular,
@@ -124,7 +125,7 @@ const data = ref<PeriodFormData>({
   nextBillingDate: '',
   autoRenew: false,
   description: '',
-  transactionName: `${initialPlanName} 扣费`,
+  transactionName: t('transaction.form.plan_charge_name', { plan: initialPlanName }),
   originalAmount: undefined,
   actualAmount: undefined,
   currency: normalizeCurrency(),
@@ -145,8 +146,8 @@ const lockedPlanName = computed(
 
 const planUnavailableMessage = computed(() =>
   props.subscription.spec.planId
-    ? '当前订阅的套餐模板不可用，请检查订阅配置或稍后重试'
-    : '当前订阅未设置套餐模板，请先编辑订阅选择套餐模板',
+    ? t('entitlement.error.plan_unavailable')
+    : t('entitlement.error.plan_missing'),
 )
 
 /** 当前套餐声明的随附会员模板，例如大会员随附超级会员与豪华黄钻。 */
@@ -177,13 +178,13 @@ const priceOptions = computed(() => {
       price.billingCycle,
       price.customInterval,
       price.customIntervalUnit,
-    )} · ${currency} ${price.standardPrice ?? '未记录'}`,
+    )} · ${currency} ${price.standardPrice ?? t('common.state.not_recorded')}`,
     value: String(index),
   }))
 })
 
 const paymentMethodOptions = computed(() => [
-  { label: '未设置', value: '' },
+  { label: t('common.not_set'), value: '' },
   ...toReferenceOptions(props.references.paymentMethods, undefined, (item) => item.spec.name),
 ])
 
@@ -260,19 +261,22 @@ const endDateHelp = computed(() => {
   const plan = selectedPlan.value
   if (!plan) return planUnavailableMessage.value
   const price = selectedPrice.value
-  if (!price) return '当前套餐模板未配置计费周期，请手动填写结束时间'
-  if (!data.value.startDate) return '选择开始时间后自动计算，也可手动修改'
+  if (!price) return t('entitlement.error.billing_cycle_missing_manual')
+  if (!data.value.startDate) return t('entitlement.form.end_time_help')
   const cycle = billingCycleLabel(
     price.billingCycle,
     price.customInterval,
     price.customIntervalUnit,
   )
   if (endDateManual.value) {
-    return `已手动修改，与计费周期（${cycle}）的计算结果不同；调整开始时间或计费周期会重新自动计算`
+    return t(
+      'entitlement.form.end_time_manual_help',
+      { cycle },
+    )
   }
   return calculatedEndDate.value
-    ? `根据所选计费周期（${cycle}）自动计算，可手动修改`
-    : `当前计费周期（${cycle}）无法自动计算结束时间，请手动填写`
+    ? t('entitlement.form.end_time_auto_help', { cycle })
+    : t('entitlement.error.billing_cycle_uncomputable', { cycle })
 })
 
 function submit() {
@@ -283,7 +287,7 @@ async function handleSubmit() {
   if (saving.value) return
   const name = data.value.name.trim()
   if (!name) {
-    Toast.error('请填写权益周期名称')
+    Toast.error(t('entitlement.validation.name_required'))
     return
   }
   if (!selectedPlan.value) {
@@ -291,42 +295,42 @@ async function handleSubmit() {
     return
   }
   if (!selectedPrice.value) {
-    Toast.error('当前套餐模板未配置计费周期')
+    Toast.error(t('entitlement.error.billing_cycle_missing'))
     return
   }
   const startDate = toIso(data.value.startDate)
   if (!startDate) {
-    Toast.error('请填写有效的权益开始时间')
+    Toast.error(t('entitlement.validation.start_invalid'))
     return
   }
   const endDate = toIso(data.value.endDate)
   if (!endDate) {
-    Toast.error('请填写有效的权益结束时间')
+    Toast.error(t('entitlement.validation.end_invalid'))
     return
   }
   if (new Date(endDate) <= new Date(startDate)) {
-    Toast.error('结束时间必须晚于开始时间')
+    Toast.error(t('entitlement.validation.end_after_start'))
     return
   }
 
   const transactionName = data.value.transactionName.trim()
   if (!transactionName) {
-    Toast.error('请填写交易名称')
+    Toast.error(t('transaction.validation.name_required'))
     return
   }
   const originalAmount = normalizeAmount(data.value.originalAmount)
   if (originalAmount === undefined || originalAmount < 0) {
-    Toast.error('请填写有效的原价（优惠前）')
+    Toast.error(t('transaction.validation.original_amount_invalid'))
     return
   }
   const actualAmount = normalizeAmount(data.value.actualAmount)
   if (actualAmount !== undefined && actualAmount < 0) {
-    Toast.error('实付金额不能为负数')
+    Toast.error(t('transaction.validation.amount_negative'))
     return
   }
   const transactionTime = toIso(data.value.transactionTime)
   if (!transactionTime) {
-    Toast.error('请填写有效的交易时间')
+    Toast.error(t('transaction.validation.time_invalid'))
     return
   }
 
@@ -372,14 +376,14 @@ async function handleSubmit() {
     .filter((plan) => selectedIncludedPlanIds.value.includes(plan.metadata.name))
     .map<EntitlementPeriodSpec>((plan) => ({
       ...spec,
-      name: `${plan.spec.name}（随附）`,
+      name: t('entitlement.form.plan_included_name', { plan: plan.spec.name }),
       planId: plan.metadata.name,
       membershipTier: plan.spec.name,
       nextBillingDate: undefined,
       estimatedNextBillingAmount: undefined,
       estimatedNextBillingCurrency: undefined,
       autoRenew: false,
-      description: `随附于「${name}」`,
+      description: t('entitlement.fields.included_with', { name }),
     }))
 
   saving.value = true
@@ -394,7 +398,9 @@ async function handleSubmit() {
       )
       if (conflicting) {
         Toast.error(
-          `该账户下已存在使用「${selectedPlan.value?.spec.name ?? data.value.planId}」套餐的订阅，请在该订阅中追加权益周期。`,
+          t('entitlement.error.plan_already_used', {
+            plan: selectedPlan.value?.spec.name ?? data.value.planId,
+          }),
         )
         return
       }
@@ -479,18 +485,18 @@ async function handleSubmit() {
 
     Toast.success(
       includedSpecs.length
-        ? `权益周期、${includedSpecs.length} 个随附会员和扣费记录已创建`
-        : '权益周期和扣费记录已创建',
+        ? t('entitlement.toast.created_with_included', { count: includedSpecs.length })
+        : t('entitlement.toast.created'),
     )
     modal.value?.close()
     emit('saved')
     emit('close')
   } catch {
     if (createdPeriodId.value) {
-      Toast.error('权益周期已创建，但随附会员或扣费记录创建失败，请再次保存以重试。')
+      Toast.error(t('entitlement.error.partial_create'))
       emit('saved')
     } else {
-      Toast.error('权益周期创建失败，请重试。')
+      Toast.error(t('entitlement.error.create_failed'))
     }
   } finally {
     saving.value = false
@@ -501,7 +507,7 @@ async function handleSubmit() {
 <template>
   <EditingModal
     ref="modal"
-    title="添加权益周期"
+    :title="t('entitlement.action.create')"
     :width="800"
     :saving="saving"
     @submit="submit"
@@ -518,10 +524,10 @@ async function handleSubmit() {
         v-model="data.name"
         type="text"
         name="name"
-        label="权益周期名称"
-        placeholder="例如：11 月权益期"
+        :label="t('entitlement.fields.name')"
+        :placeholder="t('entitlement.form.name_placeholder')"
         validation="required"
-        :validation-messages="{ required: '请填写权益周期名称' }"
+        :validation-messages="{ required: t('entitlement.validation.name_required') }"
         maxlength="100"
       />
 
@@ -531,14 +537,14 @@ async function handleSubmit() {
         data-test="locked-plan"
       >
         <div class="locked-plan__content flex flex-col">
-          <span class="locked-plan__label">套餐模板</span>
+          <span class="locked-plan__label">{{ t('plan.noun') }}</span>
           <strong class="locked-plan__name">
-            {{ selectedPlan ? lockedPlanName : '未设置' }}
+            {{ selectedPlan ? lockedPlanName : t('common.not_set') }}
           </strong>
           <span class="locked-plan__hint">
             {{
               selectedPlan
-                ? '在新增订阅时选择，保存后不可修改；按下方计费周期自动计算权益结束时间'
+                ? t('entitlement.form.included_plan_help')
                 : planUnavailableMessage
             }}
           </span>
@@ -550,16 +556,20 @@ async function handleSubmit() {
         v-model="data.planPriceIndex"
         type="select"
         name="planPriceIndex"
-        label="计费周期与价格"
+        :label="t('plan.section.billing')"
         :options="priceOptions"
         :disabled="priceOptions.length === 0"
-        help="选择本次权益对应的计费周期"
+        :help="t('entitlement.form.billing_cycle_help')"
       />
 
       <section v-if="includedPlans.length" class="included-plans">
-        <span class="included-plans__title">随附会员</span>
+        <span class="included-plans__title">{{ t('entitlement.fields.included_memberships') }}</span>
         <p class="included-plans__hint">
-          该套餐开通后会自动创建对应会员的订阅；若账户下已有使用该套餐的订阅，则从该订阅上一周期的结束时间顺延追加，首次开通时与主周期一致。随附会员不额外产生扣费。
+          {{
+            t(
+              'entitlement.form.included_memberships_help',
+            )
+          }}
         </p>
         <FormKit
           v-model="selectedIncludedPlanIds"
@@ -576,14 +586,14 @@ async function handleSubmit() {
           v-model="data.periodType"
           type="select"
           name="periodType"
-          label="周期类型"
+          :label="t('entitlement.fields.period_type')"
           :options="PERIOD_TYPE_OPTIONS"
         />
         <FormKit
           v-model="data.source"
           type="select"
           name="source"
-          label="权益来源"
+          :label="t('entitlement.fields.source')"
           :options="PERIOD_SOURCE_OPTIONS"
         />
       </div>
@@ -593,23 +603,25 @@ async function handleSubmit() {
           v-model="data.startDate"
           type="datetime-local"
           name="startDate"
-          label="开始时间"
+          :label="t('entitlement.fields.start_time')"
           validation="required"
-          :validation-messages="{ required: '请填写开始时间' }"
+          :validation-messages="{ required: t('entitlement.validation.start_required') }"
         />
         <FormKit
           v-model="data.endDate"
           type="datetime-local"
           name="endDate"
-          label="结束时间"
+          :label="t('entitlement.fields.end_time')"
           :help="endDateHelp"
           validation="required"
-          :validation-messages="{ required: '请填写结束时间' }"
+          :validation-messages="{ required: t('entitlement.validation.end_required') }"
         />
       </div>
 
       <div v-if="endDateManual && calculatedEndDate" class="end-date-reset flex justify-end">
-        <button type="button" @click="resetEndDateToCalculated">恢复按计费周期自动计算</button>
+        <button type="button" @click="resetEndDateToCalculated">
+          {{ t('entitlement.action.restore_auto_calculation') }}
+        </button>
       </div>
 
       <div class="form-grid form-grid--split">
@@ -617,15 +629,15 @@ async function handleSubmit() {
           v-model="data.status"
           type="select"
           name="status"
-          label="权益状态"
+          :label="t('entitlement.fields.status')"
           :options="ENTITLEMENT_STATUS_OPTIONS"
         />
         <FormKit
           v-model="data.membershipTier"
           type="text"
           name="membershipTier"
-          label="会员等级"
-          placeholder="例如：高级会员"
+          :label="t('entitlement.fields.membership_tier')"
+          :placeholder="t('entitlement.form.membership_tier_placeholder')"
           maxlength="50"
         />
       </div>
@@ -634,17 +646,22 @@ async function handleSubmit() {
         v-model="data.nextBillingDate"
         type="date"
         name="nextBillingDate"
-        label="预计下次扣费"
-        help="选填，仅作为预测参考"
+        :label="t('entitlement.fields.next_charge')"
+        :help="t('entitlement.form.next_charge_help')"
       />
 
-      <FormKit v-model="data.autoRenew" type="checkbox" name="autoRenew" label="到期后自动续费" />
+      <FormKit
+        v-model="data.autoRenew"
+        type="checkbox"
+        name="autoRenew"
+        :label="t('entitlement.fields.auto_renew')"
+      />
 
       <FormKit
         v-model="data.description"
         type="textarea"
         name="description"
-        label="描述"
+        :label="t('common.fields.description')"
         auto-height
         maxlength="1000"
       />
@@ -653,10 +670,10 @@ async function handleSubmit() {
         v-model="data.transactionName"
         type="text"
         name="transactionName"
-        label="交易名称"
-        placeholder="例如：11 月自动续费"
+        :label="t('transaction.fields.name')"
+        :placeholder="t('transaction.form.name_placeholder')"
         validation="required"
-        :validation-messages="{ required: '请填写交易名称' }"
+        :validation-messages="{ required: t('transaction.validation.name_required') }"
         maxlength="100"
       />
 
@@ -665,21 +682,21 @@ async function handleSubmit() {
           v-model="data.originalAmount"
           type="number"
           name="originalAmount"
-          label="原价（优惠前）"
+          :label="t('transaction.fields.original_amount')"
           min="0"
           step="0.01"
           validation="required"
-          :validation-messages="{ required: '请填写原价（优惠前）' }"
-          help="默认取套餐模板标准价格，可修改"
+          :validation-messages="{ required: t('transaction.validation.original_amount_required') }"
+          :help="t('transaction.form.original_amount_help')"
         />
         <FormKit
           v-model="data.actualAmount"
           type="number"
           name="actualAmount"
-          label="实付金额"
+          :label="t('transaction.fields.amount')"
           min="0"
           step="0.01"
-          help="选填，免费权益填写 0"
+          :help="t('transaction.form.amount_help')"
         />
       </div>
 
@@ -688,16 +705,16 @@ async function handleSubmit() {
           v-model="data.currency"
           type="select"
           name="currency"
-          label="币种"
+          :label="t('common.fields.currency')"
           :options="CURRENCY_OPTIONS"
         />
         <FormKit
           v-model="data.transactionTime"
           type="datetime-local"
           name="transactionTime"
-          label="交易时间"
+          :label="t('transaction.fields.time')"
           validation="required"
-          :validation-messages="{ required: '请填写交易时间' }"
+          :validation-messages="{ required: t('transaction.validation.time_required') }"
         />
       </div>
 
@@ -706,15 +723,15 @@ async function handleSubmit() {
           v-model="data.paymentMethod"
           type="select"
           name="paymentMethod"
-          label="付款方式"
+          :label="t('resource.payment_method')"
           :options="paymentMethodOptions"
         />
         <FormKit
           v-model="data.paymentAccount"
           type="text"
           name="paymentAccount"
-          label="付款账户备注"
-          placeholder="例如：招商信用卡"
+          :label="t('transaction.fields.payment_note')"
+          :placeholder="t('account.form.payment_note_placeholder')"
           maxlength="200"
         />
       </div>
@@ -723,7 +740,7 @@ async function handleSubmit() {
         v-model="data.transactionDescription"
         type="textarea"
         name="transactionDescription"
-        label="交易描述"
+        :label="t('transaction.fields.description')"
         auto-height
         maxlength="1000"
       />

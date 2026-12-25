@@ -1,11 +1,15 @@
 package i.firefly.subscriptions.theme;
 
+import i.firefly.subscriptions.model.Subscription;
 import i.firefly.subscriptions.vo.SubscriptionVo;
 import i.firefly.subscriptions.vo.TransactionVo;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.springframework.util.StringUtils;
+import run.halo.app.extension.GroupVersionKind;
 import run.halo.app.extension.ListResult;
+import run.halo.app.extension.Ref;
 import run.halo.app.theme.router.ModelConst;
 
 /**
@@ -57,6 +61,11 @@ public final class SubscriptionPageModel {
         model.put("subscription", subscription);
         model.put("transactions", transactions == null ? List.of() : transactions);
         model.put(ModelConst.TEMPLATE_ID, TEMPLATE_ID_PREFIX + DETAIL_TEMPLATE_NAME);
+        if (subscription != null && StringUtils.hasText(subscription.getId())) {
+            model.put(
+                    ModelConst.RESOURCE_REFERENCE,
+                    Ref.of(subscription.getId(), GroupVersionKind.fromExtension(Subscription.class)));
+        }
         return model;
     }
 }

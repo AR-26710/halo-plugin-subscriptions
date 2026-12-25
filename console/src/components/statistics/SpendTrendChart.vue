@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { SpendTrendPoint } from '@/domain/statistics'
+import { getLocale, t } from '@/locales'
 import { formatAmount } from '@/utils/amount'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import type { StatMetric } from './types'
@@ -69,8 +70,13 @@ function niceCeiling(value: number): number {
 }
 
 function compact(value: number): string {
-  if (value >= 10_000) return `${Number((value / 10_000).toFixed(1))}万`
-  if (value >= 1_000) return `${Number((value / 1_000).toFixed(1))}k`
+  if (getLocale() === 'zh-CN') {
+    if (value >= 10_000) return `${Number((value / 10_000).toFixed(1))}万`
+    if (value >= 1_000) return `${Number((value / 1_000).toFixed(1))}k`
+  } else {
+    if (value >= 1_000_000) return `${Number((value / 1_000_000).toFixed(1))}M`
+    if (value >= 1_000) return `${Number((value / 1_000).toFixed(1))}k`
+  }
   return Number.isInteger(value) ? String(value) : value.toFixed(1)
 }
 
@@ -87,7 +93,7 @@ const ticks = computed(() =>
 )
 
 function resolveLabel(key: string): string {
-  if (key === '__other__') return '其他'
+  if (key === '__other__') return t('statistics.other')
   return props.labelOf?.(key) ?? key
 }
 
@@ -104,7 +110,7 @@ function segmentsOf(point: SpendTrendPoint): ChartSegment[] {
   const known = segments.reduce((sum, segment) => sum + Math.max(0, segment.value), 0)
   const other = Math.max(0, pointTotal(point) - known)
   if (other > 0) {
-    segments.push({ key: '__other__', label: '其他', value: other, color: STAT_OTHER_COLOR })
+    segments.push({ key: '__other__', label: t('statistics.other'), value: other, color: STAT_OTHER_COLOR })
   }
   return segments
 }
@@ -161,7 +167,9 @@ const tooltipRows = computed(() =>
 )
 
 function formatValue(value: number): string {
-  return props.metric === 'amount' ? formatAmount(value, props.currency) : `${Math.round(value)} 笔`
+  return props.metric === 'amount'
+    ? formatAmount(value, props.currency)
+    : t('statistics.rank.count', { count: Math.round(value) })
 }
 
 function segmentOpacity(key: string): number {
@@ -169,7 +177,7 @@ function segmentOpacity(key: string): number {
 }
 
 const ariaLabel = computed(() =>
-  props.metric === 'amount' ? '月度实付金额趋势' : '月度交易笔数趋势',
+  props.metric === 'amount' ? t('statistics.trend.amount_title') : t('statistics.trend.count_title'),
 )
 </script>
 
@@ -234,7 +242,12 @@ const ariaLabel = computed(() =>
         fill="transparent"
         role="button"
         tabindex="0"
-        :aria-label="`${bar.point.key} 合计 ${formatValue(pointTotal(bar.point))}`"
+        :aria-label="
+          t('statistics.trend.month_total', {
+            month: bar.point.key,
+            amount: formatValue(pointTotal(bar.point)),
+          })
+        "
         @mouseenter="activeKey = bar.point.key"
         @mouseleave="activeKey = undefined"
         @focus="activeKey = bar.point.key"
@@ -251,7 +264,7 @@ const ariaLabel = computed(() =>
         <span class="stat-chart-tooltip-value shrink-0 ml-auto">{{ row.value }}</span>
       </div>
       <div class="stat-chart-tooltip-total flex mt-1 pt-1">
-        <span>合计</span>
+        <span>{{ t('statistics.total') }}</span>
         <span class="stat-chart-tooltip-value shrink-0 ml-auto">{{ formatValue(pointTotal(activeBar.point)) }}</span>
       </div>
     </div>

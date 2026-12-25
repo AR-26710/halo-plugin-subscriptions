@@ -7,7 +7,9 @@ import i.firefly.subscriptions.vo.SubscriptionVo;
 import i.firefly.subscriptions.vo.TransactionVo;
 import java.util.List;
 import org.junit.jupiter.api.Test;
+import run.halo.app.extension.GroupVersionKind;
 import run.halo.app.extension.ListResult;
+import run.halo.app.extension.Ref;
 import run.halo.app.theme.router.ModelConst;
 
 class SubscriptionPageModelTest {
@@ -51,6 +53,9 @@ class SubscriptionPageModelTest {
         assertThat(model).containsEntry("subscription", subscription);
         assertThat(model).containsEntry("transactions", List.of(transaction));
         assertThat(model.get(ModelConst.TEMPLATE_ID)).isEqualTo("plugin:plugin-subscriptions:subscription");
+        assertThat(model.get(ModelConst.RESOURCE_REFERENCE))
+                .isEqualTo(Ref.of(
+                        "sub-1", new GroupVersionKind("subscription.plugin.firefly.i", "v1alpha1", "Subscription")));
     }
 
     @Test

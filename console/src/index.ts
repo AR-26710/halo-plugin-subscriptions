@@ -5,6 +5,7 @@ import { markRaw } from 'vue'
 import RiVipCrownLine from '~icons/ri/vip-crown-line'
 import type { Subscription } from './api/generated'
 import UpcomingSubscriptionsWidget from './components/dashboard/UpcomingSubscriptionsWidget.vue'
+import { t } from './locales'
 
 export default definePlugin({
   components: {},
@@ -18,10 +19,10 @@ export default definePlugin({
           import(/* webpackChunkName: "SubscriptionManager" */ './views/SubscriptionManager.vue'),
         redirect: { name: 'SubscriptionPluginList' },
         meta: {
-          title: '订阅管理',
+          title: t('nav.manager'),
           searchable: true,
           menu: {
-            name: '订阅管理',
+            name: t('nav.manager'),
             group: 'tool',
             icon: markRaw(RiVipCrownLine),
             priority: 0,
@@ -34,7 +35,7 @@ export default definePlugin({
             component: () =>
               import(/* webpackChunkName: "SubscriptionsView" */ './views/SubscriptionsView.vue'),
             meta: {
-              title: '订阅列表',
+              title: t('nav.list'),
               searchable: true,
             },
           },
@@ -46,7 +47,7 @@ export default definePlugin({
                 /* webpackChunkName: "SubscriptionDetailView" */ './views/SubscriptionDetailView.vue'
               ),
             meta: {
-              title: '订阅详情',
+              title: t('nav.detail'),
               searchable: false,
               hidden: true,
             },
@@ -59,7 +60,7 @@ export default definePlugin({
                 /* webpackChunkName: "SubscriptionStatisticsView" */ './views/SubscriptionStatisticsView.vue'
               ),
             meta: {
-              title: '订阅统计',
+              title: t('nav.statistics'),
               searchable: true,
             },
           },
@@ -71,7 +72,7 @@ export default definePlugin({
                 /* webpackChunkName: "SubscriptionSourcesView" */ './views/SubscriptionSourcesView.vue'
               ),
             meta: {
-              title: '来源配置',
+              title: t('nav.sources'),
               searchable: true,
             },
           },
@@ -88,7 +89,7 @@ export default definePlugin({
                 /* webpackChunkName: "AccountDetailView" */ './views/AccountDetailView.vue'
               ),
             meta: {
-              title: '账户详情',
+              title: t('nav.account_detail'),
               searchable: false,
               hidden: true,
             },
@@ -101,7 +102,7 @@ export default definePlugin({
                 /* webpackChunkName: "SubscriptionSettingsView" */ './views/SubscriptionSettingsView.vue'
               ),
             meta: {
-              title: '订阅配置',
+              title: t('nav.settings'),
               searchable: true,
             },
           },
@@ -126,7 +127,7 @@ export default definePlugin({
           resolve: (subject: Extension) => {
             const subscription = subject as Subscription
             return {
-              label: '订阅',
+              label: t('subscription.noun'),
               title: subscription.spec?.planId ?? subscription.metadata.name,
               route: {
                 name: 'SubscriptionPluginDetail',
@@ -142,27 +143,27 @@ export default definePlugin({
         {
           id: 'subscriptions-upcoming',
           component: markRaw(UpcomingSubscriptionsWidget),
-          group: '订阅管理',
+          group: t('nav.manager'),
           configFormKitSchema: [
             {
               $formkit: 'text',
               name: 'title',
-              label: '标题',
-              value: '即将到期与续费',
+              label: t('common.fields.title'),
+              value: t('dashboard.upcoming.title'),
             },
             {
               $formkit: 'number',
               name: 'days',
-              label: '天数窗口',
+              label: t('dashboard.upcoming.field.days'),
               value: 30,
               min: 1,
               max: 365,
               step: 1,
-              help: '显示未来多少天内即将续费或到期的订阅',
+              help: t('dashboard.upcoming.field.days_help'),
             },
           ],
           defaultConfig: {
-            title: '即将到期与续费',
+            title: t('dashboard.upcoming.title'),
             days: 30,
           },
           defaultSize: {

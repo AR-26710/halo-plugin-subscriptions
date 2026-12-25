@@ -1,7 +1,9 @@
 <script setup lang="ts" generic="T">
+import { t } from '@/locales'
 import { VCard, VEmpty, VLoading, VPagination } from '@halo-dev/components'
+import { computed } from 'vue'
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     title: string
     /** 当前页数据，由父组件按后端分页结果传入，骨架不再做本地切片。 */
@@ -17,8 +19,11 @@ withDefaults(
     /** 计数与每页条数的量词，如「个」「条」。 */
     unit?: string
   }>(),
-  { loading: false, emptyMessage: '暂无数据', unit: '条' },
+  { loading: false },
 )
+
+const emptyText = computed(() => props.emptyMessage ?? t('common.empty.no_data'))
+const unitText = computed(() => props.unit ?? t('common.units.items'))
 
 const emit = defineEmits<{
   (event: 'update:page', value: number): void
@@ -50,13 +55,13 @@ function handleSizeChange(value: number) {
 
     <VLoading v-if="loading" />
 
-    <VEmpty v-else-if="total === 0" :title="emptyMessage" />
+    <VEmpty v-else-if="total === 0" :title="emptyText" />
 
     <slot v-else name="default" :items="items" />
 
     <template #footer>
       <div class="list-footer">
-        <span class="result-count">共 {{ total }} {{ unit }}</span>
+        <span class="result-count">{{ t('common.list.total_with_unit', { count: total, unit: unitText }) }}</span>
         <VPagination
           v-if="total > 0"
           :page="page"
@@ -64,7 +69,7 @@ function handleSizeChange(value: number) {
           :total="total"
           :size-options="sizeOptions"
           :show-total="false"
-          :size-label="`${unit} / 页`"
+          :size-label="t('common.pagination.unit_per_page', { unit: unitText })"
           @update:page="handlePageChange"
           @update:size="handleSizeChange"
         />

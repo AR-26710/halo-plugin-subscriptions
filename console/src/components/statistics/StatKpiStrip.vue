@@ -1,11 +1,12 @@
 <script setup lang="ts">
+import { t } from '@/locales'
 import type { KpiItem } from './types'
 
 defineProps<{ items: readonly KpiItem[] }>()
 </script>
 
 <template>
-  <dl class="kpi-strip grid m-0" aria-label="订阅概览">
+  <dl class="kpi-strip grid m-0" :aria-label="t('subscription.detail.section.overview')">
     <div
       v-for="item in items"
       :key="item.label"

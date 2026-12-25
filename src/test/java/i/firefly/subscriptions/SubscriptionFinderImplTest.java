@@ -27,11 +27,11 @@ import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import run.halo.app.extension.ListOptions;
 import run.halo.app.extension.Metadata;
-import run.halo.app.extension.ReactiveExtensionClient;
+import run.halo.app.extension.ReactivePresentationExtensionClient;
 
 class SubscriptionFinderImplTest {
 
-    private final ReactiveExtensionClient client = mock(ReactiveExtensionClient.class);
+    private final ReactivePresentationExtensionClient client = mock(ReactivePresentationExtensionClient.class);
 
     private final SubscriptionFinderImpl finder = new SubscriptionFinderImpl(client);
 
