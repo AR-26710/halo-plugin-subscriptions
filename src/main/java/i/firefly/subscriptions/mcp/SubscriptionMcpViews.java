@@ -3,6 +3,7 @@ package i.firefly.subscriptions.mcp;
 import static org.springframework.util.StringUtils.hasText;
 
 import i.firefly.subscriptions.common.Currencies;
+import i.firefly.subscriptions.common.LocalTimes;
 import i.firefly.subscriptions.model.Account;
 import i.firefly.subscriptions.model.BenefitType;
 import i.firefly.subscriptions.model.Category;
@@ -319,11 +320,11 @@ final class SubscriptionMcpViews {
     }
 
     static String offset(OffsetDateTime value) {
-        return value == null ? null : value.toString();
+        return value == null ? null : LocalTimes.local(value).toString();
     }
 
     static String timestamp(Instant value) {
-        return value == null ? null : value.toString();
+        return value == null ? null : LocalTimes.local(value).toString();
     }
 
     static <T> T lookup(Map<String, T> values, String key) {

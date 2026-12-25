@@ -1,6 +1,7 @@
 package i.firefly.subscriptions.vo;
 
 import i.firefly.subscriptions.common.Currencies;
+import i.firefly.subscriptions.common.LocalTimes;
 import i.firefly.subscriptions.model.Transaction;
 import java.time.OffsetDateTime;
 import java.util.Locale;
@@ -84,7 +85,7 @@ public class TransactionVo {
                 .currency(currency)
                 .currencyLabel(Currencies.label(locale, currency))
                 .currencySymbol(Currencies.symbol(currency))
-                .transactionTime(spec.getTransactionTime())
+                .transactionTime(LocalTimes.local(spec.getTransactionTime()))
                 .status(spec.getStatus())
                 .build();
     }

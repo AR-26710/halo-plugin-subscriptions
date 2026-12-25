@@ -4,7 +4,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import i.firefly.subscriptions.model.Transaction;
 import i.firefly.subscriptions.model.TransactionSpec;
+import java.time.Instant;
 import java.time.OffsetDateTime;
+import java.time.ZoneId;
 import java.util.Locale;
 import org.junit.jupiter.api.Test;
 import run.halo.app.extension.Metadata;
@@ -41,7 +43,9 @@ class TransactionVoTest {
         assertThat(vo.getPaidAmount()).isEqualTo(9.90);
         assertThat(vo.getCurrency()).isEqualTo("USD");
         assertThat(vo.getCurrencySymbol()).isEqualTo("$");
-        assertThat(vo.getTransactionTime()).isEqualTo(OffsetDateTime.parse("2026-01-05T10:00:00Z"));
+        assertThat(vo.getTransactionTime().toInstant()).isEqualTo(Instant.parse("2026-01-05T10:00:00Z"));
+        assertThat(vo.getTransactionTime().getOffset())
+                .isEqualTo(ZoneId.systemDefault().getRules().getOffset(Instant.parse("2026-01-05T10:00:00Z")));
         assertThat(vo.getStatus()).isEqualTo("completed");
         assertThat(TransactionVo.from(transaction, Locale.ENGLISH).getCurrencyLabel())
                 .isEqualTo("US Dollar");
