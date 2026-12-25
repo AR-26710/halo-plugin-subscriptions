@@ -15,10 +15,8 @@ spec:
       请及时处理续费，以免权益中断。
     htmlBody: |
       <p>你的订阅「<strong>[(${periodName})]</strong>」将于 <strong>[(${endDate})]</strong> 到期，还剩 <strong>[(${daysLeft})]</strong> 天。</p>
-      <p>
-        [(${providerName != null && providerName != '' ? '<strong>供应商：</strong>' + providerName : ''})]
-        [(${providerWebsite != null && providerWebsite != '' ? '<br><strong>官网：</strong><a href="' + providerWebsite + '" target="_blank">' + providerWebsite + '</a>' : ''})]
-      </p>
+      <p th:if="${providerName != null and providerName != ''}"><strong>供应商：</strong><span th:text="${providerName}"></span></p>
+      <p th:if="${providerWebsite != null and providerWebsite != ''}"><strong>官网：</strong><a th:href="${providerWebsite}" target="_blank" th:text="${providerWebsite}"></a></p>
       <p>请及时处理续费，以免权益中断。</p>
 ---
 apiVersion: notification.halo.run/v1alpha1
@@ -39,10 +37,8 @@ spec:
     htmlBody: |
       <p>你的订阅「<strong>[(${periodName})]</strong>」预计将于 <strong>[(${nextBillingDate})]</strong> 续费，还剩 <strong>[(${daysLeft})]</strong> 天。</p>
       <p>预计扣费金额：<strong>[(${currency})] [(${amount})]</strong></p>
-      <p>
-        [(${providerName != null && providerName != '' ? '<strong>供应商：</strong>' + providerName : ''})]
-        [(${providerWebsite != null && providerWebsite != '' ? '<br><strong>官网：</strong><a href="' + providerWebsite + '" target="_blank">' + providerWebsite + '</a>' : ''})]
-      </p>
+      <p th:if="${providerName != null and providerName != ''}"><strong>供应商：</strong><span th:text="${providerName}"></span></p>
+      <p th:if="${providerWebsite != null and providerWebsite != ''}"><strong>官网：</strong><a th:href="${providerWebsite}" target="_blank" th:text="${providerWebsite}"></a></p>
 ---
 apiVersion: notification.halo.run/v1alpha1
 kind: NotificationTemplate
