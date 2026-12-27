@@ -207,7 +207,7 @@ const expiryCount = computed(() =>
 }
 
 .upcoming-item + .upcoming-item {
-  border-top: 1px solid var(--ui-color-border-subtle);
+  border-top: 1px solid var(--ui-color-border);
 }
 
 .upcoming-item.is-clickable {
@@ -341,6 +341,6 @@ const expiryCount = computed(() =>
   text-align: center;
   font-size: 0.75rem;
   color: var(--ui-color-foreground-muted);
-  border-top: 1px solid var(--ui-color-border-subtle);
+  border-top: 1px solid var(--ui-color-border);
 }
 </style>
