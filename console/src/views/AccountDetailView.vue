@@ -177,7 +177,3 @@ onBeforeUnmount(() => {
     @close="closeModal"
   />
 </template>
-
-<style scoped>
-/* 布局已迁移至模板 Tailwind utilities: flex flex-col gap-3 p-2 */
-</style>

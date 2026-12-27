@@ -91,10 +91,6 @@ const detailFields = computed(() => [
 </template>
 
 <style scoped>
-/* flex items-center gap-3 min-w-0 已迁移至模板 */
-.entity-start {
-}
-
 /* flex flex-wrap items-center justify-end 已迁移至模板 */
 .entity-end {
   gap: 0.5rem 0.75rem; /* 非 Tailwind scale 值 */

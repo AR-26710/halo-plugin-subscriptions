@@ -101,13 +101,6 @@ watch(hostI18n.locale, (language) => {
   setLanguage(language)
 })
 
-export function usePluginI18n() {
-  return {
-    locale: i18n.global.locale,
-    t,
-  }
-}
-
 export interface LocalizedOption<T> {
   label: string
   value: T

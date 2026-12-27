@@ -290,10 +290,6 @@ onBeforeUnmount(() => {
   font-size: 0.75rem;
 }
 
-.account-start {
-  /* display: flex align-items gap min-width 已迁移至模板 flex items-center gap-3 min-w-0 */
-}
-
 .account-end {
   /* display: flex flex-wrap justify-content 已迁移至模板 flex flex-wrap justify-end */
   gap: 0.5rem 1rem;

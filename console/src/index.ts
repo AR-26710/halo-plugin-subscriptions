@@ -77,11 +77,6 @@ export default definePlugin({
             },
           },
           {
-            path: 'accounts',
-            name: 'SubscriptionPluginAccounts',
-            redirect: { name: 'SubscriptionPluginSources' },
-          },
-          {
             path: 'accounts/:name',
             name: 'SubscriptionPluginAccountDetail',
             component: () =>
@@ -107,14 +102,6 @@ export default definePlugin({
             },
           },
         ],
-      },
-    },
-    {
-      parentName: 'Root',
-      route: {
-        path: '/subscription-settings',
-        name: 'SubscriptionPluginSettingsLegacy',
-        redirect: { name: 'SubscriptionPluginSettings' },
       },
     },
   ],

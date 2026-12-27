@@ -272,14 +272,6 @@ onBeforeUnmount(() => {
   grid-template-columns: minmax(0, 1fr);
 }
 
-/* min-w-0 已迁移至模板 */
-.sources-sidebar {
-}
-
-/* flex flex-col gap-3 min-w-0 已迁移至模板 */
-.sources-content {
-}
-
 @media (min-width: 64rem) {
   .sources-page {
     grid-template-columns: 18rem minmax(0, 1fr);

@@ -6,12 +6,12 @@ import {
   SETTINGS_FIELD_VISIBILITY,
   createEmptyPlanForm,
   createEmptySettingsForm,
-  normalizeAmount,
   toPlanForm,
   toSettingsForm,
 } from '@/domain/settings'
 import type { PlanFormData, Resource, SettingsFormData, SettingsKind } from '@/domain/settings'
 import type { Plan, Provider } from '@/api/generated'
+import { normalizeAmount } from '@/utils/amount'
 import { t } from '@/locales'
 import { Toast } from '@halo-dev/components'
 import { computed, ref, useTemplateRef } from 'vue'

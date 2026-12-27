@@ -149,32 +149,6 @@ const hasBasicInfo = computed(
   font-weight: 600;
 }
 
-.account-detail__actions {
-  /* display: flex flex-wrap gap 已迁移至模板 flex flex-wrap gap-2 */
-}
-
-.account-summary {
-  /* display: flex align-items gap padding 已迁移至模板 flex items-start gap-4 p-4 */
-}
-
-.account-summary__avatar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 3.5rem;
-  height: 3.5rem;
-  border-radius: var(--ui-radius-3xl);
-  background: var(--ui-color-primary);
-  color: var(--ui-color-primary-foreground);
-  font-size: 1.25rem;
-  font-weight: 600;
-}
-
-.account-summary__content {
-  /* flex: 1 min-width 已迁移至模板 flex-1 min-w-0 */
-}
-
 .account-summary__content h3 {
   margin: 0;
   color: var(--ui-color-foreground);

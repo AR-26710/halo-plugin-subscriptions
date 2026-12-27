@@ -27,12 +27,6 @@ const boxStyle = computed(() => {
 </template>
 
 <style scoped>
-/* inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg bg-primary-soft leading-none 已迁移至模板 */
-.platform-icon {
-  /* 容器尺寸由内联 style 控制 */
-}
-
-
 .platform-icon img {
   width: 100%;
   height: 100%;

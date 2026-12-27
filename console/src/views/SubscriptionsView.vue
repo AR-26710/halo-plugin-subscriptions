@@ -231,10 +231,6 @@ onMounted(() => {
 </template>
 
 <style scoped>
-.subscription-page {
-  /* display: flex flex-direction: column gap padding 已迁移至模板 flex flex-col gap-3 p-2 */
-}
-
 :deep(.list-card-body) {
   padding: 0;
 }
@@ -243,10 +239,6 @@ onMounted(() => {
   /* width: 100% 已迁移至模板 w-full */
   padding: 0.75rem 1rem;
   background-color: var(--ui-color-surface);
-}
-
-.list-heading {
-  /* display: flex flex-direction: column gap min-width margin-bottom 已迁移至模板 flex flex-col gap-1 min-w-0 mb-3 */
 }
 
 .list-title {
@@ -259,18 +251,6 @@ onMounted(() => {
 .list-footer {
   color: var(--ui-color-foreground-muted);
   font-size: 0.75rem;
-}
-
-.toolbar {
-  /* display: flex flex-direction: column align-items: stretch gap 已迁移至模板 flex flex-col items-stretch gap-3 */
-}
-
-.search-field {
-  /* flex: 1 min-width: 0 已迁移至模板 flex-1 min-w-0 */
-}
-
-.filter-actions {
-  /* flex-wrap: wrap 已迁移至模板 flex-wrap */
 }
 
 .refresh-button {

@@ -1,7 +1,7 @@
 ﻿<script setup lang="ts">
 import { transactionApiClient } from '@/api'
 import { getStatistics } from '@/api/console'
-import type { StatisticsPayload } from '@/api/console'
+import type { SpendDimension, StatisticsPayload } from '@/api/console'
 import type { Transaction } from '@/api/generated'
 import SpendHeatmap from '@/components/statistics/SpendHeatmap.vue'
 import SpendRankList from '@/components/statistics/SpendRankList.vue'
@@ -14,7 +14,6 @@ import { useSubscriptionReferences } from '@/composables/use-subscription-refere
 import { t } from '@/locales'
 import { currencyLabel } from '@/domain/currency'
 import { excludeDeletingResources, providerLabel } from '@/domain/references'
-import type { SpendDimension } from '@/domain/statistics'
 import { TRANSACTION_STATUS_OPTIONS, transactionTypeLabel } from '@/domain/transaction'
 import { formatAmount } from '@/utils/amount'
 import { formatDate, formatDateTime } from '@/utils/date'

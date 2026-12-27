@@ -2,7 +2,7 @@
 import { transactionApiClient } from '@/api'
 import EditingModal from '@/components/shared/EditingModal.vue'
 import { CURRENCY_OPTIONS, normalizeCurrency } from '@/domain/currency'
-import type { ReferenceNameMaps, SubscriptionReferences } from '@/domain/references'
+import type { SubscriptionReferences } from '@/domain/references'
 import { toReferenceOptions } from '@/domain/references'
 import {
   PRICE_TYPE_OPTIONS,
@@ -10,20 +10,15 @@ import {
   TRANSACTION_TYPE_OPTIONS,
 } from '@/domain/transaction'
 import { t } from '@/locales'
-import type {
-  Subscription,
-  Transaction,
-  TransactionSpec,
-  TransactionSpecCurrencyEnum,
-} from '@/api/generated'
+import { normalizeAmount } from '@/utils/amount'
+import { fromLocalDateTimeInput, toLocalDateTimeInput } from '@/utils/date'
+import type { Transaction, TransactionSpec, TransactionSpecCurrencyEnum } from '@/api/generated'
 import { Toast } from '@halo-dev/components'
 import { computed, ref, useTemplateRef } from 'vue'
 
 const props = defineProps<{
   transaction: Transaction
-  subscription: Subscription
   references?: SubscriptionReferences
-  names?: ReferenceNameMaps
 }>()
 
 const emit = defineEmits<{
@@ -35,32 +30,6 @@ const modal = useTemplateRef<InstanceType<typeof EditingModal> | null>('modal')
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const form = useTemplateRef<any>('form')
 const saving = ref(false)
-
-function toLocalInput(iso?: string): string {
-  if (!iso) return ''
-  try {
-    const d = new Date(iso)
-    if (Number.isNaN(d.getTime())) return ''
-    const pad = (value: number) => String(value).padStart(2, '0')
-    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(
-      d.getHours(),
-    )}:${pad(d.getMinutes())}`
-  } catch {
-    return ''
-  }
-}
-
-function toIso(value?: string): string | undefined {
-  if (!value) return undefined
-  const date = new Date(value)
-  return Number.isNaN(date.getTime()) ? undefined : date.toISOString()
-}
-
-function normalizeAmount(value: unknown): number | undefined {
-  if (value === undefined || value === null || value === '') return undefined
-  const amount = Number(value)
-  return Number.isFinite(amount) ? amount : undefined
-}
 
 function safeCurrency(value?: string): TransactionSpecCurrencyEnum {
   const v = value as TransactionSpecCurrencyEnum | undefined
@@ -78,7 +47,7 @@ const data = ref({
   originalAmount: spec.originalAmount as number | undefined,
   actualAmount: spec.actualAmount as number | undefined,
   currency: safeCurrency(spec.currency),
-  transactionTime: toLocalInput(spec.transactionTime),
+  transactionTime: toLocalDateTimeInput(spec.transactionTime),
   paymentMethod: spec.paymentMethod ?? '',
   paymentAccount: spec.paymentAccount ?? '',
   transactionReference: spec.transactionReference ?? '',
@@ -120,7 +89,7 @@ async function handleSubmit() {
     return
   }
 
-  const transactionTime = toIso(data.value.transactionTime)
+  const transactionTime = fromLocalDateTimeInput(data.value.transactionTime)
   if (!transactionTime) {
     Toast.error(t('transaction.validation.time_invalid'))
     return

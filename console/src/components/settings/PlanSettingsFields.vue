@@ -317,10 +317,6 @@ onMounted(() => {
   border-top: 1px solid var(--ui-color-border);
 }
 
-.price-section__header {
-  /* display: flex flex-wrap align-items justify-content gap 已迁移至模板 flex flex-wrap items-start justify-between gap-3 */
-}
-
 .price-section__title {
   color: var(--ui-color-foreground);
   font-size: 0.875rem;

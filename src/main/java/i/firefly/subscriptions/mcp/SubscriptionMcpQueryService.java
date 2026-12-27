@@ -46,8 +46,6 @@ import run.halo.app.extension.ReactiveExtensionClient;
  */
 public class SubscriptionMcpQueryService {
 
-    private static final int DEFAULT_PAGE_SIZE = 20;
-
     private static final Sort SUBSCRIPTION_SORT = Sort.by(
             Sort.Order.asc("spec.priority"),
             Sort.Order.desc("metadata.creationTimestamp"),

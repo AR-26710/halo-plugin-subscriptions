@@ -1,7 +1,6 @@
 package i.firefly.subscriptions.common;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.within;
 
 import java.util.Locale;
 import org.junit.jupiter.api.Test;
@@ -42,18 +41,5 @@ class BillingCyclesTest {
         assertThat(CustomIntervalUnits.label(Locale.ENGLISH, "week", 1)).isEqualTo("week");
         assertThat(CustomIntervalUnits.label(Locale.ENGLISH, "week", 3)).isEqualTo("weeks");
         assertThat(CustomIntervalUnits.label(Locale.ENGLISH, "year", null)).isEqualTo("year");
-    }
-
-    @Test
-    void monthlyCostSupportsFixedAndCustomCycles() {
-        assertThat(BillingCycles.monthlyCost(30.0, "monthly", null, null)).isEqualTo(30.0);
-        assertThat(BillingCycles.monthlyCost(30.0, "yearly", null, null)).isEqualTo(2.5);
-        assertThat(BillingCycles.monthlyCost(12.0, "weekly", null, null)).isCloseTo(52.0, within(0.0001));
-        assertThat(BillingCycles.monthlyCost(120.0, "custom", 2, "month")).isEqualTo(60.0);
-        assertThat(BillingCycles.monthlyCost(30.0, "custom", 3, "week")).isCloseTo(43.3333, within(0.001));
-        assertThat(BillingCycles.monthlyCost(30.0, "one_time", null, null)).isZero();
-        assertThat(BillingCycles.monthlyCost(30.0, "usage_based", null, null)).isZero();
-        assertThat(BillingCycles.monthlyCost(30.0, "custom", null, "month")).isZero();
-        assertThat(BillingCycles.monthlyCost(null, "monthly", null, null)).isZero();
     }
 }

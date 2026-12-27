@@ -123,9 +123,6 @@ function statusClass(status?: string): string {
 </template>
 
 <style scoped>
-.stat-table-wrap {
-  /* min-width: 0 已迁移至模板 min-w-0 */
-}
 .stat-table-scroll {
   overflow-x: auto;
 }

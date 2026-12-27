@@ -178,10 +178,6 @@ function handleTabChange(value: string | number) {
 </template>
 
 <style scoped>
-.settings-page {
-  /* display: flex flex-direction gap padding 已迁移至模板 flex flex-col gap-3 p-2 */
-}
-
 :deep(.settings-list-body) {
   padding: 0;
 }
@@ -199,10 +195,6 @@ function handleTabChange(value: string | number) {
   border-bottom: 1px solid var(--ui-color-border);
 }
 
-.list-heading {
-  /* display: flex flex-direction gap margin-bottom 已迁移至模板 flex flex-col gap-1 mb-3 */
-}
-
 .list-title {
   color: var(--ui-color-foreground);
   font-size: 0.875rem;
@@ -213,14 +205,6 @@ function handleTabChange(value: string | number) {
 .list-footer {
   color: var(--ui-color-foreground-muted);
   font-size: 0.75rem;
-}
-
-.toolbar {
-  /* display: flex align-items gap 已迁移至模板 flex items-center gap-3 */
-}
-
-.search-field {
-  /* flex: 1 min-width: 0 已迁移至模板 flex-1 min-w-0 */
 }
 
 .refresh-button {
@@ -260,14 +244,6 @@ function handleTabChange(value: string | number) {
   to {
     transform: rotate(360deg);
   }
-}
-
-.entity-start {
-  /* display: flex align-items gap min-width 已迁移至模板 flex items-center gap-3 min-w-0 */
-}
-
-.icon-wrapper {
-  /* flex-shrink: 0 已迁移至模板 shrink-0 */
 }
 
 .resource-tags {

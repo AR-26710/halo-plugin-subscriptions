@@ -22,10 +22,6 @@ const props = withDefaults(
   { editMode: false, previewMode: false },
 )
 
-const emit = defineEmits<{
-  (e: 'update:config', config: Record<string, unknown>): void
-}>()
-
 const items = ref<UpcomingItem[]>([])
 const loading = ref(false)
 const error = ref<string | null>(null)
@@ -192,10 +188,6 @@ const expiryCount = computed(() =>
   min-height: 8rem;
 }
 
-/* flex flex-col py-0.5 已迁移至模板 */
-.upcoming-list {
-}
-
 .upcoming-item {
   /* flex w-full gap-3 items-stretch 已迁移至模板 */
   padding: 0.625rem 0.875rem; /* 非 Tailwind scale 值 */
@@ -223,14 +215,6 @@ const expiryCount = computed(() =>
   outline-offset: -2px;
 }
 
-/* flex items-center pt-1 已迁移至模板 */
-.upcoming-left {
-}
-
-/* w-2 h-2 rounded-full shrink-0 已迁移至模板 */
-.upcoming-dot {
-}
-
 .upcoming-dot.is-renewal {
   background: var(--ui-color-primary);
   box-shadow: 0 0 0 3px color-mix(in oklab, var(--ui-color-primary) 15%, transparent);
@@ -239,14 +223,6 @@ const expiryCount = computed(() =>
 .upcoming-dot.is-expiry {
   background: var(--ui-color-warning);
   box-shadow: 0 0 0 3px color-mix(in oklab, var(--ui-color-warning) 15%, transparent);
-}
-
-/* flex-1 min-w-0 flex flex-col gap-1 已迁移至模板 */
-.upcoming-main {
-}
-
-/* flex items-center gap-2 已迁移至模板 */
-.upcoming-top {
 }
 
 .kind-badge {
