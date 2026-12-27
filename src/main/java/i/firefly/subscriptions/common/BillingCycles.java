@@ -21,10 +21,6 @@ public final class BillingCycles {
     public static final String ONE_TIME = "one_time";
     public static final String USAGE_BASED = "usage_based";
 
-    private static final double MONTHS_PER_YEAR = 12.0;
-    private static final double WEEKS_PER_YEAR = 52.0;
-    private static final double DAYS_PER_YEAR = 365.0;
-
     private static final String CUSTOM_INTERVAL_KEY = "billingCycle.custom.interval";
 
     private static final Map<String, String> MESSAGE_KEYS = Map.ofEntries(
@@ -126,45 +122,6 @@ public final class BillingCycles {
             case CustomIntervalUnits.MONTH -> start.plusMonths(interval);
             case CustomIntervalUnits.YEAR -> start.plusMonths(12L * interval);
             default -> null;
-        };
-    }
-
-    /**
-     * 将周期金额折算为月均花费；一次性、按量及无法确定的周期不参与折算。
-     *
-     * @param amount 周期金额
-     * @param billingCycle 计费周期
-     * @param customInterval 自定义周期数值
-     * @param customIntervalUnit 自定义周期单位
-     * @return 月均花费
-     */
-    public static double monthlyCost(
-            Double amount, String billingCycle, Integer customInterval, String customIntervalUnit) {
-        if (amount == null || billingCycle == null) {
-            return 0;
-        }
-        return switch (billingCycle) {
-            case WEEKLY -> amount * WEEKS_PER_YEAR / MONTHS_PER_YEAR;
-            case MONTHLY -> amount;
-            case QUARTERLY -> amount / 3;
-            case SEMI_ANNUAL -> amount / 6;
-            case YEARLY -> amount / MONTHS_PER_YEAR;
-            case DAILY -> amount * DAYS_PER_YEAR / MONTHS_PER_YEAR;
-            case CUSTOM -> customMonthlyCost(amount, customInterval, customIntervalUnit);
-            default -> 0;
-        };
-    }
-
-    private static double customMonthlyCost(double amount, Integer interval, String unit) {
-        if (interval == null || interval <= 0 || unit == null) {
-            return 0;
-        }
-        return switch (unit) {
-            case CustomIntervalUnits.DAY -> amount * DAYS_PER_YEAR / (MONTHS_PER_YEAR * interval);
-            case CustomIntervalUnits.WEEK -> amount * WEEKS_PER_YEAR / (MONTHS_PER_YEAR * interval);
-            case CustomIntervalUnits.MONTH -> amount / interval;
-            case CustomIntervalUnits.YEAR -> amount / (MONTHS_PER_YEAR * interval);
-            default -> 0;
         };
     }
 }

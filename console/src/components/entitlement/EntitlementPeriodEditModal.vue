@@ -2,7 +2,6 @@
 import { entitlementPeriodApiClient } from '@/api'
 import { syncPeriodChildren } from '@/api/console'
 import EditingModal from '@/components/shared/EditingModal.vue'
-import type { ReferenceNameMaps } from '@/domain/references'
 import {
   ENTITLEMENT_STATUS_OPTIONS,
   PERIOD_SOURCE_OPTIONS,
@@ -10,12 +9,12 @@ import {
 } from '@/domain/transaction'
 import type { EntitlementPeriod, EntitlementPeriodSpec } from '@/api/generated'
 import { t } from '@/locales'
+import { fromLocalDateTimeInput, toLocalDateTimeInput } from '@/utils/date'
 import { Toast } from '@halo-dev/components'
 import { ref, useTemplateRef } from 'vue'
 
 const props = defineProps<{
   period: EntitlementPeriod
-  names?: ReferenceNameMaps
 }>()
 
 const emit = defineEmits<{
@@ -28,26 +27,6 @@ const modal = useTemplateRef<InstanceType<typeof EditingModal> | null>('modal')
 const form = useTemplateRef<any>('form')
 const saving = ref(false)
 
-function toLocalInput(iso?: string): string {
-  if (!iso) return ''
-  try {
-    const d = new Date(iso)
-    if (Number.isNaN(d.getTime())) return ''
-    const pad = (value: number) => String(value).padStart(2, '0')
-    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(
-      d.getHours(),
-    )}:${pad(d.getMinutes())}`
-  } catch {
-    return ''
-  }
-}
-
-function toIso(value?: string): string | undefined {
-  if (!value) return undefined
-  const date = new Date(value)
-  return Number.isNaN(date.getTime()) ? undefined : date.toISOString()
-}
-
 const spec = props.period.spec
 
 const data = ref({
@@ -55,10 +34,12 @@ const data = ref({
   periodType: spec.periodType ?? 'regular',
   source: spec.source ?? 'purchase',
   status: spec.status ?? 'active',
-  startDate: toLocalInput(spec.startDate),
-  endDate: toLocalInput(spec.endDate),
+  startDate: toLocalDateTimeInput(spec.startDate),
+  endDate: toLocalDateTimeInput(spec.endDate),
   membershipTier: spec.membershipTier ?? '',
-  nextBillingDate: spec.nextBillingDate ? toLocalInput(spec.nextBillingDate).slice(0, 10) : '',
+  nextBillingDate: spec.nextBillingDate
+    ? toLocalDateTimeInput(spec.nextBillingDate).slice(0, 10)
+    : '',
   autoRenew: spec.autoRenew ?? false,
   description: spec.description ?? '',
 })
@@ -76,13 +57,13 @@ async function handleSubmit() {
     return
   }
 
-  const startDate = toIso(data.value.startDate)
+  const startDate = fromLocalDateTimeInput(data.value.startDate)
   if (!startDate) {
     Toast.error(t('entitlement.validation.start_invalid_short'))
     return
   }
 
-  const endDate = toIso(data.value.endDate)
+  const endDate = fromLocalDateTimeInput(data.value.endDate)
   if (endDate && new Date(endDate) <= new Date(startDate)) {
     Toast.error(t('entitlement.validation.end_after_start'))
     return
@@ -97,7 +78,9 @@ async function handleSubmit() {
     startDate,
     endDate: endDate,
     membershipTier: data.value.membershipTier.trim() || undefined,
-    nextBillingDate: data.value.nextBillingDate ? toIso(data.value.nextBillingDate) : undefined,
+    nextBillingDate: data.value.nextBillingDate
+      ? fromLocalDateTimeInput(data.value.nextBillingDate)
+      : undefined,
     autoRenew: data.value.autoRenew,
     description: data.value.description.trim() || undefined,
   }

@@ -578,7 +578,6 @@ onMounted(() => {
       <EntitlementPeriodEditModal
         v-if="editingPeriod"
         :period="editingPeriod"
-        :names="names"
         @saved="fetchData"
         @close="editingPeriod = null"
       />
@@ -586,9 +585,7 @@ onMounted(() => {
       <TransactionEditingModal
         v-if="editingTransaction && subscription"
         :transaction="editingTransaction"
-        :subscription="subscription"
         :references="references"
-        :names="names"
         @saved="fetchData"
         @close="editingTransaction = null"
       />
@@ -602,23 +599,10 @@ onMounted(() => {
   margin-inline: auto;
 }
 
-.loading-wrap {
-  /* display: flex justify-content padding 已迁移至模板 flex justify-center p-12 */
-}
-
-.reference-alert {
-  /* display: flex flex-direction: column 已迁移至模板 flex flex-col */
-}
-
 /* 宽屏左侧信息栏 + 右侧列表主区；窄屏回退单列。 */
 .detail-layout {
   /* display: grid align-items gap 已迁移至模板 grid items-start gap-3 */
   grid-template-columns: minmax(0, 1fr);
-}
-
-.detail-aside,
-.detail-main {
-  /* display: flex flex-direction: column gap min-width: 0 已迁移至模板 flex flex-col gap-3 min-w-0 */
 }
 
 .detail-tabs {
@@ -652,10 +636,6 @@ onMounted(() => {
   font-size: 1.375rem;
   font-weight: 600;
   line-height: 1;
-}
-
-.overview-identity__content {
-  /* flex: 1 min-width: 0 已迁移至模板 flex-1 min-w-0 */
 }
 
 .overview-identity__content h2 {
@@ -692,10 +672,6 @@ onMounted(() => {
 
 .status-badge.is-active .status-badge__dot {
   background: var(--ui-color-success);
-}
-
-.overview-actions {
-  /* display: flex flex-wrap gap padding 已迁移至模板 flex flex-wrap gap-2 px-4 pb-4 */
 }
 
 .overview-section {

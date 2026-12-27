@@ -184,11 +184,6 @@ function statusClass(status?: string): string {
   width: 60%;
 }
 
-/* 主信息区：类型徽章 + 名称/来源 + 状态小徽章。 */
-.lead {
-  /* display: flex align-items gap min-width 已迁移至模板 flex items-center gap-3 min-w-0 */
-}
-
 .type-badge {
   /* flex-shrink: 0 已迁移至模板 shrink-0 */
   padding: 0.125rem 0.5rem;

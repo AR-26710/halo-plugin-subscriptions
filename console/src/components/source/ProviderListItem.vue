@@ -51,10 +51,6 @@ defineProps<{
   background-color: var(--ui-color-primary-soft);
 }
 
-.provider-list-item__content {
-  /* display: flex flex: 1 flex-direction gap min-width 已迁移至模板 flex flex-1 flex-col gap-1 min-w-0 */
-}
-
 .provider-list-item__name {
   overflow: hidden;
   font-size: 0.875rem;

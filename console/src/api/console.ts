@@ -106,6 +106,8 @@ export interface UpcomingItem {
   accountName?: string
 }
 
+export type SpendDimension = 'provider' | 'category' | 'plan'
+
 export interface StatisticsPayload {
   currencySpends: CurrencySpend[]
   activeCurrency: string
@@ -210,7 +212,7 @@ export async function getSubscriptionSummary(name: string): Promise<Subscription
 export async function getStatistics(params: {
   months: number
   currency?: string
-  dimension?: string
+  dimension?: SpendDimension
 }): Promise<StatisticsPayload> {
   const { data } = await axiosInstance.get<StatisticsPayload>(`${BASE}/statistics`, {
     params: withoutEmpty(params),

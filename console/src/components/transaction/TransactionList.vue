@@ -118,22 +118,12 @@ function statusClass(status?: string): string {
 </template>
 
 <style scoped>
-/* 同 EntitlementPeriodList：VEntityContainer 铺满卡片宽度，行间 divide-y 分隔。 */
-/* pb-1 已迁移至模板 */
-.detail-list {
-}
-
 .detail-list :deep(.entity-start-wrapper) {
   width: 40%;
 }
 
 .detail-list :deep(.entity-end-wrapper) {
   width: 60%;
-}
-
-/* 主信息区：类型徽章 + 名称/描述。 */
-/* flex items-center gap-3 min-w-0 已迁移至模板 */
-.lead {
 }
 
 /* shrink-0 px-2 py-0.5 rounded-3xl 已迁移至模板 */
@@ -149,16 +139,6 @@ function statusClass(status?: string): string {
 /* flex-1 min-w-0 grid items-start 已迁移至模板 */
 .row-fields {
   gap: 0.25rem 1rem; /* 非 Tailwind scale 值 */
-}
-
-.row-fields--transactions {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 0.9fr);
-}
-
-@media (max-width: 48rem) {
-  .row-fields--transactions {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 .amount-field :deep(.entity-field-title) {

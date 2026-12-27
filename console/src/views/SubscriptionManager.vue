@@ -56,7 +56,3 @@ const activeRouteName = computed({
 
   <RouterView />
 </template>
-
-<style scoped>
-/* 布局已迁移至模板 Tailwind utilities: flex overflow-x-auto px-2 pt-2 */
-</style>

@@ -12,3 +12,12 @@ export function formatAmount(amount?: number, currency?: string): string {
   }).format(amount)
   return `${currencySymbol(currency)}${formatted}`
 }
+
+/** 把表单输入的金额转换为数字；空值或非法值返回 undefined。 */
+export function normalizeAmount(value: unknown): number | undefined {
+  if (value === undefined || value === null || value === '') {
+    return undefined
+  }
+  const amount = Number(value)
+  return Number.isFinite(amount) ? amount : undefined
+}

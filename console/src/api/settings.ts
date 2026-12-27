@@ -31,7 +31,8 @@ import type {
   SettingsFormData,
   SettingsKind,
 } from '@/domain/settings'
-import { PLAN_REFERENCE_FIELDS, RESOURCE_CONFIGS, normalizeAmount } from '@/domain/settings'
+import { PLAN_REFERENCE_FIELDS, RESOURCE_CONFIGS } from '@/domain/settings'
+import { normalizeAmount } from '@/utils/amount'
 import { excludeDeletingResources, generateBusinessId } from '@/domain/references'
 
 export const SETTINGS_API_VERSION = 'subscription.plugin.firefly.i/v1alpha1'

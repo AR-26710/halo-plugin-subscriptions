@@ -38,6 +38,8 @@ import {
   PERIOD_TYPE_OPTIONS,
 } from '@/domain/transaction'
 import { t } from '@/locales'
+import { normalizeAmount } from '@/utils/amount'
+import { fromLocalDateTimeInput, toLocalDateTimeInput } from '@/utils/date'
 import { Toast } from '@halo-dev/components'
 import { computed, ref, useTemplateRef, watch } from 'vue'
 
@@ -83,29 +85,6 @@ interface PeriodFormData {
   transactionDescription: string
 }
 
-function toLocalInput(date: Date): string {
-  const pad = (value: number) => String(value).padStart(2, '0')
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(
-    date.getHours(),
-  )}:${pad(date.getMinutes())}`
-}
-
-function nowLocalInput(): string {
-  return toLocalInput(new Date())
-}
-
-function toIso(value?: string): string | undefined {
-  if (!value) return undefined
-  const date = new Date(value)
-  return Number.isNaN(date.getTime()) ? undefined : date.toISOString()
-}
-
-function normalizeAmount(value: unknown): number | undefined {
-  if (value === undefined || value === null || value === '') return undefined
-  const amount = Number(value)
-  return Number.isFinite(amount) ? amount : undefined
-}
-
 const initialPlanName =
   props.references.plans.find((plan) => plan.metadata.name === props.subscription.spec.planId)?.spec
     .name ??
@@ -119,7 +98,7 @@ const data = ref<PeriodFormData>({
   periodType: PeriodTypeEnum.Regular,
   source: SourceEnum.Purchase,
   status: StatusEnum.Active,
-  startDate: nowLocalInput(),
+  startDate: toLocalDateTimeInput(new Date()),
   endDate: '',
   membershipTier: '',
   nextBillingDate: '',
@@ -129,7 +108,7 @@ const data = ref<PeriodFormData>({
   originalAmount: undefined,
   actualAmount: undefined,
   currency: normalizeCurrency(),
-  transactionTime: nowLocalInput(),
+  transactionTime: toLocalDateTimeInput(new Date()),
   paymentMethod: '',
   paymentAccount: '',
   transactionDescription: '',
@@ -215,7 +194,7 @@ watch(
 
 const calculatedEndDate = computed(() => {
   const end = calculateBillingCycleEnd(data.value.startDate, selectedPrice.value)
-  return end ? toLocalInput(end) : ''
+  return end ? toLocalDateTimeInput(end) : ''
 })
 
 // 结束时间默认按计费周期自动计算，同时允许手动修改；
@@ -269,10 +248,7 @@ const endDateHelp = computed(() => {
     price.customIntervalUnit,
   )
   if (endDateManual.value) {
-    return t(
-      'entitlement.form.end_time_manual_help',
-      { cycle },
-    )
+    return t('entitlement.form.end_time_manual_help', { cycle })
   }
   return calculatedEndDate.value
     ? t('entitlement.form.end_time_auto_help', { cycle })
@@ -298,12 +274,12 @@ async function handleSubmit() {
     Toast.error(t('entitlement.error.billing_cycle_missing'))
     return
   }
-  const startDate = toIso(data.value.startDate)
+  const startDate = fromLocalDateTimeInput(data.value.startDate)
   if (!startDate) {
     Toast.error(t('entitlement.validation.start_invalid'))
     return
   }
-  const endDate = toIso(data.value.endDate)
+  const endDate = fromLocalDateTimeInput(data.value.endDate)
   if (!endDate) {
     Toast.error(t('entitlement.validation.end_invalid'))
     return
@@ -328,7 +304,7 @@ async function handleSubmit() {
     Toast.error(t('transaction.validation.amount_negative'))
     return
   }
-  const transactionTime = toIso(data.value.transactionTime)
+  const transactionTime = fromLocalDateTimeInput(data.value.transactionTime)
   if (!transactionTime) {
     Toast.error(t('transaction.validation.time_invalid'))
     return
@@ -363,7 +339,7 @@ async function handleSubmit() {
     startDate,
     endDate,
     membershipTier: data.value.membershipTier.trim() || undefined,
-    nextBillingDate: toIso(data.value.nextBillingDate),
+    nextBillingDate: fromLocalDateTimeInput(data.value.nextBillingDate),
     autoRenew: data.value.autoRenew,
     description: data.value.description.trim() || undefined,
     subscriptionId: props.subscription.metadata.name,
@@ -542,11 +518,7 @@ async function handleSubmit() {
             {{ selectedPlan ? lockedPlanName : t('common.not_set') }}
           </strong>
           <span class="locked-plan__hint">
-            {{
-              selectedPlan
-                ? t('entitlement.form.included_plan_help')
-                : planUnavailableMessage
-            }}
+            {{ selectedPlan ? t('entitlement.form.included_plan_help') : planUnavailableMessage }}
           </span>
         </div>
       </div>
@@ -563,13 +535,11 @@ async function handleSubmit() {
       />
 
       <section v-if="includedPlans.length" class="included-plans">
-        <span class="included-plans__title">{{ t('entitlement.fields.included_memberships') }}</span>
+        <span class="included-plans__title">{{
+          t('entitlement.fields.included_memberships')
+        }}</span>
         <p class="included-plans__hint">
-          {{
-            t(
-              'entitlement.form.included_memberships_help',
-            )
-          }}
+          {{ t('entitlement.form.included_memberships_help') }}
         </p>
         <FormKit
           v-model="selectedIncludedPlanIds"

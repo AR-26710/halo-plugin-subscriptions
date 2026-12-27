@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { SpendRankEntry } from '@/domain/statistics'
+import type { SpendRankEntry } from '@/api/console'
 import { getLocale, t } from '@/locales'
 import { computed } from 'vue'
 import { formatAmount } from '@/utils/amount'

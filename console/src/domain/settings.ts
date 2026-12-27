@@ -191,14 +191,6 @@ export function toPlanForm(plan: Plan): PlanFormData {
   }
 }
 
-export function normalizeAmount(value: unknown): number | undefined {
-  if (value === undefined || value === null || value === '') {
-    return undefined
-  }
-  const amount = Number(value)
-  return Number.isFinite(amount) ? amount : undefined
-}
-
 export function resourceDisplayName(resource: Resource): string {
   const spec = resource.spec
   if ('displayName' in spec) {

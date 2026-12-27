@@ -209,10 +209,6 @@ defineExpose({ submit })
   font-weight: 600;
 }
 
-/* mb-3 已迁移至模板 */
-.reference-alert {
-}
-
 /* flex items-center gap-3 mb-4 p-3 已迁移至模板 */
 .current-provider {
   border: 1px solid var(--ui-color-border);
@@ -236,20 +232,6 @@ defineExpose({ submit })
   border: 1px solid var(--ui-color-border);
   border-radius: var(--ui-radius-md);
   background-color: var(--ui-color-surface-hover-subtle);
-}
-
-.current-account__avatar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: var(--ui-radius-3xl);
-  background: var(--ui-color-primary);
-  color: var(--ui-color-primary-foreground);
-  font-size: 0.875rem;
-  font-weight: 600;
 }
 
 /* flex flex-col gap-0.5 min-w-0 已迁移至模板 */

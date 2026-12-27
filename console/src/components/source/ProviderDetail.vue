@@ -119,22 +119,6 @@ const activeTab = ref('accounts')
   font-weight: 600;
 }
 
-.provider-detail__actions {
-  /* display: flex flex-wrap gap 已迁移至模板 flex flex-wrap gap-2 */
-}
-
-.provider-detail__tabs {
-  /* display: flex min-width: 0 已迁移至模板 flex min-w-0 */
-}
-
-.provider-summary {
-  /* display: flex align-items gap padding 已迁移至模板 flex items-start gap-4 p-4 */
-}
-
-.provider-summary__content {
-  /* flex: 1 min-width: 0 已迁移至模板 flex-1 min-w-0 */
-}
-
 .provider-summary__content h3 {
   margin: 0 0 0.75rem;
   color: var(--ui-color-foreground);

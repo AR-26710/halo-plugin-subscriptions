@@ -24,3 +24,20 @@ export function formatDateTime(value?: string | null): string {
   if (Number.isNaN(date.getTime())) return value.slice(0, 16)
   return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())} ${pad2(date.getHours())}:${pad2(date.getMinutes())}`
 }
+
+/** 把时间值转换为 `datetime-local` 输入框使用的本地时间，缺失或非法时返回空串。 */
+export function toLocalDateTimeInput(value?: string | Date | null): string {
+  if (!value) return ''
+  const date = value instanceof Date ? value : new Date(value)
+  if (Number.isNaN(date.getTime())) return ''
+  return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}T${pad2(
+    date.getHours(),
+  )}:${pad2(date.getMinutes())}`
+}
+
+/** 把 `datetime-local` 输入值转换为 ISO 时间，缺失或非法时返回 undefined。 */
+export function fromLocalDateTimeInput(value?: string): string | undefined {
+  if (!value) return undefined
+  const date = new Date(value)
+  return Number.isNaN(date.getTime()) ? undefined : date.toISOString()
+}

@@ -1,17 +1,17 @@
 <script setup lang="ts">
-import type { SpendHeatmapCell, SpendHeatmapData } from '@/domain/statistics'
+import type { HeatmapCell, HeatmapData } from '@/api/console'
 import { getLocale, t } from '@/locales'
 import { formatAmount } from '@/utils/amount'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 
-const props = withDefaults(defineProps<{ data: SpendHeatmapData; currency?: string }>(), {
+const props = withDefaults(defineProps<{ data: HeatmapData; currency?: string }>(), {
   currency: 'CNY',
 })
 
 const weekdayLabels = computed(() => [t('statistics.weekday.mon'), '', t('statistics.weekday.wed'), '', t('statistics.weekday.fri'), '', t('statistics.weekday.sun')])
 const scroller = ref<HTMLElement>()
 
-function cellTitle(cell: SpendHeatmapCell): string {
+function cellTitle(cell: HeatmapCell): string {
   if (cell.future) return t('statistics.heatmap.future_day', { date: cell.date })
   return t('statistics.heatmap.day_tooltip', {
     date: cell.date,
@@ -143,8 +143,5 @@ watch(
   width: 11px;
   height: 11px;
   flex: none;
-}
-.stat-heat-legend-note {
-  /* margin-left 已迁移至模板 ml-2 */
 }
 </style>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { SpendTrendPoint } from '@/domain/statistics'
+import type { SpendTrendPoint } from '@/api/console'
 import { getLocale, t } from '@/locales'
 import { formatAmount } from '@/utils/amount'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
@@ -282,9 +282,6 @@ const ariaLabel = computed(() =>
   position: relative;
   /* min-width: 0 已迁移至模板 min-w-0 */
 }
-.stat-chart-svg {
-  /* display: block 已迁移至模板 block */
-}
 .stat-axis-label {
   fill: var(--ui-color-foreground-subtle);
   font-size: 11px;
@@ -344,9 +341,6 @@ const ariaLabel = computed(() =>
   color: var(--ui-color-foreground-secondary);
   font-size: 11px;
   font-weight: 600;
-}
-.stat-chart-xaxis {
-  /* display: flex justify-content: space-between 已迁移至模板 flex justify-between */
 }
 .stat-chart-xaxis span {
   /* flex: 1 min-width: 0 已迁移至模板 flex-1 min-w-0 */
