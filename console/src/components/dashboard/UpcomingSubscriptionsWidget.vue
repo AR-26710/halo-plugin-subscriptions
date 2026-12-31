@@ -6,7 +6,6 @@ import { formatDate } from '@/utils/date'
 import { formatAmount } from '@/utils/amount'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import RiAlarmWarningLine from '~icons/ri/alarm-warning-line'
 import RiRefreshLine from '~icons/ri/refresh-line'
 import RiTimeLine from '~icons/ri/time-line'
 import RiArrowRightLine from '~icons/ri/arrow-right-line'
@@ -77,11 +76,8 @@ const expiryCount = computed(() =>
 <template>
   <WidgetCard v-bind="$attrs" :body-class="['!p-0']">
     <template #title>
-      <div class="inline-flex items-center gap-2">
-        <RiAlarmWarningLine class="text-base" />
-        <div class="text-base font-medium flex-1">
-          {{ config?.title || t('dashboard.upcoming.title') }}
-        </div>
+      <div class="text-base font-medium">
+        {{ config?.title || t('dashboard.upcoming.title') }}
       </div>
     </template>
 
